@@ -1,0 +1,177 @@
+<mxfile host="65bd71144e">
+    <diagram id="architecture" name="01 - Arsitektur Flutter">
+        <mxGraphModel dx="236" dy="213" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1300" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#102B4E;strokeColor=#102B4E;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;fontColor=#FFFFFF;fontSize=23;align=left;" value="&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;&lt;b&gt;CiputraCare Doctor | Arsitektur Flutter&lt;/b&gt;&lt;br&gt;&lt;/span&gt;Lapisan UI, state, repository, dan sumber data" vertex="1">
+                    <mxGeometry height="70" width="1480" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="main" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Bootstrap &amp;amp; aplikasi&lt;/b&gt;&lt;br&gt;lib/main.dart&lt;br&gt;Locale Indonesia • muat sesi • ProviderContainer&lt;br&gt;MaterialApp.router + tema + background + KunciSesi" vertex="1">
+                    <mxGeometry height="100" width="600" x="460" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="core" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Desain &amp;amp; komponen bersama&lt;/b&gt;&lt;br&gt;core/theme • core/widgets • core/format&lt;br&gt;AppColors / AppText / AppSpacing&lt;br&gt;Header, kartu, AsyncBody, status, format nilai&lt;br&gt;assets/images: background dan logo" vertex="1">
+                    <mxGeometry height="160" width="350" x="40" y="280" as="geometry"/>
+                </mxCell>
+                <mxCell id="routing" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Kerangka &amp;amp; navigasi&lt;/b&gt;&lt;br&gt;app/router.dart • routes.dart • app_shell.dart&lt;br&gt;GoRouter + authRedirect + StatefulShellRoute&lt;br&gt;Tab: Beranda | IGD | CipCare | Lab | Profil" vertex="1">
+                    <mxGeometry height="100" width="600" x="460" y="270" as="geometry"/>
+                </mxCell>
+                <mxCell id="ui" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Halaman fitur / presentation&lt;/b&gt;&lt;br&gt;features/auth • home • igd • lab • notif • profile&lt;br&gt;Kajian, CPPT, disposisi, order, tren, PDF&lt;br&gt;CipCare: halaman sementara • dev: preview widget" vertex="1">
+                    <mxGeometry height="110" width="600" x="460" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="state" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#A78BFA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;State &amp;amp; dependency injection — Riverpod&lt;/b&gt;&lt;br&gt;data/providers.dart: FutureProvider, family, autoDispose&lt;br&gt;AuthController • PreferensiController • TemaController&lt;br&gt;ref.watch → render | ref.refresh / invalidate → muat ulang" vertex="1">
+                    <mxGeometry height="110" width="600" x="460" y="590" as="geometry"/>
+                </mxCell>
+                <mxCell id="local" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#FBBF24;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Layanan lokal / perangkat&lt;/b&gt;&lt;br&gt;data/local/&lt;br&gt;SecureKeyValueStore: token, hash PIN, preferensi&lt;br&gt;Biometrik • layar aman • notifikasi lokal&lt;br&gt;KunciSesi: batas tidak aktif 5 menit" vertex="1">
+                    <mxGeometry height="160" width="380" x="1140" y="560" as="geometry"/>
+                </mxCell>
+                <mxCell id="repo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#4ADE80;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Kontrak repository&lt;/b&gt;&lt;br&gt;data/repositories/&lt;br&gt;Auth • Profil • Beranda • IGD • Lab • Notifikasi&lt;br&gt;Provider memilih implementasi lewat USE_MOCK" vertex="1">
+                    <mxGeometry height="110" width="600" x="460" y="760" as="geometry"/>
+                </mxCell>
+                <mxCell id="models" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Model bertipe&lt;/b&gt;&lt;br&gt;data/models/&lt;br&gt;Dokter, pasien, kajian, CPPT, disposisi, lab, notifikasi&lt;br&gt;Freezed + JSON serialization&lt;br&gt;*.freezed.dart / *.g.dart: hasil generator" vertex="1">
+                    <mxGeometry height="160" width="350" x="40" y="730" as="geometry"/>
+                </mxCell>
+                <mxCell id="mock" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#4ADE80;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Mock*Repository&lt;/b&gt;&lt;br&gt;data/mock/ + MockJsonSource&lt;br&gt;USE_MOCK=true (bawaan)" vertex="1">
+                    <mxGeometry height="90" width="360" x="370" y="930" as="geometry"/>
+                </mxCell>
+                <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#4ADE80;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Api*Repository + ApiClient (Dio)&lt;/b&gt;&lt;br&gt;data/api/ • Bearer token • JSON/PDF&lt;br&gt;USE_MOCK=false + API_BASE_URL" vertex="1">
+                    <mxGeometry height="90" width="400" x="800" y="930" as="geometry"/>
+                </mxCell>
+                <mxCell id="assets" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;assets/mock/&lt;/b&gt;&lt;br&gt;JSON fiktif + PDF contoh" vertex="1">
+                    <mxGeometry height="70" width="360" x="370" y="1080" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#FB923C;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;dashed=1;" value="&lt;b&gt;Server perantara rumah sakit&lt;/b&gt;&lt;br&gt;Eksternal dari frontend • endpoint masih perkiraan&lt;br&gt;GET data; POST login • integrasi perlu disesuaikan" vertex="1">
+                    <mxGeometry height="90" width="400" x="800" y="1080" as="geometry"/>
+                </mxCell>
+                <mxCell id="tests" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Pengujian&lt;/b&gt;&lt;br&gt;test/app • core • data • features&lt;br&gt;helpers.dart: provider override&lt;br&gt;flutter analyze / flutter test" vertex="1">
+                    <mxGeometry height="110" width="380" x="1140" y="800" as="geometry"/>
+                </mxCell>
+                <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;align=left;fontSize=13;" value="Panah penuh: alur panggilan / pemuatan.&lt;br&gt;Panah putus: dependensi bersama atau sistem eksternal.&lt;br&gt;UI yang sama digunakan oleh mock dan API." vertex="1">
+                    <mxGeometry height="70" width="1480" x="40" y="1180" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="routing" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" edge="1" parent="1" source="routing" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="ui" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" edge="1" parent="1" source="core" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;dashed=1;" target="ui" value="digunakan">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" edge="1" parent="1" source="ui" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="state" value="baca / refresh">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" edge="1" parent="1" source="state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="repo" value="panggil kontrak">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" edge="1" parent="1" source="state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="local" value="sesi &amp; preferensi">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e7" edge="1" parent="1" source="models" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;dashed=1;" target="repo" value="tipe data">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" edge="1" parent="1" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="mock" value="USE_MOCK=true">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e9" edge="1" parent="1" source="repo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="api" value="USE_MOCK=false">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e10" edge="1" parent="1" source="mock" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="assets" value="baca aset">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e11" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;dashed=1;" target="backend" value="HTTP">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="navigation" name="02 - Navigasi dan fitur">
+        <mxGraphModel dx="711" dy="641" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1300" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#102B4E;strokeColor=#102B4E;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;fontColor=#FFFFFF;fontSize=23;align=left;" value="&lt;b&gt;CiputraCare Doctor | Navigasi &amp;amp; Fitur&lt;/b&gt;&lt;br&gt;Rute, kontrol sesi, dan kelompok halaman" vertex="1">
+                    <mxGeometry height="70" width="1480" x="40" y="20" as="geometry"/>
+                </mxCell>
+                <mxCell id="boot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;main.dart&lt;/b&gt;&lt;br&gt;Inisialisasi dan muat sesi" vertex="1">
+                    <mxGeometry height="70" width="340" x="610" y="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="guard" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#A78BFA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;GoRouter + authRedirect&lt;/b&gt;&lt;br&gt;Status: keluar / terkunci / masuk&lt;br&gt;PIN baru bila diperlukan" vertex="1">
+                    <mxGeometry height="100" width="420" x="570" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#FBBF24;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Autentikasi (di luar shell)&lt;/b&gt;&lt;br&gt;/login • /pin • /pin/buat&lt;br&gt;LoginPage • PinPage • AuthController" vertex="1">
+                    <mxGeometry height="100" width="380" x="40" y="250" as="geometry"/>
+                </mxCell>
+                <mxCell id="shell" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;AppShell — StatefulShellRoute.indexedStack&lt;/b&gt;&lt;br&gt;Lima tab; state navigasi tiap cabang dipertahankan" vertex="1">
+                    <mxGeometry height="90" width="840" x="360" y="420" as="geometry"/>
+                </mxCell>
+                <mxCell id="home" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Beranda&lt;/b&gt;&lt;br&gt;/beranda&lt;br&gt;Perhatian, ringkasan,&lt;br&gt;serah terima" vertex="1">
+                    <mxGeometry height="110" width="260" x="40" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="igd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;IGD&lt;/b&gt;&lt;br&gt;/igd&lt;br&gt;Daftar, pencarian,&lt;br&gt;filter pasien" vertex="1">
+                    <mxGeometry height="110" width="260" x="340" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="cip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;CipCare&lt;/b&gt;&lt;br&gt;/cipcare&lt;br&gt;Halaman chatbot MLLM" vertex="1">
+                    <mxGeometry height="110" width="260" x="640" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="lab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Lab&lt;/b&gt;&lt;br&gt;/lab&lt;br&gt;Daftar hasil lab masuk" vertex="1">
+                    <mxGeometry height="110" width="260" x="940" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="profile" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Profil&lt;/b&gt;&lt;br&gt;/profil&lt;br&gt;Tema, notifikasi,&lt;br&gt;biometrik, keluar" vertex="1">
+                    <mxGeometry height="110" width="280" x="1240" y="580" as="geometry"/>
+                </mxCell>
+                <mxCell id="patient" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#4ADE80;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Detail pasien — di luar shell&lt;/b&gt;&lt;br&gt;/pasien/:noReg&lt;br&gt;Tab: kajian | catatan | lab | disposisi" vertex="1">
+                    <mxGeometry height="100" width="540" x="200" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="labdetail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#4ADE80;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Detail laboratorium — di luar shell&lt;/b&gt;&lt;br&gt;lab/order/:noTrx • lab/order/:noTrx/pdf&lt;br&gt;lab/hari-ini • lab/tren&lt;br&gt;Di bawah rute pasien" vertex="1">
+                    <mxGeometry height="110" width="540" x="840" y="790" as="geometry"/>
+                </mxCell>
+                <mxCell id="kajian" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#4ADE80;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Detail kajian awal&lt;/b&gt;&lt;br&gt;/pasien/:noReg/kajian/:bagian&lt;br&gt;Enam bagian kajian" vertex="1">
+                    <mxGeometry height="90" width="540" x="200" y="990" as="geometry"/>
+                </mxCell>
+                <mxCell id="notif" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#FBBF24;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Notifikasi — di luar shell&lt;/b&gt;&lt;br&gt;/notifikasi&lt;br&gt;Diakses dari lonceng header tab" vertex="1">
+                    <mxGeometry height="90" width="540" x="840" y="990" as="geometry"/>
+                </mxCell>
+                <mxCell id="foot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;align=left;" value="KunciSesi mengamati aktivitas dan lifecycle aplikasi. /dev/widgets hanya tersedia saat debug.&lt;br&gt;Routes melakukan URL encoding untuk nomor registrasi dan transaksi." vertex="1">
+                    <mxGeometry height="80" width="1480" x="40" y="1170" as="geometry"/>
+                </mxCell>
+                <mxCell id="n1" edge="1" parent="1" source="boot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="guard" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n2" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="auth" value="belum masuk / PIN">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n3" edge="1" parent="1" source="guard" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="shell" value="sesi masuk">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n4" edge="1" parent="1" source="shell" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="home" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n5" edge="1" parent="1" source="shell" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="igd" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n6" edge="1" parent="1" source="shell" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="cip" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n7" edge="1" parent="1" source="shell" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="lab" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n8" edge="1" parent="1" source="shell" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="profile" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n9" edge="1" parent="1" source="igd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="patient" value="pilih pasien">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n10" edge="1" parent="1" source="lab" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="labdetail" value="pilih hasil / order">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n11" edge="1" parent="1" source="patient" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="kajian" value="pilih bagian">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="n12" edge="1" parent="1" source="patient" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeColor=#64748B;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#FFFFFF;" target="labdetail" value="tab hasil lab">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
