@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../../../core/widgets/async_body.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -51,7 +51,7 @@ class _KajianDetailPageState extends ConsumerState<KajianDetailPage> {
           children: [
             Text(_bagian.judul, style: context.teks.title),
             Text(
-              ['Kajian awal ${_bagian.nomor}/$total', ?nama].join(' Â· '),
+              ['Kajian awal ${_bagian.nomor}/$total', ?nama].join(' · '),
               style: context.teks.caption,
               overflow: TextOverflow.ellipsis,
             ),

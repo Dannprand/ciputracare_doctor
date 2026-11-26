@@ -68,7 +68,7 @@ class _HeaderBeranda extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 20, 28, 24),
+          padding: AppSpacing.header,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -159,7 +159,7 @@ class _Isi extends StatelessWidget {
     final r = ringkasan;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(28, 0, 28, 40),
+      padding: AppSpacing.tabBody,
       children: [
         IntrinsicHeight(
           child: Row(

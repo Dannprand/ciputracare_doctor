@@ -1,4 +1,4 @@
-﻿import 'dart:math' as math;
+import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -64,7 +64,7 @@ class _TrenPageState extends ConsumerState<TrenPage> {
               height: AppSpacing.minTouch + AppSpacing.s4,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s2),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter, vertical: AppSpacing.s2),
                 itemCount: pilihan.length,
                 separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.s2),
                 itemBuilder: (context, i) {
@@ -77,7 +77,7 @@ class _TrenPageState extends ConsumerState<TrenPage> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter),
               child: tren.when(
                 loading: () => const Padding(
                   padding: EdgeInsets.all(AppSpacing.s8),
@@ -144,7 +144,7 @@ class _Isi extends StatelessWidget {
                 ],
               ),
               if (t.rujukan.length == 2)
-                Text('Rujukan ${_angka(t.rujukan[0])}â€“${_angka(t.rujukan[1])}', style: context.teks.small),
+                Text('Rujukan ${_angka(t.rujukan[0])}–${_angka(t.rujukan[1])}', style: context.teks.small),
               const SizedBox(height: AppSpacing.s4),
               AspectRatio(
                 aspectRatio: 1.6,
@@ -277,7 +277,7 @@ class _Grafik extends StatelessWidget {
   }
 }
 
-/// 452.0 â†’ "452", 3.1 â†’ "3,1".
+/// 452.0 → "452", 3.1 → "3,1".
 String _angka(num v) {
   if (v == v.roundToDouble()) return v.round().toString();
   return v.toString().replaceAll('.', ',');

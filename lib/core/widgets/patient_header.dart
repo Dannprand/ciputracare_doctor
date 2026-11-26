@@ -37,7 +37,7 @@ class _PatientHeaderState extends State<PatientHeader> {
 
     return Container(
       color: context.warna.surfaceRaised,
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s3),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.gutter, 0, AppSpacing.gutter, AppSpacing.s3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -74,7 +74,11 @@ void main() {
     expect(find.text('Catatan belum diverifikasi'), findsOneWidget);
     expect(find.text('Dari 4 pasien'), findsOneWidget);
     expect(find.text('Lab diproses'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Serah terima · dr. Yohanes (shift malam)'), 200);
+    await tester.scrollUntilVisible(
+      find.text('Serah terima · dr. Yohanes (shift malam)'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Serah terima · dr. Yohanes (shift malam)'), findsOneWidget);
     expect(find.byType(FilledButton), findsNothing);
   });

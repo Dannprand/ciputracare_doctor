@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,10 +33,10 @@ class ProfilPage extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TabPageHeader(title: 'Profil', subtitle: [?dokter?.nama, ?dokter?.unit].join(' Â· ')),
+          TabPageHeader(title: 'Profil', subtitle: [?dokter?.nama, ?dokter?.unit].join(' · ')),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s5, AppSpacing.s4, AppSpacing.s6),
+              padding: AppSpacing.tabBody,
               children: [
                 if (dokter != null) _KartuDokter(dokter),
                 const SizedBox(height: AppSpacing.s4),
@@ -49,19 +49,6 @@ class ProfilPage extends ConsumerWidget {
                       onTap: () => context.push(Routes.notifikasi),
                     ),
                   ],
-                ),
-                const SizedBox(height: AppSpacing.s6),
-                const SectionTitle('Tampilan'),
-                const SizedBox(height: AppSpacing.s3),
-                SegmentedTabs(
-                  segmen: const [
-                    (label: 'Terang', count: null),
-                    (label: 'Gelap', count: null),
-                  ],
-                  selected: const [ThemeMode.light, ThemeMode.dark].indexOf(ref.watch(temaProvider)),
-                  onChanged: (i) => ref
-                      .read(temaProvider.notifier)
-                      .atur(const [ThemeMode.light, ThemeMode.dark][i]),
                 ),
                 const SizedBox(height: AppSpacing.s6),
                 const SectionTitle('Keamanan dan pemberitahuan'),
@@ -94,7 +81,7 @@ class ProfilPage extends ConsumerWidget {
                       onChanged: ref.read(preferensiProvider.notifier).aturNotifLab,
                     ),
                     _Saklar(
-                      judul: 'Pasien baru triage 1â€“2',
+                      judul: 'Pasien baru triage 1–2',
                       keterangan: 'Bunyi dan getar',
                       nilai: pref.notifPasienBaru,
                       onChanged: ref.read(preferensiProvider.notifier).aturNotifPasienBaru,
@@ -122,7 +109,7 @@ class ProfilPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.s4),
                 Text(
-                  'CiputraCare Doctor $_versi Â· data dari MEDINFRAS (hanya baca)',
+                  'CiputraCare Doctor $_versi · data dari MEDINFRAS (hanya baca)',
                   style: context.teks.small,
                   textAlign: TextAlign.center,
                 ),
@@ -193,7 +180,7 @@ class _KartuDokter extends StatelessWidget {
                   TextSpan(
                     style: context.teks.caption,
                     children: [
-                      TextSpan(text: 'Dokter ${dokter.unit} Â· kode '),
+                      TextSpan(text: 'Dokter ${dokter.unit} · kode '),
                       TextSpan(
                         text: dokter.kode,
                         style: context.teks.data.copyWith(color: context.warna.inkMuted),
@@ -203,7 +190,7 @@ class _KartuDokter extends StatelessWidget {
                 ),
                 if (shift != null && shift.isNotEmpty)
                   Text(
-                    '${dokter.unit} Â· shift ${shift[0].toLowerCase()}${shift.substring(1)}',
+                    '${dokter.unit} · shift ${shift[0].toLowerCase()}${shift.substring(1)}',
                     style: context.teks.caption.copyWith(color: context.warna.ink, fontWeight: FontWeight.w600),
                   ),
               ],

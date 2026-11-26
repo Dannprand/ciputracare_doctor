@@ -22,8 +22,6 @@ Future<void> pumpThemed(WidgetTester tester, Widget child) async {
       home: Scaffold(body: SingleChildScrollView(child: child)),
     ),
   );
-  // Font Google tidak tersedia offline saat test; galat pemuatannya diabaikan.
-  tester.takeException();
 }
 
 /// Warna teks pada span pertama yang memuat [text].
@@ -96,8 +94,6 @@ Future<void> settle(WidgetTester tester) async {
     await tester.pump();
   }
   await tester.pumpAndSettle();
-  // Font Google tidak tersedia offline saat test.
-  tester.takeException();
 }
 
 /// Pasang aplikasi lengkap (router + sesi) dengan penyimpanan & biometrik palsu.

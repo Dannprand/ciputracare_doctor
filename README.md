@@ -20,7 +20,7 @@ Sekarang aplikasi memakai **data contoh fiktif** (`assets/mock/*.json`).
 - "Ingat perangkat" aktif → buat PIN 6 digit (disimpan lokal, di-hash) → berikutnya buka dengan PIN/biometrik.
 - Rekam lengkap hanya ada untuk **Hendra Kusuma** (Bed 2); pasien lain menampilkan "Data pasien belum tersedia".
 - Pratinjau widget bersama (mode debug): rute `/dev/widgets`.
-- Mode terang/gelap: Profil → Tampilan (Sistem · Terang · Gelap), disimpan lokal.
+- Tampilan aplikasi selalu menggunakan tema terang.
 - PDF hasil lab: Detail order → **PDF** (order selesai). Data contoh memakai satu PDF fiktif untuk semua order.
 
 Opsi build (`--dart-define`):

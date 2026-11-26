@@ -87,15 +87,13 @@ void main() {
     expect(store.values, isEmpty);
   });
 
-  testWidgets('Tampilan → Gelap: tema berganti & tersimpan lokal', (tester) async {
+  testWidgets('Preferensi gelap lama tetap membuka profil terang', (tester) async {
     layarPonsel(tester);
-    final store = MemoryKeyValueStore();
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    final store = MemoryKeyValueStore()..values['pref_tema'] = 'dark';
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.profil, store: store);
-    expect(Theme.of(tester.element(find.text('Tampilan'))).brightness, Brightness.light);
-
-    await tester.tap(find.text('Gelap'));
-    await settle(tester);
-    expect(store.values['pref_tema'], 'dark');
-    expect(Theme.of(tester.element(find.text('Tampilan'))).brightness, Brightness.dark);
+    expect(find.text('Gelap'), findsNothing);
+    expect(Theme.of(tester.element(find.text('Keamanan dan pemberitahuan'))).brightness, Brightness.light);
   });
 }

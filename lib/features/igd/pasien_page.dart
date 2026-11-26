@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,8 +16,8 @@ import 'disposisi/disposisi_tab.dart';
 import 'kajian/kajian_tab.dart';
 import '../notif/notif_providers.dart';
 
-/// Halaman pasien: header pasien + tab Kajian awal Â· Catatan Â· Hasil lab Â· Disposisi.
-/// Isi tab dibuat di langkah 8â€“11.
+/// Halaman pasien: header pasien + tab Kajian awal · Catatan · Hasil lab · Disposisi.
+/// Isi tab dibuat di langkah 8–11.
 class PasienPage extends ConsumerWidget {
   const PasienPage({super.key, required this.noReg, this.initialTab = PasienTab.kajian});
 
@@ -89,17 +89,17 @@ class PasienPage extends ConsumerWidget {
   }
 }
 
-/// "36 th" â†’ "36 tahun"; bentuk lain apa adanya.
+/// "36 th" → "36 tahun"; bentuk lain apa adanya.
 String umurLengkap(String umur) => umur.replaceFirst(RegExp(r'\s*th$'), ' tahun');
 
-/// "L" â†’ "Laki-laki", "P" â†’ "Perempuan"; bentuk lain apa adanya.
+/// "L" → "Laki-laki", "P" → "Perempuan"; bentuk lain apa adanya.
 String jenisKelaminLengkap(String jk) => switch (jk.trim().toUpperCase()) {
   'L' => 'Laki-laki',
   'P' => 'Perempuan',
   _ => jk,
 };
 
-/// Nama + "Bed 2 Â· 36 tahun Â· Laki-laki" + badge No. RM (huruf mono).
+/// Nama + "Bed 2 · 36 tahun · Laki-laki" + badge No. RM (huruf mono).
 class _JudulPasien extends StatelessWidget {
   const _JudulPasien(this.h);
 
@@ -115,7 +115,7 @@ class _JudulPasien extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                '${h.bed} Â· ${umurLengkap(h.umur)} Â· ${jenisKelaminLengkap(h.jk)}',
+                '${h.bed} · ${umurLengkap(h.umur)} · ${jenisKelaminLengkap(h.jk)}',
                 style: context.teks.caption,
                 overflow: TextOverflow.ellipsis,
               ),

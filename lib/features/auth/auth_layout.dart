@@ -3,6 +3,7 @@ import 'package:lottie/lottie.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_background.dart';
 
 class IlustrasiDokter extends StatelessWidget {
@@ -17,6 +18,7 @@ class IlustrasiDokter extends StatelessWidget {
     width: ukuran,
     fit: BoxFit.contain,
     animate: !MediaQuery.disableAnimationsOf(context),
+    repeat: false,
     decoder: (bytes) => LottieComposition.decodeZip(
       bytes,
       filePicker: (files) {
@@ -46,7 +48,7 @@ class LoginLayout extends StatelessWidget {
         child: SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.gutter, vertical: 12),
               child: ConstrainedBox(
                 constraints: BoxConstraints(minHeight: (constraints.maxHeight - 24).clamp(0, double.infinity)),
                 child: Center(
@@ -197,7 +199,7 @@ class AuthLayout extends StatelessWidget {
                         child: ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 480),
                           child: Padding(
-                            padding: EdgeInsets.fromLTRB(24, latarTerang ? 20 : 48, 24, 12),
+                            padding: EdgeInsets.fromLTRB(AppSpacing.gutter, latarTerang ? 20 : 48, AppSpacing.gutter, 12),
                             child: DefaultTextStyle(style: context.teks.body, child: child),
                           ),
                         ),

@@ -1,9 +1,8 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/widgets/widgets.dart';
@@ -39,7 +38,7 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
           children: [
             Text('Hasil lab hari ini', style: context.teks.title),
             Text(
-              [?h?.nama, ?h?.bed, if (selesai != null) '$selesai order selesai'].join(' Â· '),
+              [?h?.nama, ?h?.bed, if (selesai != null) '$selesai order selesai'].join(' · '),
               style: context.teks.caption,
               overflow: TextOverflow.ellipsis,
             ),
@@ -67,7 +66,7 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
       final validasi = o.waktu.length > 3 ? o.waktu[3] : null;
       kelompok.add((
         o.judul,
-        [if (sampel != null) 'sampel $sampel', if (validasi != null) 'validasi $validasi'].join(' Â· '),
+        [if (sampel != null) 'sampel $sampel', if (validasi != null) 'validasi $validasi'].join(' · '),
         items,
       ));
     }
@@ -76,7 +75,7 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+      padding: AppSpacing.pageBody,
       children: [
         SegmentedTabs(
           segmen: [(label: 'Di luar rujukan', count: luar), (label: 'Semua', count: l.hasil.length)],

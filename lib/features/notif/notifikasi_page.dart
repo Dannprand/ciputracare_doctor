@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -34,24 +34,7 @@ class _NotifikasiPageState extends ConsumerState<NotifikasiPage> {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        titleSpacing: context.canPop() ? 0 : AppSpacing.s4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Notifikasi', style: context.teks.title),
-            Text(belum == 0 ? 'Semua sudah dibaca' : '$belum belum dibaca', style: context.teks.caption),
-          ],
-        ),
-        actions: [
-          if (belum > 0)
-            TextButton(
-              onPressed: () => ref.read(notifDibacaProvider.notifier).tandai(semua.map((n) => n.id)),
-              child: const Text('Tandai semua dibaca'),
-            ),
-          const SizedBox(width: AppSpacing.s2),
-        ],
-      ),
+      appBar: AppBar(title: Text('Notifikasi', style: context.teks.title)),
       body: AsyncBody(
         value: notif,
         judulGalat: 'Gagal memuat notifikasi',
@@ -62,8 +45,35 @@ class _NotifikasiPageState extends ConsumerState<NotifikasiPage> {
             onRefresh: () => ref.refresh(notifikasiProvider.future),
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s3, AppSpacing.s4, AppSpacing.s6),
+              padding: AppSpacing.pageBody,
               children: [
+                SurfaceCard(
+                  bayangan: true,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.notifications_active_outlined, color: context.warna.brand),
+                          const SizedBox(width: AppSpacing.s3),
+                          Expanded(
+                            child: Text(
+                              belum == 0 ? 'Semua sudah dibaca' : '$belum belum dibaca',
+                              style: context.teks.section,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (belum > 0)
+                        TextButton.icon(
+                          icon: const Icon(Icons.done_all_rounded),
+                          label: const Text('Tandai semua dibaca'),
+                          onPressed: () => ref.read(notifDibacaProvider.notifier).tandai(semua.map((n) => n.id)),
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s4),
                 Wrap(
                   spacing: AppSpacing.s2,
                   children: [
@@ -123,7 +133,7 @@ class _BarisNotif extends StatelessWidget {
     };
 
     return Material(
-      color: belumDibaca ? context.warna.brandSoft : context.warna.surfaceRaised,
+      color: context.warna.surfaceRaised,
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.all(AppRadius.lg),
         side: BorderSide(color: belumDibaca ? context.warna.brandPastel : context.warna.line),
@@ -140,7 +150,7 @@ class _BarisNotif extends StatelessWidget {
                 width: AppSpacing.s8 + AppSpacing.s1,
                 height: AppSpacing.s8 + AppSpacing.s1,
                 decoration: BoxDecoration(
-                  color: tone == ChipTone.info ? context.warna.surfaceRaised : tone.background(context.warna),
+                  color: tone.background(context.warna),
                   borderRadius: const BorderRadius.all(AppRadius.md),
                 ),
                 child: Icon(ikon, color: tone.foreground(context.warna), size: AppSize.icon - AppSpacing.s1),
@@ -160,6 +170,7 @@ class _BarisNotif extends StatelessWidget {
                         Text(n.jam, style: context.teks.small),
                       ],
                     ),
+                    const SizedBox(height: AppSpacing.s1),
                     Text(n.isi, style: context.teks.caption),
                   ],
                 ),

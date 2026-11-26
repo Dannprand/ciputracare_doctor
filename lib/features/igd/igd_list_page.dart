@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,7 +46,7 @@ class _IgdListPageState extends ConsumerState<IgdListPage> {
           TabPageHeader(
             title: 'Pasien IGD',
             label: 'Emergency Unit',
-            subtitle: [formatHariTanggal(DateTime.now()), ?dokter?.nama].join(' Â· '),
+            subtitle: [formatHariTanggal(DateTime.now()), ?dokter?.nama].join(' · '),
           ),
           Expanded(
             child: AsyncBody(
@@ -68,13 +68,13 @@ class _IgdListPageState extends ConsumerState<IgdListPage> {
     final kueri = _cari.text.trim();
     final tampil = saringPasien(semua, hanyaSaya: _hanyaSaya, kueri: kueri);
     final keterangan = kueri.isEmpty
-        ? '${tampil.length} pasien Â· urut triage, lalu jam datang Â· diperbarui ${formatJam(diperbarui)}'
-        : '${tampil.length} hasil untuk â€œ$kueriâ€';
+        ? '${tampil.length} pasien · urut triage, lalu jam datang · diperbarui ${formatJam(diperbarui)}'
+        : '${tampil.length} hasil untuk “$kueri”';
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+      padding: AppSpacing.tabBody,
       children: [
         SegmentedTabs(
           segmen: [
