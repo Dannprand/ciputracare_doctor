@@ -9,6 +9,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/widgets/widgets.dart';
+import '../../core/widgets/app_background.dart';
 import '../../data/models/beranda.dart';
 import '../../data/models/dokter.dart';
 import '../../data/providers.dart';
@@ -26,126 +27,24 @@ class BerandaPage extends ConsumerWidget {
     final sekarang = DateTime.now();
 
     return Scaffold(
-      backgroundColor: context.warna.canvas,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _HeaderBeranda(
-            judul: judulSapaan(sekarang, dokter),
-            info: infoShift(sekarang, dokter),
-            belumDibaca: ref.watch(jumlahBelumDibacaProvider),
-          ),
-          Expanded(
-            child: AsyncBody(
-              value: ringkasan,
-              judulGalat: 'Gagal memuat beranda',
-              onRetry: () => ref.invalidate(ringkasanBerandaProvider),
-              builder: (r, diperbarui) => RefreshIndicator(
-                onRefresh: () => ref.refresh(ringkasanBerandaProvider.future),
-                child: _Isi(ringkasan: r, diperbarui: diperbarui),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HeaderBeranda extends StatelessWidget {
-  const _HeaderBeranda({required this.judul, required this.info, required this.belumDibaca});
-
-  final String judul;
-  final List<HeaderInfo> info;
-  final int belumDibaca;
-
-  @override
-  Widget build(BuildContext context) {
-    final warna = context.warna;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [warna.chrome, warna.chromeStrong],
-          ),
-        ),
-        child: Stack(
+      backgroundColor: context.warna.surfaceRaised,
+      body: AppBackground(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Positioned(
-              right: -74,
-              top: -100,
-              child: Container(
-                width: 250,
-                height: 250,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: warna.onChrome.withValues(alpha: 0.07), width: 34),
-                ),
-              ),
+            _HeaderBeranda(
+              judul: judulSapaan(sekarang, dokter),
+              info: infoShift(sekarang, dokter),
+              belumDibaca: ref.watch(jumlahBelumDibacaProvider),
             ),
-            SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 38),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Image.asset(
-                          'assets/images/White Medical Wave Logo.png',
-                          width: 40,
-                          height: 36,
-                          fit: BoxFit.contain,
-                          semanticLabel: 'CiputraCare Doctor',
-                        ),
-                        Badge(
-                          isLabelVisible: belumDibaca > 0,
-                          label: Text(belumDibaca > 99 ? '99+' : '$belumDibaca'),
-                          child: IconButton(
-                            tooltip: 'Notifikasi',
-                            style: IconButton.styleFrom(
-                              backgroundColor: warna.onChrome.withValues(alpha: 0.12),
-                              foregroundColor: warna.onChrome,
-                            ),
-                            onPressed: () => context.push(Routes.notifikasi),
-                            icon: const Icon(Icons.notifications_none_rounded),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.s6),
-                    Semantics(
-                      header: true,
-                      child: Text(judul, style: context.teks.display.copyWith(color: warna.onChrome)),
-                    ),
-                    const SizedBox(height: AppSpacing.s2),
-                    Wrap(
-                      spacing: AppSpacing.s4,
-                      runSpacing: AppSpacing.s1,
-                      children: [
-                        for (final detail in info)
-                          Text(detail.teks, style: context.teks.caption.copyWith(color: warna.onBrandMuted)),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            // Panel isi melengkung ke atas, masuk ke area biru.
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              height: 20,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: warna.canvas,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            Expanded(
+              child: AsyncBody(
+                value: ringkasan,
+                judulGalat: 'Gagal memuat beranda',
+                onRetry: () => ref.invalidate(ringkasanBerandaProvider),
+                builder: (r, diperbarui) => RefreshIndicator(
+                  onRefresh: () => ref.refresh(ringkasanBerandaProvider.future),
+                  child: _Isi(ringkasan: r, diperbarui: diperbarui),
                 ),
               ),
             ),
@@ -156,7 +55,69 @@ class _HeaderBeranda extends StatelessWidget {
   }
 }
 
-/// "Selamat pagi, dr. Andreas" (nama depan saja).
+class _HeaderBeranda extends StatelessWidget {
+  const _HeaderBeranda({required this.judul, required this.info, required this.belumDibaca});
+  final String judul;
+  final List<HeaderInfo> info;
+  final int belumDibaca;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(28, 20, 28, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Image.asset(
+                    'assets/images/logo_ikon_transparan.png',
+                    width: 44,
+                    height: 44,
+                    fit: BoxFit.contain,
+                    color: Theme.of(context).brightness == Brightness.dark ? context.warna.brand : null,
+                    semanticLabel: 'CiputraCare Doctor',
+                  ),
+                  Badge(
+                    isLabelVisible: belumDibaca > 0,
+                    label: Text(
+                      belumDibaca > 99 ? '99+' : '$belumDibaca',
+                      style: context.teks.small.copyWith(color: Theme.of(context).colorScheme.onError),
+                    ),
+                    child: IconButton.filledTonal(
+                      tooltip: 'Notifikasi',
+                      onPressed: () => context.push(Routes.notifikasi),
+                      icon: const Icon(Icons.notifications_none_rounded),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s3),
+              Semantics(
+                header: true,
+                child: Text(judul, style: context.teks.title, textAlign: TextAlign.left),
+              ),
+              const SizedBox(height: AppSpacing.s1),
+              Text(
+                info.map((item) => item.teks).join(' · '),
+                style: context.teks.small,
+                textAlign: TextAlign.left,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 String judulSapaan(DateTime t, Dokter? dokter) {
   final sapa = switch (t.hour) {
     >= 4 && < 11 => 'Selamat pagi',
@@ -170,7 +131,7 @@ String judulSapaan(DateTime t, Dokter? dokter) {
   return '$sapa, $nama';
 }
 
-/// Chip header: "Rabu, 28 Okt" Â· "Shift pagi Â· 07.00â€“14.00".
+/// Chip header: "Rabu, 28 Okt" · "Shift pagi · 07.00–14.00".
 List<HeaderInfo> infoShift(DateTime t, Dokter? dokter) {
   final shift = dokter?.shift;
   return [
@@ -179,14 +140,12 @@ List<HeaderInfo> infoShift(DateTime t, Dokter? dokter) {
   ];
 }
 
-/// "Pagi 07â€“14" â†’ "Shift pagi Â· 07.00â€“14.00" (penulisan jam Indonesia). Bentuk lain ditampilkan apa adanya.
+/// "Pagi 07–14" → "Shift pagi · 07.00–14.00" (penulisan jam Indonesia). Bentuk lain ditampilkan apa adanya.
 String formatShift(String shift) {
-  final m = RegExp(
-    r'^(\S+)\s+(\d{1,2})(?:[.:](\d{2}))?\s*[â€“-]\s*(\d{1,2})(?:[.:](\d{2}))?$',
-  ).firstMatch(shift.trim());
+  final m = RegExp(r'^(\S+)\s+(\d{1,2})(?:[.:](\d{2}))?\s*[–-]\s*(\d{1,2})(?:[.:](\d{2}))?$').firstMatch(shift.trim());
   if (m == null) return 'Shift ${shift[0].toLowerCase()}${shift.substring(1)}';
   String jam(String h, String? mnt) => '${h.padLeft(2, '0')}.${mnt ?? '00'}';
-  return 'Shift ${m[1]!.toLowerCase()} Â· ${jam(m[2]!, m[3])}â€“${jam(m[4]!, m[5])}';
+  return 'Shift ${m[1]!.toLowerCase()} · ${jam(m[2]!, m[3])}–${jam(m[4]!, m[5])}';
 }
 
 class _Isi extends StatelessWidget {
@@ -200,10 +159,8 @@ class _Isi extends StatelessWidget {
     final r = ringkasan;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s5),
+      padding: const EdgeInsets.fromLTRB(28, 0, 28, 40),
       children: [
-        const SectionTitle('Ringkasan'),
-        const SizedBox(height: AppSpacing.s3),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -214,7 +171,7 @@ class _Isi extends StatelessWidget {
                   label: 'Pasien IGD saya',
                   angka: r.pasienSaya,
                   total: r.pasienIgd,
-                  keterangan: 'dari ${r.pasienIgd} pasien di IGD',
+                  keterangan: 'Dari ${r.pasienIgd} pasien',
                   onTap: () => context.go(Routes.igd),
                 ),
               ),
@@ -225,7 +182,33 @@ class _Isi extends StatelessWidget {
                   label: 'Hasil lab baru',
                   angka: r.labSelesai,
                   total: r.labSelesai + r.labDiproses,
-                  keterangan: r.labDiproses == 0 ? 'semua selesai' : '${r.labDiproses} masih diproses',
+                  onTap: () => context.go(Routes.lab),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.s3),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _KartuAngka(
+                  ikon: Icons.groups_outlined,
+                  label: 'Total pasien IGD',
+                  angka: r.pasienIgd,
+                  total: r.pasienIgd,
+                  onTap: () => context.go(Routes.igd),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.s3),
+              Expanded(
+                child: _KartuAngka(
+                  ikon: Icons.hourglass_top_rounded,
+                  label: 'Lab diproses',
+                  angka: r.labDiproses,
+                  total: r.labSelesai + r.labDiproses,
                   onTap: () => context.go(Routes.lab),
                 ),
               ),
@@ -233,38 +216,94 @@ class _Isi extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.s5),
-        const SectionTitle('Perlu perhatian'),
+        Semantics(header: true, child: Text('Perlu perhatian', style: context.teks.section)),
         const SizedBox(height: AppSpacing.s3),
-        ListCard(
-          children: r.perhatian.isEmpty
-              ? [const ListCardItem(title: 'Tidak ada yang perlu perhatian')]
-              : [for (final item in r.perhatian) _ItemPerhatianRow(item)],
+        if (r.perhatian.isEmpty)
+          const ListCard(children: [ListCardItem(title: 'Tidak ada yang perlu perhatian')])
+        else
+          LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.only(bottom: AppSpacing.s2),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = 0; i < r.perhatian.length; i++) ...[
+                      if (i > 0) const SizedBox(width: AppSpacing.s2),
+                      SizedBox(
+                        width: r.perhatian.length == 1
+                            ? constraints.maxWidth
+                            : (constraints.maxWidth * 0.82).clamp(0.0, 300.0),
+                        child: _KartuPerhatian(r.perhatian[i]),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        if (r.serahTerima != null) ...[const SizedBox(height: AppSpacing.s5), _KartuSerahTerima(r.serahTerima!)],
+        const SizedBox(height: AppSpacing.s4),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
+          children: [
+            Icon(Icons.schedule_outlined, size: 14, color: context.warna.inkMuted),
+            const SizedBox(width: AppSpacing.s1),
+            Flexible(child: Text('Beranda diperbarui pukul ${formatJam(diperbarui)}', style: context.teks.small)),
+          ],
         ),
-        if (r.serahTerima != null) ...[const SizedBox(height: AppSpacing.s6), _KartuSerahTerima(r.serahTerima!)],
-        const SizedBox(height: AppSpacing.s5),
-        Text('Diperbarui ${formatJam(diperbarui)}', style: context.teks.small, textAlign: TextAlign.center),
       ],
     );
   }
 }
 
-class _ItemPerhatianRow extends StatelessWidget {
-  const _ItemPerhatianRow(this.item);
+class _KartuPerhatian extends StatelessWidget {
+  const _KartuPerhatian(this.item);
 
   final ItemPerhatian item;
 
   @override
   Widget build(BuildContext context) {
-    final (tone, tab) = switch (item.jenis) {
-      JenisPerhatian.nilaiKritis => (ChipTone.danger, PasienTab.lab),
-      JenisPerhatian.kajianBelumDiisi => (ChipTone.warn, PasienTab.kajian),
-      JenisPerhatian.cpptBelumDiverifikasi => (ChipTone.warn, PasienTab.catatan),
+    final warna = context.warna;
+    final (ikon, aksen, latar, tab) = switch (item.jenis) {
+      JenisPerhatian.nilaiKritis => (Icons.science_outlined, warna.danger, warna.dangerSoft, PasienTab.lab),
+      JenisPerhatian.kajianBelumDiisi => (Icons.assignment_outlined, warna.amber, warna.amberSoft, PasienTab.kajian),
+      JenisPerhatian.cpptBelumDiverifikasi => (
+        Icons.fact_check_outlined,
+        warna.amber,
+        warna.amberSoft,
+        PasienTab.catatan,
+      ),
     };
-    return ListCardItem(
-      leading: StatusDot(tone: tone),
-      title: item.judul,
-      subtitle: item.keterangan,
-      onTap: () => context.push(Routes.pasien(item.noReg, tab: tab)),
+    return Material(
+      color: latar,
+      elevation: 2,
+      shadowColor: warna.chromeStrong.withValues(alpha: 0.24),
+      borderRadius: const BorderRadius.all(AppRadius.lg),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push(Routes.pasien(item.noReg, tab: tab)),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.s3),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Icon(ikon, color: aksen, size: AppSize.icon),
+                  Icon(Icons.arrow_forward_rounded, size: AppSize.iconSm, color: warna.inkMuted),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s2),
+              Text(item.judul, style: context.teks.bodyStrong),
+              const SizedBox(height: AppSpacing.s1),
+              Text(item.keterangan, style: context.teks.small, maxLines: 2, overflow: TextOverflow.ellipsis),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -275,7 +314,7 @@ class _KartuAngka extends StatelessWidget {
     required this.label,
     required this.angka,
     required this.total,
-    required this.keterangan,
+    this.keterangan,
     required this.onTap,
   });
 
@@ -283,13 +322,15 @@ class _KartuAngka extends StatelessWidget {
   final String label;
   final int angka;
   final int total;
-  final String keterangan;
+  final String? keterangan;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Material(
       color: context.warna.surfaceRaised,
+      elevation: 2,
+      shadowColor: context.warna.chromeStrong.withValues(alpha: 0.24),
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.all(AppRadius.lg),
         side: BorderSide(color: context.warna.line),
@@ -306,14 +347,16 @@ class _KartuAngka extends StatelessWidget {
                 children: [
                   _GrafikRingkasan(ikon: ikon, angka: angka, total: total),
                   const SizedBox(width: AppSpacing.s2),
-                  Expanded(child: Text('$angka', style: context.teks.display)),
-                  Icon(Icons.chevron_right_rounded, size: AppSize.iconSm, color: context.warna.inkMuted),
+                  Expanded(child: Text('$angka', style: context.teks.titleLg)),
+                  const Icon(Icons.chevron_right_rounded, size: AppSize.iconSm),
                 ],
               ),
               const SizedBox(height: AppSpacing.s2),
               Text(label, style: context.teks.bodyStrong),
-              const SizedBox(height: AppSpacing.s1),
-              Text(keterangan, style: context.teks.small),
+              if (keterangan case final teks?) ...[
+                const SizedBox(height: AppSpacing.s1),
+                Text(teks, style: context.teks.small),
+              ],
             ],
           ),
         ),
@@ -367,18 +410,38 @@ class _KartuSerahTerima extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final warna = context.warna;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s4),
-      decoration: BoxDecoration(color: context.warna.goldSoft, borderRadius: BorderRadius.all(AppRadius.lg)),
-      child: Column(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(colors: [warna.brandSoft, warna.surfaceRaised]),
+        border: Border.all(color: warna.brandPastel),
+        borderRadius: const BorderRadius.all(AppRadius.lg),
+      ),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            ['Serah terima', if (serahTerima.dari.isNotEmpty) serahTerima.dari].join(' Â· '),
-            style: context.teks.caption.copyWith(color: context.warna.goldStrong, fontWeight: FontWeight.w700),
+          DecoratedBox(
+            decoration: BoxDecoration(color: warna.surfaceRaised, shape: BoxShape.circle),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.s2),
+              child: Icon(Icons.forum_outlined, color: warna.brand, size: AppSize.iconSm),
+            ),
           ),
-          const SizedBox(height: AppSpacing.s1),
-          Text(serahTerima.isi, style: context.teks.body),
+          const SizedBox(width: AppSpacing.s3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  ['Serah terima', if (serahTerima.dari.isNotEmpty) serahTerima.dari].join(' · '),
+                  style: context.teks.bodyStrong,
+                ),
+                const SizedBox(height: AppSpacing.s1),
+                Text(serahTerima.isi, style: context.teks.small),
+              ],
+            ),
+          ),
         ],
       ),
     );

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -9,8 +9,6 @@ import '../../core/theme/app_text.dart';
 import '../../data/repositories/auth_repository.dart';
 import 'auth_controller.dart';
 import 'auth_layout.dart';
-
-
 
 /// Masuk dengan akun Medinfras (kode dokter atau email + kata sandi).
 class LoginPage extends ConsumerStatefulWidget {
@@ -59,101 +57,114 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final auth = ref.watch(authControllerProvider);
-    final labelStyle = context.teks.caption.copyWith(color: context.warna.ink, fontWeight: FontWeight.w600);
-
-    return AuthLayout(child: AutofillGroup(
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text('Selamat datang', style: context.teks.titleLg, textAlign: TextAlign.center),
-                    const SizedBox(height: AppSpacing.s2),
-                    Text('Masuk ke akun Anda', style: context.teks.caption, textAlign: TextAlign.center),
-                    if (auth.pesan != null) ...[const SizedBox(height: AppSpacing.s4), _Pemberitahuan(auth.pesan!)],
-                    const SizedBox(height: AppSpacing.s6),
-                    Text('Kode dokter atau email', style: labelStyle),
-                    const SizedBox(height: AppSpacing.s2),
-                    TextFormField(
-                      controller: _kode,
-                      enabled: !_sibuk,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.username],
-                      autocorrect: false,
-                      style: context.teks.body,
-                      decoration: const InputDecoration(prefixIcon: Icon(Icons.person_outline), hintText: 'mis. D0412'),
-                      validator: (v) => (v ?? '').trim().isEmpty ? 'Isi kode dokter atau email.' : null,
-                    ),
-                    const SizedBox(height: AppSpacing.s4),
-                    Text('Kata sandi', style: labelStyle),
-                    const SizedBox(height: AppSpacing.s2),
-                    TextFormField(
-                      controller: _sandi,
-                      enabled: !_sibuk,
-                      obscureText: !_sandiTerlihat,
-                      textInputAction: TextInputAction.done,
-                      autofillHints: const [AutofillHints.password],
-                      onFieldSubmitted: (_) => _masuk(),
-                      style: context.teks.body,
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.lock_outline),
-                        suffixIcon: IconButton(
-                          tooltip: _sandiTerlihat ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi',
-                          onPressed: () => setState(() => _sandiTerlihat = !_sandiTerlihat),
-                          icon: Icon(_sandiTerlihat ? Icons.visibility_off_outlined : Icons.visibility_outlined),
-                        ),
-                      ),
-                      validator: (v) => (v ?? '').isEmpty ? 'Isi kata sandi.' : null,
-                    ),
-                    if (_galat != null) ...[const SizedBox(height: AppSpacing.s3), _Galat(_galat!)],
-                    const SizedBox(height: AppSpacing.s3),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: MergeSemantics(
-                            child: Row(
-                              children: [
-                                Switch(value: _ingat, onChanged: _sibuk ? null : (v) => setState(() => _ingat = v)),
-                                const SizedBox(width: AppSpacing.s2),
-                                Flexible(child: Text('Ingat perangkat', style: context.teks.body)),
-                              ],
-                            ),
-                          ),
-                        ),
-                        TextButton(onPressed: _lupaSandi, child: const Text('Lupa kata sandi?')),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.s4),
-                    FilledButton(
-                      onPressed: _sibuk ? null : _masuk,
-                      child: _sibuk
-                          ? SizedBox.square(
-                              dimension: AppSize.icon,
-                              child: CircularProgressIndicator(
-                                strokeWidth: AppSize.stroke,
-                                color: context.warna.onBrand,
-                              ),
-                            )
-                          : const Text('Masuk'),
-                    ),
-                    if (auth.status == AuthStatus.terkunci) ...[
-                      const SizedBox(height: AppSpacing.s3),
-                      FilledButton.tonalIcon(
-                        onPressed: _sibuk ? null : () => context.go(Routes.pin),
-                        style: FilledButton.styleFrom(
-                          backgroundColor: context.warna.brandSoft,
-                          foregroundColor: context.warna.brand,
-                          side: BorderSide(color: context.warna.brandPastel),
-                        ),
-                        icon: const Icon(Icons.fingerprint),
-                        label: const Text('Masuk dengan biometrik / PIN'),
-                      ),
-                    ],
-                  ],
+    return LoginLayout(
+      header: const IlustrasiDokter(),
+      child: AutofillGroup(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Masuk', style: context.teks.titleLg, textAlign: TextAlign.center),
+              if (auth.pesan != null) ...[const SizedBox(height: AppSpacing.s4), _Pemberitahuan(auth.pesan!)],
+              const SizedBox(height: AppSpacing.s3),
+              TextFormField(
+                controller: _kode,
+                enabled: !_sibuk,
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.username],
+                autocorrect: false,
+                style: context.teks.body,
+                decoration: InputDecoration(
+                  isDense: true,
+                  prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                  prefixIcon: const Icon(Icons.person_outline),
+                  labelText: 'Kode dokter atau email',
+                  filled: true,
+                  fillColor: context.warna.surfaceRaised,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 ),
+                validator: (v) => (v ?? '').trim().isEmpty ? 'Isi kode dokter atau email.' : null,
               ),
-            ),
+              const SizedBox(height: AppSpacing.s3),
+              TextFormField(
+                controller: _sandi,
+                enabled: !_sibuk,
+                obscureText: !_sandiTerlihat,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.password],
+                onFieldSubmitted: (_) => _masuk(),
+                style: context.teks.body,
+                decoration: InputDecoration(
+                  isDense: true,
+                  prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                  suffixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  prefixIcon: const Icon(Icons.lock_outline),
+                  labelText: 'Kata sandi',
+                  filled: true,
+                  fillColor: context.warna.surfaceRaised,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
+                  suffixIcon: IconButton(
+                    tooltip: _sandiTerlihat ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi',
+                    onPressed: () => setState(() => _sandiTerlihat = !_sandiTerlihat),
+                    icon: Icon(_sandiTerlihat ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                  ),
+                ),
+                validator: (v) => (v ?? '').isEmpty ? 'Isi kata sandi.' : null,
+              ),
+              if (_galat != null) ...[const SizedBox(height: AppSpacing.s3), _Galat(_galat!)],
+              const SizedBox(height: AppSpacing.s3),
+              Row(
+                children: [
+                  Expanded(
+                    child: MergeSemantics(
+                      child: Row(
+                        children: [
+                          Switch(value: _ingat, onChanged: _sibuk ? null : (v) => setState(() => _ingat = v)),
+                          const SizedBox(width: AppSpacing.s2),
+                          Flexible(child: Text('Ingat perangkat', style: context.teks.body)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  TextButton(onPressed: _lupaSandi, child: const Text('Lupa kata sandi?')),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s4),
+              FilledButton(
+                onPressed: _sibuk ? null : _masuk,
+                style: FilledButton.styleFrom(
+                  backgroundColor: context.warna.chromeStrong,
+                  foregroundColor: context.warna.onChrome,
+                  shape: const StadiumBorder(),
+                ),
+                child: _sibuk
+                    ? SizedBox.square(
+                        dimension: AppSize.icon,
+                        child: CircularProgressIndicator(strokeWidth: AppSize.stroke, color: context.warna.onBrand),
+                      )
+                    : const Text('Masuk'),
+              ),
+              if (auth.status == AuthStatus.terkunci) ...[
+                const SizedBox(height: AppSpacing.s3),
+                FilledButton.tonalIcon(
+                  onPressed: _sibuk ? null : () => context.go(Routes.pin),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: context.warna.brandSoft,
+                    foregroundColor: context.warna.brand,
+                    side: BorderSide(color: context.warna.brandPastel),
+                  ),
+                  icon: const Icon(Icons.fingerprint),
+                  label: const Text('Masuk dengan biometrik / PIN'),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

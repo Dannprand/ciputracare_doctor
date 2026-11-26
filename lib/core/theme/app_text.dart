@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
@@ -7,16 +7,16 @@ import 'app_colors.dart';
 /// Di widget: `context.teks.caption` (warna mengikuti mode terang/gelap).
 class AppText {
   AppText._(AppColors c)
-    : display = _sans(28, 34, FontWeight.w700, c.ink, ls: -0.56),
+    : display = _sans(24, 30, FontWeight.w700, c.ink, ls: -0.48),
       titleLg = _sans(22, 28, FontWeight.w700, c.ink, ls: -0.22),
-      title = _sans(17, 24, FontWeight.w700, c.ink),
-      section = _sans(15, 20, FontWeight.w700, c.ink),
-      body = _sans(15, 22, FontWeight.w400, c.ink),
-      bodyStrong = _sans(15, 22, FontWeight.w600, c.ink),
-      caption = _sans(13, 18, FontWeight.w500, c.inkMuted),
+      title = _sans(15, 21, FontWeight.w700, c.ink),
+      section = _sans(13, 18, FontWeight.w700, c.ink),
+      body = _sans(13, 18, FontWeight.w400, c.ink),
+      bodyStrong = _sans(13, 18, FontWeight.w600, c.ink),
+      caption = _sans(12, 16, FontWeight.w500, c.inkMuted),
       small = _sans(12, 16, FontWeight.w500, c.inkMuted),
-      vital = _sans(16, 22, FontWeight.w700, c.ink),
-      data = GoogleFonts.ibmPlexMono(fontSize: 11.7, height: 18 / 13, fontWeight: FontWeight.w500, color: c.ink);
+      vital = _sans(15, 21, FontWeight.w700, c.ink),
+      data = GoogleFonts.ibmPlexMono(fontSize: 10.2, height: 16 / 12, fontWeight: FontWeight.w500, color: c.ink);
 
   static final terang = AppText._(AppColors.terang);
   static final gelap = AppText._(AppColors.gelap);
@@ -25,8 +25,8 @@ class AppText {
       identical(c, AppColors.gelap) ? gelap : (identical(c, AppColors.terang) ? terang : AppText._(c));
 
   static TextStyle _sans(double size, double height, FontWeight w, Color color, {double ls = 0}) =>
-      GoogleFonts.plusJakartaSans(
-        fontSize: size * 0.9,
+      GoogleFonts.kumbhSans(
+        fontSize: size * 0.85,
         height: height / size,
         fontWeight: w,
         color: color,

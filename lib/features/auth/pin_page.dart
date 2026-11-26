@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -115,49 +115,47 @@ class _PinPageState extends ConsumerState<PinPage> {
         ? 'PIN $_panjang digit untuk membuka aplikasi di perangkat ini'
         : [?auth.dokter?.nama, '$_panjang digit'].join(' Â· ');
 
-    return AuthLayout(
+    return LoginLayout(
+      header: const IlustrasiDokter(ukuran: 120),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-                    Semantics(header: true, child: Text(judul, style: context.teks.titleLg)),
-                    const SizedBox(height: AppSpacing.s2),
-                    Text(subjudul, style: context.teks.caption, textAlign: TextAlign.center),
-                    const SizedBox(height: AppSpacing.s5),
-                    PinDots(panjang: _panjang, terisi: _pin.length, galat: _galat != null),
-                    const SizedBox(height: AppSpacing.s3),
-                    SizedBox(
-                      height: context.teks.caption.fontSize! * 2,
-                      child: _galat == null
-                          ? null
-                          : Semantics(
-                              liveRegion: true,
-                              child: Text(_galat!, style: context.teks.caption.copyWith(color: context.warna.danger)),
-                            ),
-                    ),
+          Semantics(header: true, child: Text(judul, style: context.teks.titleLg)),
+          const SizedBox(height: AppSpacing.s2),
+          Text(subjudul, style: context.teks.caption, textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.s5),
+          PinDots(panjang: _panjang, terisi: _pin.length, galat: _galat != null),
+          const SizedBox(height: AppSpacing.s3),
+          SizedBox(
+            height: context.teks.caption.fontSize! * 2,
+            child: _galat == null
+                ? null
+                : Semantics(
+                    liveRegion: true,
+                    child: Text(_galat!, style: context.teks.caption.copyWith(color: context.warna.danger)),
+                  ),
+          ),
 
-                    PinKeypad(onDigit: _ketik, onHapus: _hapus, enabled: !_sibuk),
-                    const SizedBox(height: AppSpacing.s4),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: buat
-                          ? [
-                              TextButton(
-                                onPressed: _sibuk ? null : _auth.lewatiPin,
-                                child: Text(auth.punyaPin ? 'Batal' : 'Nanti saja'),
-                              ),
-                            ]
-                          : [
-                              if (auth.biometrik)
-                                TextButton(
-                                  onPressed: _sibuk ? null : _biometrik,
-                                  child: const Text('Gunakan biometrik'),
-                                ),
-                              TextButton(
-                                onPressed: _sibuk ? null : (widget.onPakaiKataSandi ?? () => context.go(Routes.login)),
-                                child: const Text('Pakai kata sandi'),
-                              ),
-                            ],
+          PinKeypad(onDigit: _ketik, onHapus: _hapus, enabled: !_sibuk),
+          const SizedBox(height: AppSpacing.s4),
+          Wrap(
+            alignment: WrapAlignment.center,
+            children: buat
+                ? [
+                    TextButton(
+                      onPressed: _sibuk ? null : _auth.lewatiPin,
+                      child: Text(auth.punyaPin ? 'Batal' : 'Nanti saja'),
                     ),
+                  ]
+                : [
+                    if (auth.biometrik)
+                      TextButton(onPressed: _sibuk ? null : _biometrik, child: const Text('Gunakan biometrik')),
+                    TextButton(
+                      onPressed: _sibuk ? null : (widget.onPakaiKataSandi ?? () => context.go(Routes.login)),
+                      child: const Text('Pakai kata sandi'),
+                    ),
+                  ],
+          ),
         ],
       ),
     );

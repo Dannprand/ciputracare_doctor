@@ -1,6 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 import 'app_spacing.dart';
@@ -28,7 +27,23 @@ ThemeData buildAppTheme({bool gelap = false}) {
       outline: c.line,
       surfaceContainerHighest: c.surfaceSunken,
     ),
-    textTheme: _smallerTextTheme(GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(bodyColor: c.ink, displayColor: c.ink)),
+    textTheme: TextTheme(
+      displayLarge: t.display,
+      displayMedium: t.display,
+      displaySmall: t.titleLg,
+      headlineLarge: t.display,
+      headlineMedium: t.titleLg,
+      headlineSmall: t.title,
+      titleLarge: t.titleLg,
+      titleMedium: t.title,
+      titleSmall: t.section,
+      bodyLarge: t.body,
+      bodyMedium: t.body,
+      bodySmall: t.caption,
+      labelLarge: t.bodyStrong,
+      labelMedium: t.caption,
+      labelSmall: t.small,
+    ),
     iconTheme: IconThemeData(color: c.ink),
     appBarTheme: AppBarTheme(
       backgroundColor: c.surfaceRaised,
@@ -114,16 +129,3 @@ OutlineInputBorder _inputBorder(Color color, {double width = 1}) => OutlineInput
   borderRadius: const BorderRadius.all(AppRadius.md),
   borderSide: BorderSide(color: color, width: width),
 );
-
-TextTheme _smallerTextTheme(TextTheme theme) {
-  TextStyle? scale(TextStyle? style) => style?.fontSize == null
-      ? style
-      : style!.copyWith(fontSize: style.fontSize! * 0.9);
-  return theme.copyWith(
-    displayLarge: scale(theme.displayLarge), displayMedium: scale(theme.displayMedium), displaySmall: scale(theme.displaySmall),
-    headlineLarge: scale(theme.headlineLarge), headlineMedium: scale(theme.headlineMedium), headlineSmall: scale(theme.headlineSmall),
-    titleLarge: scale(theme.titleLarge), titleMedium: scale(theme.titleMedium), titleSmall: scale(theme.titleSmall),
-    bodyLarge: scale(theme.bodyLarge), bodyMedium: scale(theme.bodyMedium), bodySmall: scale(theme.bodySmall),
-    labelLarge: scale(theme.labelLarge), labelMedium: scale(theme.labelMedium), labelSmall: scale(theme.labelSmall),
-  );
-}

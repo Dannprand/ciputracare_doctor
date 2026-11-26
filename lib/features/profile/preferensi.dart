@@ -39,7 +39,7 @@ class PreferensiController extends Notifier<Preferensi> {
 /// Perangkat punya biometrik yang bisa dipakai.
 final biometrikTersediaProvider = FutureProvider<bool>((ref) => ref.watch(biometrikServiceProvider).tersedia());
 
-/// Tampilan: ikuti sistem / terang / gelap (lokal di perangkat).
+/// Tampilan terang secara bawaan, dengan pilihan gelap yang disimpan di perangkat.
 final temaProvider = NotifierProvider<TemaController, ThemeMode>(TemaController.new);
 
 class TemaController extends Notifier<ThemeMode> {
@@ -48,16 +48,17 @@ class TemaController extends Notifier<ThemeMode> {
   @override
   ThemeMode build() {
     _muat();
-    return ThemeMode.system;
+    return ThemeMode.light;
   }
 
   Future<void> _muat() async {
     final nilai = await ref.read(keyValueStoreProvider).read(_kunci);
-    state = ThemeMode.values.firstWhere((m) => m.name == nilai, orElse: () => ThemeMode.system);
+    state = nilai == ThemeMode.dark.name ? ThemeMode.dark : ThemeMode.light;
   }
 
   Future<void> atur(ThemeMode mode) async {
-    state = mode;
-    await ref.read(keyValueStoreProvider).write(_kunci, mode.name);
+    final pilihan = mode == ThemeMode.dark ? ThemeMode.dark : ThemeMode.light;
+    state = pilihan;
+    await ref.read(keyValueStoreProvider).write(_kunci, pilihan.name);
   }
 }

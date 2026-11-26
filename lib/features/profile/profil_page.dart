@@ -55,14 +55,13 @@ class ProfilPage extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.s3),
                 SegmentedTabs(
                   segmen: const [
-                    (label: 'Sistem', count: null),
                     (label: 'Terang', count: null),
                     (label: 'Gelap', count: null),
                   ],
-                  selected: const [ThemeMode.system, ThemeMode.light, ThemeMode.dark].indexOf(ref.watch(temaProvider)),
+                  selected: const [ThemeMode.light, ThemeMode.dark].indexOf(ref.watch(temaProvider)),
                   onChanged: (i) => ref
                       .read(temaProvider.notifier)
-                      .atur(const [ThemeMode.system, ThemeMode.light, ThemeMode.dark][i]),
+                      .atur(const [ThemeMode.light, ThemeMode.dark][i]),
                 ),
                 const SizedBox(height: AppSpacing.s6),
                 const SectionTitle('Keamanan dan pemberitahuan'),
