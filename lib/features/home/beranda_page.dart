@@ -204,9 +204,9 @@ class _Isi extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       children: [
         SectionTitle('Ringkasan hari ini'),
-        const SizedBox(height: AppSpacing.s05),
+        const SizedBox(height: AppSpacing.s2),
         GridView.count(
-          // padding: EdgeInsets.zero,
+          padding: EdgeInsets.zero,
           crossAxisCount: 2,
           crossAxisSpacing: AppSpacing.s2,
           mainAxisSpacing: AppSpacing.s2,
