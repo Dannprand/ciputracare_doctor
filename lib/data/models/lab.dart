@@ -4,7 +4,7 @@ part 'lab.freezed.dart';
 part 'lab.g.dart';
 
 /// Penanda hasil lab di luar rujukan. `null` = normal.
-enum LabFlag { kritis, tinggi, rendah }
+enum LabFlag { kritis, kritisTinggi, kritisRendah, tinggi, rendah, abnormal }
 
 /// Semua data penunjang satu pasien: lab, radiologi, lainnya.
 @freezed

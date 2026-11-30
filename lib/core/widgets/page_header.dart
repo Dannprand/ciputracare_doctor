@@ -70,8 +70,9 @@ class PageHeader extends StatelessWidget {
                             borderRadius: const BorderRadius.all(AppRadius.md),
                           ),
                           child: Image.asset(
-                            'assets/images/White Medical Wave Logo.png',
+                            'assets/images/logo_ikon_transparan.png',
                             fit: BoxFit.contain,
+                            color: context.warna.onChrome,
                             excludeFromSemantics: true,
                           ),
                         ),

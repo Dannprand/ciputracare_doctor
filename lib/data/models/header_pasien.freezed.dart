@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$HeaderPasien {
 
  String get noReg; String get noRm; String get nama; String get umur; String get jk; String get bed; String get datang; String get penjamin; String? get alergi;/// Label triage, mis. "Triage 3".
- String get triage; int get ews; VitalTerakhir get vital;
+ String? get triage; int? get ews; VitalTerakhir get vital;
 /// Create a copy of HeaderPasien
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -49,7 +49,7 @@ abstract mixin class $HeaderPasienCopyWith<$Res>  {
   factory $HeaderPasienCopyWith(HeaderPasien value, $Res Function(HeaderPasien) _then) = _$HeaderPasienCopyWithImpl;
 @useResult
 $Res call({
- String noReg, String noRm, String nama, String umur, String jk, String bed, String datang, String penjamin, String? alergi, String triage, int ews, VitalTerakhir vital
+ String noReg, String noRm, String nama, String umur, String jk, String bed, String datang, String penjamin, String? alergi, String? triage, int? ews, VitalTerakhir vital
 });
 
 
@@ -66,7 +66,7 @@ class _$HeaderPasienCopyWithImpl<$Res>
 
 /// Create a copy of HeaderPasien
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? noReg = null,Object? noRm = null,Object? nama = null,Object? umur = null,Object? jk = null,Object? bed = null,Object? datang = null,Object? penjamin = null,Object? alergi = freezed,Object? triage = null,Object? ews = null,Object? vital = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? noReg = null,Object? noRm = null,Object? nama = null,Object? umur = null,Object? jk = null,Object? bed = null,Object? datang = null,Object? penjamin = null,Object? alergi = freezed,Object? triage = freezed,Object? ews = freezed,Object? vital = null,}) {
   return _then(_self.copyWith(
 noReg: null == noReg ? _self.noReg : noReg // ignore: cast_nullable_to_non_nullable
 as String,noRm: null == noRm ? _self.noRm : noRm // ignore: cast_nullable_to_non_nullable
@@ -77,9 +77,9 @@ as String,bed: null == bed ? _self.bed : bed // ignore: cast_nullable_to_non_nul
 as String,datang: null == datang ? _self.datang : datang // ignore: cast_nullable_to_non_nullable
 as String,penjamin: null == penjamin ? _self.penjamin : penjamin // ignore: cast_nullable_to_non_nullable
 as String,alergi: freezed == alergi ? _self.alergi : alergi // ignore: cast_nullable_to_non_nullable
-as String?,triage: null == triage ? _self.triage : triage // ignore: cast_nullable_to_non_nullable
-as String,ews: null == ews ? _self.ews : ews // ignore: cast_nullable_to_non_nullable
-as int,vital: null == vital ? _self.vital : vital // ignore: cast_nullable_to_non_nullable
+as String?,triage: freezed == triage ? _self.triage : triage // ignore: cast_nullable_to_non_nullable
+as String?,ews: freezed == ews ? _self.ews : ews // ignore: cast_nullable_to_non_nullable
+as int?,vital: null == vital ? _self.vital : vital // ignore: cast_nullable_to_non_nullable
 as VitalTerakhir,
   ));
 }
@@ -174,7 +174,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String noReg,  String noRm,  String nama,  String umur,  String jk,  String bed,  String datang,  String penjamin,  String? alergi,  String triage,  int ews,  VitalTerakhir vital)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String noReg,  String noRm,  String nama,  String umur,  String jk,  String bed,  String datang,  String penjamin,  String? alergi,  String? triage,  int? ews,  VitalTerakhir vital)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HeaderPasien() when $default != null:
 return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.jk,_that.bed,_that.datang,_that.penjamin,_that.alergi,_that.triage,_that.ews,_that.vital);case _:
@@ -195,7 +195,7 @@ return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.jk,_that.bed,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String noReg,  String noRm,  String nama,  String umur,  String jk,  String bed,  String datang,  String penjamin,  String? alergi,  String triage,  int ews,  VitalTerakhir vital)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String noReg,  String noRm,  String nama,  String umur,  String jk,  String bed,  String datang,  String penjamin,  String? alergi,  String? triage,  int? ews,  VitalTerakhir vital)  $default,) {final _that = this;
 switch (_that) {
 case _HeaderPasien():
 return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.jk,_that.bed,_that.datang,_that.penjamin,_that.alergi,_that.triage,_that.ews,_that.vital);case _:
@@ -215,7 +215,7 @@ return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.jk,_that.bed,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String noReg,  String noRm,  String nama,  String umur,  String jk,  String bed,  String datang,  String penjamin,  String? alergi,  String triage,  int ews,  VitalTerakhir vital)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String noReg,  String noRm,  String nama,  String umur,  String jk,  String bed,  String datang,  String penjamin,  String? alergi,  String? triage,  int? ews,  VitalTerakhir vital)?  $default,) {final _that = this;
 switch (_that) {
 case _HeaderPasien() when $default != null:
 return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.jk,_that.bed,_that.datang,_that.penjamin,_that.alergi,_that.triage,_that.ews,_that.vital);case _:
@@ -230,7 +230,7 @@ return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.jk,_that.bed,
 @JsonSerializable()
 
 class _HeaderPasien implements HeaderPasien {
-  const _HeaderPasien({required this.noReg, required this.noRm, required this.nama, required this.umur, required this.jk, required this.bed, required this.datang, required this.penjamin, this.alergi, required this.triage, required this.ews, required this.vital});
+  const _HeaderPasien({required this.noReg, required this.noRm, required this.nama, required this.umur, required this.jk, required this.bed, required this.datang, required this.penjamin, this.alergi, this.triage, this.ews, required this.vital});
   factory _HeaderPasien.fromJson(Map<String, dynamic> json) => _$HeaderPasienFromJson(json);
 
 @override final  String noReg;
@@ -243,8 +243,8 @@ class _HeaderPasien implements HeaderPasien {
 @override final  String penjamin;
 @override final  String? alergi;
 /// Label triage, mis. "Triage 3".
-@override final  String triage;
-@override final  int ews;
+@override final  String? triage;
+@override final  int? ews;
 @override final  VitalTerakhir vital;
 
 /// Create a copy of HeaderPasien
@@ -280,7 +280,7 @@ abstract mixin class _$HeaderPasienCopyWith<$Res> implements $HeaderPasienCopyWi
   factory _$HeaderPasienCopyWith(_HeaderPasien value, $Res Function(_HeaderPasien) _then) = __$HeaderPasienCopyWithImpl;
 @override @useResult
 $Res call({
- String noReg, String noRm, String nama, String umur, String jk, String bed, String datang, String penjamin, String? alergi, String triage, int ews, VitalTerakhir vital
+ String noReg, String noRm, String nama, String umur, String jk, String bed, String datang, String penjamin, String? alergi, String? triage, int? ews, VitalTerakhir vital
 });
 
 
@@ -297,7 +297,7 @@ class __$HeaderPasienCopyWithImpl<$Res>
 
 /// Create a copy of HeaderPasien
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? noReg = null,Object? noRm = null,Object? nama = null,Object? umur = null,Object? jk = null,Object? bed = null,Object? datang = null,Object? penjamin = null,Object? alergi = freezed,Object? triage = null,Object? ews = null,Object? vital = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? noReg = null,Object? noRm = null,Object? nama = null,Object? umur = null,Object? jk = null,Object? bed = null,Object? datang = null,Object? penjamin = null,Object? alergi = freezed,Object? triage = freezed,Object? ews = freezed,Object? vital = null,}) {
   return _then(_HeaderPasien(
 noReg: null == noReg ? _self.noReg : noReg // ignore: cast_nullable_to_non_nullable
 as String,noRm: null == noRm ? _self.noRm : noRm // ignore: cast_nullable_to_non_nullable
@@ -308,9 +308,9 @@ as String,bed: null == bed ? _self.bed : bed // ignore: cast_nullable_to_non_nul
 as String,datang: null == datang ? _self.datang : datang // ignore: cast_nullable_to_non_nullable
 as String,penjamin: null == penjamin ? _self.penjamin : penjamin // ignore: cast_nullable_to_non_nullable
 as String,alergi: freezed == alergi ? _self.alergi : alergi // ignore: cast_nullable_to_non_nullable
-as String?,triage: null == triage ? _self.triage : triage // ignore: cast_nullable_to_non_nullable
-as String,ews: null == ews ? _self.ews : ews // ignore: cast_nullable_to_non_nullable
-as int,vital: null == vital ? _self.vital : vital // ignore: cast_nullable_to_non_nullable
+as String?,triage: freezed == triage ? _self.triage : triage // ignore: cast_nullable_to_non_nullable
+as String?,ews: freezed == ews ? _self.ews : ews // ignore: cast_nullable_to_non_nullable
+as int?,vital: null == vital ? _self.vital : vital // ignore: cast_nullable_to_non_nullable
 as VitalTerakhir,
   ));
 }

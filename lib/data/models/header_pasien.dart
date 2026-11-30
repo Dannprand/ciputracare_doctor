@@ -18,8 +18,8 @@ abstract class HeaderPasien with _$HeaderPasien {
     String? alergi,
 
     /// Label triage, mis. "Triage 3".
-    required String triage,
-    required int ews,
+    String? triage,
+    int? ews,
     required VitalTerakhir vital,
   }) = _HeaderPasien;
 

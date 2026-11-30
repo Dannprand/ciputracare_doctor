@@ -46,8 +46,8 @@ class _PatientHeaderState extends State<PatientHeader> {
             runSpacing: AppSpacing.s2,
             children: [
               _chipAlergi(h.alergi),
-              StatusChip(h.triage, tone: triageTone(_angka(h.triage) ?? 5)),
-              StatusChip('EWS ${h.ews}', tone: _toneEws(h.ews)),
+              if (h.triage case final triage?) StatusChip(triage, tone: triageTone(_angka(triage) ?? 5)),
+              if (h.ews case final ews?) StatusChip('EWS $ews', tone: _toneEws(ews)),
             ],
           ),
           const SizedBox(height: AppSpacing.s3),

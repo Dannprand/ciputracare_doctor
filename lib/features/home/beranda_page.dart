@@ -9,7 +9,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/widgets/widgets.dart';
-import '../../core/widgets/app_background.dart';
 import '../../data/models/beranda.dart';
 import '../../data/models/dokter.dart';
 import '../../data/providers.dart';
@@ -27,29 +26,27 @@ class BerandaPage extends ConsumerWidget {
     final sekarang = DateTime.now();
 
     return Scaffold(
-      backgroundColor: context.warna.surfaceRaised,
-      body: AppBackground(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            _HeaderBeranda(
-              judul: judulSapaan(sekarang, dokter),
-              info: infoShift(sekarang, dokter),
-              belumDibaca: ref.watch(jumlahBelumDibacaProvider),
-            ),
-            Expanded(
-              child: AsyncBody(
-                value: ringkasan,
-                judulGalat: 'Gagal memuat beranda',
-                onRetry: () => ref.invalidate(ringkasanBerandaProvider),
-                builder: (r, diperbarui) => RefreshIndicator(
-                  onRefresh: () => ref.refresh(ringkasanBerandaProvider.future),
-                  child: _Isi(ringkasan: r, diperbarui: diperbarui),
-                ),
+      backgroundColor: context.warna.canvas,
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _HeaderBeranda(
+            judul: judulSapaan(sekarang, dokter),
+            info: infoShift(sekarang, dokter),
+            belumDibaca: ref.watch(jumlahBelumDibacaProvider),
+          ),
+          Expanded(
+            child: AsyncBody(
+              value: ringkasan,
+              judulGalat: 'Gagal memuat beranda',
+              onRetry: () => ref.invalidate(ringkasanBerandaProvider),
+              builder: (r, diperbarui) => RefreshIndicator(
+                onRefresh: () => ref.refresh(ringkasanBerandaProvider.future),
+                child: _Isi(ringkasan: r, diperbarui: diperbarui),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -63,35 +60,39 @@ class _HeaderBeranda extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final warna = context.warna;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(28, 20, 28, 24),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Image.asset(
                     'assets/images/logo_ikon_transparan.png',
-                    width: 44,
-                    height: 44,
+                    width: AppSize.logo,
+                    height: AppSize.logo,
                     fit: BoxFit.contain,
-                    color: Theme.of(context).brightness == Brightness.dark ? context.warna.brand : null,
+                    color: Theme.of(context).brightness == Brightness.dark ? warna.brand : null,
                     semanticLabel: 'CiputraCare Doctor',
                   ),
+                  const Spacer(),
                   Badge(
                     isLabelVisible: belumDibaca > 0,
-                    label: Text(
-                      belumDibaca > 99 ? '99+' : '$belumDibaca',
-                      style: context.teks.small.copyWith(color: Theme.of(context).colorScheme.onError),
-                    ),
+                    label: Text(belumDibaca > 99 ? '99+' : '$belumDibaca'),
                     child: IconButton.filledTonal(
                       tooltip: 'Notifikasi',
                       onPressed: () => context.push(Routes.notifikasi),
+                      iconSize: 20,
+                      constraints: const BoxConstraints.tightFor(
+                        width: AppSpacing.minTouch,
+                        height: AppSpacing.minTouch,
+                      ),
+                      padding: EdgeInsets.zero,
                       icon: const Icon(Icons.notifications_none_rounded),
                     ),
                   ),
@@ -100,19 +101,58 @@ class _HeaderBeranda extends StatelessWidget {
               const SizedBox(height: AppSpacing.s3),
               Semantics(
                 header: true,
-                child: Text(judul, style: context.teks.title, textAlign: TextAlign.left),
+                child: Text(judul, style: context.teks.title, maxLines: 2, overflow: TextOverflow.ellipsis),
               ),
               const SizedBox(height: AppSpacing.s1),
-              Text(
-                info.map((item) => item.teks).join(' · '),
-                style: context.teks.small,
-                textAlign: TextAlign.left,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+              Wrap(
+                spacing: AppSpacing.s2,
+                runSpacing: AppSpacing.s2,
+                children: [
+                  for (final item in info)
+                    _HeaderInfoField(info: item, isTanggal: item.icon == Icons.calendar_today_outlined),
+                ],
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _HeaderInfoField extends StatelessWidget {
+  const _HeaderInfoField({required this.info, required this.isTanggal});
+
+  final HeaderInfo info;
+  final bool isTanggal;
+
+  @override
+  Widget build(BuildContext context) {
+    final warna = context.warna;
+    final latar = isTanggal ? warna.brandSoft : warna.goldSoft;
+    final teks = isTanggal ? warna.brandStrong : warna.goldStrong;
+    final garis = isTanggal ? warna.brandPastel : warna.gold.withValues(alpha: 0.6);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s1),
+      decoration: BoxDecoration(
+        color: latar,
+        border: Border.all(color: garis),
+        borderRadius: const BorderRadius.all(AppRadius.pill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(info.icon, size: 14, color: teks),
+          const SizedBox(width: AppSpacing.s1),
+          Flexible(
+            child: Text(
+              info.teks,
+              style: context.teks.small.copyWith(fontSize: 11, color: teks, fontWeight: FontWeight.w600),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -157,109 +197,221 @@ class _Isi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = ringkasan;
+    final totalLab = r.labSelesai + r.labDiproses;
+    final warna = context.warna;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(28, 0, 28, 40),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
       children: [
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _KartuAngka(
-                  ikon: Icons.monitor_heart_outlined,
-                  label: 'Pasien IGD saya',
-                  angka: r.pasienSaya,
-                  total: r.pasienIgd,
-                  keterangan: 'Dari ${r.pasienIgd} pasien',
-                  onTap: () => context.go(Routes.igd),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s3),
-              Expanded(
-                child: _KartuAngka(
-                  ikon: Icons.science_outlined,
-                  label: 'Hasil lab baru',
-                  angka: r.labSelesai,
-                  total: r.labSelesai + r.labDiproses,
-                  onTap: () => context.go(Routes.lab),
-                ),
-              ),
-            ],
-          ),
+        SectionTitle('Ringkasan hari ini'),
+        const SizedBox(height: AppSpacing.s05),
+        GridView.count(
+          // padding: EdgeInsets.zero,
+          crossAxisCount: 2,
+          crossAxisSpacing: AppSpacing.s2,
+          mainAxisSpacing: AppSpacing.s2,
+          childAspectRatio: 1.28,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            _KartuRingkasan(
+              ikon: Icons.people_alt_outlined,
+              label: 'Pasien saya',
+              angka: '${r.pasienSaya}',
+              keterangan: 'dari ${r.pasienIgd} pasien IGD',
+              aksen: warna.brand,
+              latar: warna.brandSoft,
+              progres: _proporsi(r.pasienSaya, r.pasienIgd),
+              onTap: () => context.go(Routes.igd),
+            ),
+            _KartuRingkasan(
+              ikon: Icons.science_outlined,
+              label: 'Lab selesai',
+              angka: '${r.labSelesai}',
+              keterangan: totalLab == 0 ? 'Belum ada order lab' : 'dari $totalLab order lab',
+              aksen: warna.success,
+              latar: warna.successSoft,
+              progres: _proporsi(r.labSelesai, totalLab),
+              onTap: () => context.go(Routes.lab),
+            ),
+            _KartuRingkasan(
+              ikon: Icons.hourglass_top_rounded,
+              label: 'Lab diproses',
+              angka: '${r.labDiproses}',
+              keterangan: r.labDiproses == 0 ? 'Tidak ada yang menunggu' : 'menunggu hasil',
+              aksen: warna.amber,
+              latar: warna.amberSoft,
+              progres: _proporsi(r.labDiproses, totalLab),
+              onTap: () => context.go(Routes.lab),
+            ),
+            _KartuRingkasan(
+              ikon: Icons.notification_important_outlined,
+              label: 'Tindak lanjut',
+              angka: '${r.perhatian.length}',
+              keterangan: r.perhatian.isEmpty ? 'Tidak ada item baru' : 'perlu ditinjau',
+              aksen: r.perhatian.isEmpty ? warna.success : warna.danger,
+              latar: r.perhatian.isEmpty ? warna.successSoft : warna.dangerSoft,
+              onTap: () => context.go(Routes.igd),
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.s3),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                child: _KartuAngka(
-                  ikon: Icons.groups_outlined,
-                  label: 'Total pasien IGD',
-                  angka: r.pasienIgd,
-                  total: r.pasienIgd,
-                  onTap: () => context.go(Routes.igd),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s3),
-              Expanded(
-                child: _KartuAngka(
-                  ikon: Icons.hourglass_top_rounded,
-                  label: 'Lab diproses',
-                  angka: r.labDiproses,
-                  total: r.labSelesai + r.labDiproses,
-                  onTap: () => context.go(Routes.lab),
-                ),
-              ),
-            ],
-          ),
+        const SizedBox(height: AppSpacing.s4),
+        const SectionTitle('Akses cepat'),
+        const SizedBox(height: AppSpacing.s2),
+        Wrap(
+          spacing: AppSpacing.s2,
+          runSpacing: AppSpacing.s1,
+          children: [
+            ActionChip(
+              avatar: Icon(Icons.medical_services_outlined, size: AppSize.iconSm, color: warna.brand),
+              label: const Text('Pasien IGD'),
+              onPressed: () => context.go(Routes.igd),
+              backgroundColor: warna.surfaceRaised,
+              side: BorderSide(color: warna.line),
+            ),
+            ActionChip(
+              avatar: Icon(Icons.science_outlined, size: AppSize.iconSm, color: warna.brand),
+              label: const Text('Hasil lab'),
+              onPressed: () => context.go(Routes.lab),
+              backgroundColor: warna.surfaceRaised,
+              side: BorderSide(color: warna.line),
+            ),
+            ActionChip(
+              avatar: Icon(Icons.notifications_none_rounded, size: AppSize.iconSm, color: warna.brand),
+              label: const Text('Notifikasi'),
+              onPressed: () => context.push(Routes.notifikasi),
+              backgroundColor: warna.surfaceRaised,
+              side: BorderSide(color: warna.line),
+            ),
+          ],
         ),
-        const SizedBox(height: AppSpacing.s5),
-        Semantics(header: true, child: Text('Perlu perhatian', style: context.teks.section)),
-        const SizedBox(height: AppSpacing.s3),
+        if (r.serahTerima case final serahTerima?) ...[
+          const SizedBox(height: AppSpacing.s4),
+          _KartuSerahTerima(serahTerima),
+        ],
+        const SizedBox(height: AppSpacing.s4),
+        SectionTitle('Perlu perhatian'),
+        const SizedBox(height: AppSpacing.s2),
         if (r.perhatian.isEmpty)
           const ListCard(children: [ListCardItem(title: 'Tidak ada yang perlu perhatian')])
         else
-          LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(bottom: AppSpacing.s2),
-              child: IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = 0; i < r.perhatian.length; i++) ...[
-                      if (i > 0) const SizedBox(width: AppSpacing.s2),
-                      SizedBox(
-                        width: r.perhatian.length == 1
-                            ? constraints.maxWidth
-                            : (constraints.maxWidth * 0.82).clamp(0.0, 300.0),
-                        child: _KartuPerhatian(r.perhatian[i]),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+          Material(
+            color: warna.surfaceRaised,
+            shape: RoundedRectangleBorder(
+              borderRadius: const BorderRadius.all(AppRadius.lg),
+              side: BorderSide(color: warna.line),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (var i = 0; i < r.perhatian.length; i++) ...[
+                  if (i > 0) Divider(height: 1, indent: 56, endIndent: 12, color: warna.line),
+                  _BarisPerhatian(r.perhatian[i]),
+                ],
+              ],
             ),
           ),
-        if (r.serahTerima != null) ...[const SizedBox(height: AppSpacing.s5), _KartuSerahTerima(r.serahTerima!)],
-        const SizedBox(height: AppSpacing.s4),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Icon(Icons.schedule_outlined, size: 14, color: context.warna.inkMuted),
-            const SizedBox(width: AppSpacing.s1),
-            Flexible(child: Text('Beranda diperbarui pukul ${formatJam(diperbarui)}', style: context.teks.small)),
-          ],
-        ),
+        const SizedBox(height: AppSpacing.s2),
+        Text('Diperbarui pukul ${formatJam(diperbarui)}', style: context.teks.small, textAlign: TextAlign.end),
       ],
     );
   }
 }
 
-class _KartuPerhatian extends StatelessWidget {
-  const _KartuPerhatian(this.item);
+class _KartuRingkasan extends StatelessWidget {
+  const _KartuRingkasan({
+    required this.ikon,
+    required this.label,
+    required this.angka,
+    required this.keterangan,
+    required this.aksen,
+    required this.latar,
+    required this.onTap,
+    this.progres,
+  });
+
+  final IconData ikon;
+  final String label;
+  final String angka;
+  final String keterangan;
+  final Color aksen;
+  final Color latar;
+  final VoidCallback onTap;
+  final double? progres;
+
+  @override
+  Widget build(BuildContext context) {
+    final warna = context.warna;
+    return Material(
+      color: warna.surfaceRaised,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(AppRadius.lg),
+        side: BorderSide(color: warna.line),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.s3),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  _IkonKartu(ikon: ikon, aksen: aksen, latar: latar),
+                  const SizedBox(width: AppSpacing.s2),
+                  Expanded(
+                    child: Text(label, style: context.teks.bodyStrong, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ),
+                  Icon(Icons.chevron_right_rounded, color: warna.inkMuted, size: 16),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s2),
+              Text(angka, style: context.teks.titleLg),
+              Text(keterangan, style: context.teks.small, maxLines: 1, overflow: TextOverflow.ellipsis),
+              const Spacer(),
+              if (progres != null)
+                ExcludeSemantics(
+                  child: LinearProgressIndicator(
+                    value: progres,
+                    minHeight: 4,
+                    color: aksen,
+                    backgroundColor: warna.surfaceSunken,
+                    borderRadius: const BorderRadius.all(AppRadius.pill),
+                  ),
+                )
+              else
+                const SizedBox(height: 4),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+double _proporsi(int angka, int total) => total > 0 ? (angka / total).clamp(0.0, 1.0).toDouble() : 0;
+
+class _IkonKartu extends StatelessWidget {
+  const _IkonKartu({required this.ikon, required this.aksen, required this.latar});
+
+  final IconData ikon;
+  final Color aksen;
+  final Color latar;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(color: latar, borderRadius: const BorderRadius.all(AppRadius.md)),
+      child: Icon(ikon, color: aksen, size: 18),
+    );
+  }
+}
+
+class _BarisPerhatian extends StatelessWidget {
+  const _BarisPerhatian(this.item);
 
   final ItemPerhatian item;
 
@@ -276,126 +428,25 @@ class _KartuPerhatian extends StatelessWidget {
         PasienTab.catatan,
       ),
     };
-    return Material(
-      color: latar,
-      elevation: 2,
-      shadowColor: warna.chromeStrong.withValues(alpha: 0.24),
-      borderRadius: const BorderRadius.all(AppRadius.lg),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.push(Routes.pasien(item.noReg, tab: tab)),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.s3),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Icon(ikon, color: aksen, size: AppSize.icon),
-                  Icon(Icons.arrow_forward_rounded, size: AppSize.iconSm, color: warna.inkMuted),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.s2),
-              Text(item.judul, style: context.teks.bodyStrong),
-              const SizedBox(height: AppSpacing.s1),
-              Text(item.keterangan, style: context.teks.small, maxLines: 2, overflow: TextOverflow.ellipsis),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _KartuAngka extends StatelessWidget {
-  const _KartuAngka({
-    required this.ikon,
-    required this.label,
-    required this.angka,
-    required this.total,
-    this.keterangan,
-    required this.onTap,
-  });
-
-  final IconData ikon;
-  final String label;
-  final int angka;
-  final int total;
-  final String? keterangan;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: context.warna.surfaceRaised,
-      elevation: 2,
-      shadowColor: context.warna.chromeStrong.withValues(alpha: 0.24),
-      shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(AppRadius.lg),
-        side: BorderSide(color: context.warna.line),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.s3),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  _GrafikRingkasan(ikon: ikon, angka: angka, total: total),
-                  const SizedBox(width: AppSpacing.s2),
-                  Expanded(child: Text('$angka', style: context.teks.titleLg)),
-                  const Icon(Icons.chevron_right_rounded, size: AppSize.iconSm),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.s2),
-              Text(label, style: context.teks.bodyStrong),
-              if (keterangan case final teks?) ...[
-                const SizedBox(height: AppSpacing.s1),
-                Text(teks, style: context.teks.small),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _GrafikRingkasan extends StatelessWidget {
-  const _GrafikRingkasan({required this.ikon, required this.angka, required this.total});
-
-  final IconData ikon;
-  final int angka;
-  final int total;
-
-  @override
-  Widget build(BuildContext context) {
-    final warna = context.warna;
-    final rasio = total > 0 ? (angka / total).clamp(0.0, 1.0).toDouble() : 0.0;
-    final kurangiGerakan = MediaQuery.disableAnimationsOf(context);
-    return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: 40,
-        child: Stack(
-          fit: StackFit.expand,
+    return InkWell(
+      onTap: () => context.push(Routes.pasien(item.noReg, tab: tab)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s2),
+        child: Row(
           children: [
-            TweenAnimationBuilder<double>(
-              tween: Tween<double>(begin: kurangiGerakan ? rasio : 0.0, end: rasio),
-              duration: kurangiGerakan ? Duration.zero : const Duration(milliseconds: 650),
-              curve: Curves.easeOutCubic,
-              builder: (context, value, child) => CircularProgressIndicator(
-                value: value,
-                strokeWidth: 4,
-                strokeCap: StrokeCap.round,
-                color: warna.brand,
-                backgroundColor: warna.brandSoft,
+            _IkonKartu(ikon: ikon, aksen: aksen, latar: latar),
+            const SizedBox(width: AppSpacing.s3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(item.judul, style: context.teks.bodyStrong),
+                  Text(item.keterangan, style: context.teks.small),
+                ],
               ),
             ),
-            Icon(ikon, color: warna.brand, size: AppSize.iconSm),
+            const SizedBox(width: AppSpacing.s2),
+            Icon(Icons.chevron_right_rounded, color: warna.inkMuted, size: 18),
           ],
         ),
       ),

@@ -16,12 +16,13 @@ _Disposisi _$DisposisiFromJson(Map<String, dynamic> json) => _Disposisi(
   catatan: json['catatan'] as String?,
 );
 
-Map<String, dynamic> _$DisposisiToJson(_Disposisi instance) => <String, dynamic>{
-  'status': instance.status,
-  'rencana': instance.rencana,
-  'ruang': instance.ruang,
-  'dpjp': instance.dpjp,
-  'penjamin': instance.penjamin,
-  'indikasi': instance.indikasi,
-  'catatan': instance.catatan,
-};
+Map<String, dynamic> _$DisposisiToJson(_Disposisi instance) =>
+    <String, dynamic>{
+      'status': instance.status,
+      'rencana': instance.rencana,
+      'ruang': instance.ruang,
+      'dpjp': instance.dpjp,
+      'penjamin': instance.penjamin,
+      'indikasi': instance.indikasi,
+      'catatan': instance.catatan,
+    };

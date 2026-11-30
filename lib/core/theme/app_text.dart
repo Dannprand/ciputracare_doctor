@@ -16,7 +16,7 @@ class AppText {
       caption = _sans(12, 16, FontWeight.w500, c.inkMuted),
       small = _sans(12, 16, FontWeight.w500, c.inkMuted),
       vital = _sans(15, 21, FontWeight.w700, c.ink),
-      data = GoogleFonts.ibmPlexMono(fontSize: 10.2, height: 16 / 12, fontWeight: FontWeight.w500, color: c.ink);
+      data = GoogleFonts.ibmPlexMono(fontSize: 12.6, height: 16 / 12, fontWeight: FontWeight.w500, color: c.ink);
 
   static final terang = AppText._(AppColors.terang);
   static final gelap = AppText._(AppColors.gelap);
@@ -25,13 +25,7 @@ class AppText {
       identical(c, AppColors.gelap) ? gelap : (identical(c, AppColors.terang) ? terang : AppText._(c));
 
   static TextStyle _sans(double size, double height, FontWeight w, Color color, {double ls = 0}) =>
-      GoogleFonts.kumbhSans(
-        fontSize: size * 0.85,
-        height: height / size,
-        fontWeight: w,
-        color: color,
-        letterSpacing: ls,
-      );
+      GoogleFonts.kumbhSans(fontSize: size, height: height / size, fontWeight: w, color: color, letterSpacing: ls);
 
   /// Sapaan beranda.
   final TextStyle display;

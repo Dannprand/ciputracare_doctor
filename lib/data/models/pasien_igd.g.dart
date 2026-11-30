@@ -21,20 +21,21 @@ _PasienIgd _$PasienIgdFromJson(Map<String, dynamic> json) => _PasienIgd(
   milikSaya: json['milikSaya'] as bool? ?? false,
 );
 
-Map<String, dynamic> _$PasienIgdToJson(_PasienIgd instance) => <String, dynamic>{
-  'noReg': instance.noReg,
-  'noRm': instance.noRm,
-  'nama': instance.nama,
-  'umur': instance.umur,
-  'jk': instance.jk,
-  'bed': instance.bed,
-  'datang': instance.datang,
-  'triage': instance.triage,
-  'keluhan': instance.keluhan,
-  'status': instance.status,
-  'statusTone': _$StatusToneEnumMap[instance.statusTone]!,
-  'milikSaya': instance.milikSaya,
-};
+Map<String, dynamic> _$PasienIgdToJson(_PasienIgd instance) =>
+    <String, dynamic>{
+      'noReg': instance.noReg,
+      'noRm': instance.noRm,
+      'nama': instance.nama,
+      'umur': instance.umur,
+      'jk': instance.jk,
+      'bed': instance.bed,
+      'datang': instance.datang,
+      'triage': instance.triage,
+      'keluhan': instance.keluhan,
+      'status': instance.status,
+      'statusTone': _$StatusToneEnumMap[instance.statusTone]!,
+      'milikSaya': instance.milikSaya,
+    };
 
 const _$StatusToneEnumMap = {
   StatusTone.warn: 'warn',

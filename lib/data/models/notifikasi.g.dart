@@ -13,30 +13,40 @@ _Notifikasi _$NotifikasiFromJson(Map<String, dynamic> json) => _Notifikasi(
   isi: json['isi'] as String,
   jam: json['jam'] as String,
   belumDibaca: json['belumDibaca'] as bool? ?? false,
-  tone: $enumDecodeNullable(_$NotifikasiToneEnumMap, json['tone']) ?? NotifikasiTone.neutral,
+  tone:
+      $enumDecodeNullable(_$NotifikasiToneEnumMap, json['tone']) ??
+      NotifikasiTone.neutral,
   peristiwa:
-      $enumDecodeNullable(_$NotifikasiPeristiwaEnumMap, json['peristiwa'], unknownValue: NotifikasiPeristiwa.lainnya) ??
+      $enumDecodeNullable(
+        _$NotifikasiPeristiwaEnumMap,
+        json['peristiwa'],
+        unknownValue: NotifikasiPeristiwa.lainnya,
+      ) ??
       NotifikasiPeristiwa.lainnya,
   triage: (json['triage'] as num?)?.toInt(),
   noReg: json['noReg'] as String?,
   tab: json['tab'] as String?,
 );
 
-Map<String, dynamic> _$NotifikasiToJson(_Notifikasi instance) => <String, dynamic>{
-  'id': instance.id,
-  'jenis': _$NotifikasiJenisEnumMap[instance.jenis]!,
-  'judul': instance.judul,
-  'isi': instance.isi,
-  'jam': instance.jam,
-  'belumDibaca': instance.belumDibaca,
-  'tone': _$NotifikasiToneEnumMap[instance.tone]!,
-  'peristiwa': _$NotifikasiPeristiwaEnumMap[instance.peristiwa]!,
-  'triage': instance.triage,
-  'noReg': instance.noReg,
-  'tab': instance.tab,
-};
+Map<String, dynamic> _$NotifikasiToJson(_Notifikasi instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'jenis': _$NotifikasiJenisEnumMap[instance.jenis]!,
+      'judul': instance.judul,
+      'isi': instance.isi,
+      'jam': instance.jam,
+      'belumDibaca': instance.belumDibaca,
+      'tone': _$NotifikasiToneEnumMap[instance.tone]!,
+      'peristiwa': _$NotifikasiPeristiwaEnumMap[instance.peristiwa]!,
+      'triage': instance.triage,
+      'noReg': instance.noReg,
+      'tab': instance.tab,
+    };
 
-const _$NotifikasiJenisEnumMap = {NotifikasiJenis.lab: 'lab', NotifikasiJenis.igd: 'igd'};
+const _$NotifikasiJenisEnumMap = {
+  NotifikasiJenis.lab: 'lab',
+  NotifikasiJenis.igd: 'igd',
+};
 
 const _$NotifikasiToneEnumMap = {
   NotifikasiTone.danger: 'danger',

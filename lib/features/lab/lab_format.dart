@@ -5,7 +5,8 @@ import '../../core/widgets/value_text.dart';
 import '../../data/models/lab.dart';
 
 ValueStatus statusDariFlag(LabFlag? flag) => switch (flag) {
-  LabFlag.kritis => ValueStatus.kritis,
+  LabFlag.kritis || LabFlag.kritisTinggi || LabFlag.kritisRendah => ValueStatus.kritis,
+  LabFlag.abnormal => ValueStatus.abnormal,
   LabFlag.tinggi => ValueStatus.tinggi,
   LabFlag.rendah => ValueStatus.rendah,
   null => ValueStatus.normal,
@@ -14,8 +15,8 @@ ValueStatus statusDariFlag(LabFlag? flag) => switch (flag) {
 /// Hasil diurutkan: kritis dulu, lalu di luar rujukan, lalu normal (urutan asli dipertahankan).
 List<HasilLab> urutHasil(Iterable<HasilLab> hasil) {
   int bobot(HasilLab h) => switch (h.flag) {
-    LabFlag.kritis => 0,
-    LabFlag.tinggi || LabFlag.rendah => 1,
+    LabFlag.kritis || LabFlag.kritisTinggi || LabFlag.kritisRendah => 0,
+    LabFlag.tinggi || LabFlag.rendah || LabFlag.abnormal => 1,
     null => 2,
   };
   final list = hasil.toList();

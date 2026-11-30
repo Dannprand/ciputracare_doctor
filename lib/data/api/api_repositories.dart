@@ -69,7 +69,15 @@ class ApiIgdRepository implements IgdRepository {
       KajianAwal.fromJson(await _api.getJson(ApiPath.kajianAwal(noReg)));
 
   @override
-  Future<List<Cppt>> getCppt(String noReg) async => _daftar(await _api.getList(ApiPath.cppt(noReg)), Cppt.fromJson);
+  Future<List<Cppt>> getCppt(String noReg) async {
+    final notes = <Cppt>[];
+    while (true) {
+      final page = await _api.getJson(ApiPath.cppt(noReg), query: {'lewati': notes.length});
+      final items = page['catatan'] as List<dynamic>;
+      notes.addAll(_daftar(items, Cppt.fromJson));
+      if (page['adaLagi'] != true || items.isEmpty) return notes;
+    }
+  }
 
   @override
   Future<Disposisi> getDisposisi(String noReg) async =>
