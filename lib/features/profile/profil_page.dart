@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
-import '../../app/tab_page_header.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
@@ -25,48 +25,22 @@ class ProfilPage extends ConsumerWidget {
     final auth = ref.watch(authControllerProvider);
     final dokter = auth.dokter ?? ref.watch(dokterProvider).valueOrNull;
     final pref = ref.watch(preferensiProvider);
-    final belum = ref.watch(jumlahBelumDibacaProvider);
+    final belumDibaca = ref.watch(jumlahBelumDibacaProvider);
     final bioTersedia = ref.watch(biometrikTersediaProvider).valueOrNull ?? false;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: context.warna.canvas,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const TabPageHeader(title: 'Profil'),
+          _HeaderProfil(belumDibaca: belumDibaca),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
               children: [
                 if (dokter != null) _KartuDokter(dokter),
                 const SizedBox(height: AppSpacing.s4),
-                ListCard(
-                  children: [
-                    ListCardItem(
-                      leading: _IkonProfil(
-                        ikon: Icons.notifications_none_rounded,
-                        aksen: context.warna.brand,
-                        latar: context.warna.brandSoft,
-                      ),
-                      title: 'Notifikasi',
-                      subtitle: belum == 0 ? 'Semua sudah dibaca' : '$belum belum dibaca',
-                      onTap: () => context.push(Routes.notifikasi),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.s4),
-                const SectionTitle('Tampilan'),
-                const SizedBox(height: AppSpacing.s2),
-                SurfaceCard(
-                  padding: const EdgeInsets.all(AppSpacing.s3),
-                  child: SegmentedTabs(
-                    segmen: const [(label: 'Terang', count: null), (label: 'Gelap', count: null)],
-                    selected: const [ThemeMode.light, ThemeMode.dark].indexOf(ref.watch(temaProvider)),
-                    onChanged: (i) => ref.read(temaProvider.notifier).atur(const [ThemeMode.light, ThemeMode.dark][i]),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.s4),
-                const SectionTitle('Keamanan dan pemberitahuan'),
+                const SectionTitle('Keamanan'),
                 const SizedBox(height: AppSpacing.s2),
                 ListCard(
                   children: [
@@ -92,6 +66,24 @@ class ProfilPage extends ConsumerWidget {
                             }
                           : null,
                     ),
+                    if (auth.punyaPin)
+                      ListCardItem(
+                        leading: _IkonProfil(
+                          ikon: Icons.lock_reset_rounded,
+                          aksen: context.warna.brand,
+                          latar: context.warna.brandSoft,
+                        ),
+                        title: 'Ubah PIN',
+                        subtitle: 'PIN hanya tersimpan di perangkat ini',
+                        onTap: ref.read(authControllerProvider.notifier).mulaiUbahPin,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s4),
+                const SectionTitle('Pemberitahuan'),
+                const SizedBox(height: AppSpacing.s2),
+                ListCard(
+                  children: [
                     _Saklar(
                       ikon: Icons.science_outlined,
                       aksen: context.warna.amber,
@@ -105,23 +97,17 @@ class ProfilPage extends ConsumerWidget {
                       ikon: Icons.person_add_alt_1_outlined,
                       aksen: context.warna.teal,
                       latar: context.warna.tealSoft,
-                      judul: 'Pasien baru triage 1â€“2',
+                      judul: 'Pasien baru',
                       keterangan: 'Bunyi dan getar',
                       nilai: pref.notifPasienBaru,
                       onChanged: ref.read(preferensiProvider.notifier).aturNotifPasienBaru,
                     ),
-                    if (auth.punyaPin)
-                      ListCardItem(
-                        leading: _IkonProfil(
-                          ikon: Icons.lock_reset_rounded,
-                          aksen: context.warna.brand,
-                          latar: context.warna.brandSoft,
-                        ),
-                        title: 'Ubah PIN',
-                        subtitle: 'PIN hanya tersimpan di perangkat ini',
-                        onTap: ref.read(authControllerProvider.notifier).mulaiUbahPin,
-                      ),
                   ],
+                ),
+                const SizedBox(height: AppSpacing.s3),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: _TemaProfil(mode: ref.watch(temaProvider), onChanged: ref.read(temaProvider.notifier).atur),
                 ),
                 const SizedBox(height: AppSpacing.s4),
                 SizedBox(
@@ -137,11 +123,7 @@ class ProfilPage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s4),
-                Text(
-                  'CiputraCare Doctor $_versi Â· data dari MEDINFRAS (hanya baca)',
-                  style: context.teks.small,
-                  textAlign: TextAlign.center,
-                ),
+                Text('CiputraCare Doctor $_versi', style: context.teks.small, textAlign: TextAlign.center),
               ],
             ),
           ),
@@ -170,6 +152,64 @@ class ProfilPage extends ConsumerWidget {
   }
 }
 
+class _HeaderProfil extends StatelessWidget {
+  const _HeaderProfil({required this.belumDibaca});
+
+  final int belumDibaca;
+
+  @override
+  Widget build(BuildContext context) {
+    final warna = context.warna;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: Theme.of(context).brightness == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Image.asset(
+                    'assets/images/logo_ikon_transparan.png',
+                    width: AppSize.logo,
+                    height: AppSize.logo,
+                    fit: BoxFit.contain,
+                    color: Theme.of(context).brightness == Brightness.dark ? warna.brand : null,
+                    semanticLabel: 'CiputraCare Doctor',
+                  ),
+                  const Spacer(),
+                  Badge(
+                    isLabelVisible: belumDibaca > 0,
+                    label: Text(belumDibaca > 99 ? '99+' : '$belumDibaca'),
+                    child: IconButton.filledTonal(
+                      tooltip: 'Notifikasi',
+                      onPressed: () => context.push(Routes.notifikasi),
+                      iconSize: 20,
+                      constraints: const BoxConstraints.tightFor(
+                        width: AppSpacing.minTouch,
+                        height: AppSpacing.minTouch,
+                      ),
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(Icons.notifications_none_rounded),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s3),
+              Semantics(
+                header: true,
+                child: Text('Profil', style: context.teks.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _KartuDokter extends StatelessWidget {
   const _KartuDokter(this.dokter);
 
@@ -183,41 +223,32 @@ class _KartuDokter extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s5),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [context.warna.chromeStrong, context.warna.chrome],
-        ),
+        gradient: LinearGradient(colors: [context.warna.brandSoft, context.warna.surfaceRaised]),
         borderRadius: const BorderRadius.all(AppRadius.lg),
-        border: Border.all(color: context.warna.chrome),
-        boxShadow: AppShadow.card,
+        border: Border.all(color: context.warna.brandPastel),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(AppSpacing.s1),
-            decoration: BoxDecoration(shape: BoxShape.circle, color: context.warna.gold),
+            padding: const EdgeInsets.all(AppSpacing.s2),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: context.warna.surfaceRaised),
             child: CircleAvatar(
               radius: 44,
-              backgroundColor: context.warna.brandSoft,
-              child: Text(inisial, style: context.teks.display.copyWith(fontSize: 32, color: context.warna.brand)),
+              backgroundColor: context.warna.chromeStrong,
+              child: Text(inisial, style: context.teks.display.copyWith(fontSize: 32, color: context.warna.onChrome)),
             ),
           ),
           const SizedBox(height: AppSpacing.s3),
-          Text(
-            dokter.nama,
-            style: context.teks.titleLg.copyWith(color: context.warna.onChrome),
-            textAlign: TextAlign.center,
-          ),
+          Text(dokter.nama, style: context.teks.titleLg, textAlign: TextAlign.center),
           Text.rich(
             TextSpan(
-              style: context.teks.caption.copyWith(color: context.warna.onBrandMuted),
+              style: context.teks.caption.copyWith(fontSize: 11, height: 1.3, color: context.warna.inkMuted),
               children: [
                 TextSpan(text: 'Dokter ${dokter.unit} · kode '),
                 TextSpan(
                   text: dokter.kode,
-                  style: context.teks.data.copyWith(color: context.warna.onBrandMuted),
+                  style: context.teks.data.copyWith(fontSize: 11, color: context.warna.inkMuted),
                 ),
               ],
             ),
@@ -226,10 +257,82 @@ class _KartuDokter extends StatelessWidget {
           if (shift != null && shift.isNotEmpty)
             Text(
               'Shift ${shift[0].toLowerCase()}${shift.substring(1)}',
-              style: context.teks.caption.copyWith(color: context.warna.onBrandMuted, fontWeight: FontWeight.w600),
+              style: context.teks.caption.copyWith(
+                fontSize: 11,
+                height: 1.3,
+                color: context.warna.inkMuted,
+                fontWeight: FontWeight.w600,
+              ),
               textAlign: TextAlign.center,
             ),
         ],
+      ),
+    );
+  }
+}
+
+class _TemaProfil extends StatelessWidget {
+  const _TemaProfil({required this.mode, required this.onChanged});
+
+  final ThemeMode mode;
+  final ValueChanged<ThemeMode> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final warna = context.warna;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s1),
+      decoration: BoxDecoration(color: warna.surfaceRaised, borderRadius: const BorderRadius.all(AppRadius.pill)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.palette_outlined, size: AppSize.iconSm, color: warna.inkMuted),
+          const SizedBox(width: AppSpacing.s1),
+          Text('', style: context.teks.small.copyWith(fontWeight: FontWeight.w600)),
+          const SizedBox(width: AppSpacing.s1),
+          _TombolTema(
+            ikon: Icons.light_mode_outlined,
+            label: 'Tema terang',
+            terpilih: mode == ThemeMode.light,
+            onTap: () => onChanged(ThemeMode.light),
+          ),
+          _TombolTema(
+            ikon: Icons.dark_mode_outlined,
+            label: 'Tema gelap',
+            terpilih: mode == ThemeMode.dark,
+            onTap: () => onChanged(ThemeMode.dark),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TombolTema extends StatelessWidget {
+  const _TombolTema({required this.ikon, required this.label, required this.terpilih, required this.onTap});
+
+  final IconData ikon;
+  final String label;
+  final bool terpilih;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final warna = context.warna;
+    return Semantics(
+      button: true,
+      label: label,
+      selected: terpilih,
+      child: IconButton(
+        tooltip: label,
+        onPressed: onTap,
+        constraints: const BoxConstraints.tightFor(width: AppSpacing.minTouch - 8, height: AppSpacing.minTouch - 8),
+        padding: EdgeInsets.zero,
+        style: IconButton.styleFrom(
+          backgroundColor: terpilih ? warna.brand : Colors.transparent,
+          foregroundColor: terpilih ? warna.onBrand : warna.inkMuted,
+        ),
+        icon: Icon(ikon, size: AppSize.iconSm),
       ),
     );
   }
