@@ -35,20 +35,34 @@ class _PatientHeaderState extends State<PatientHeader> {
         if (vital.nilai[label] != null) (label, vital.nilai[label]!),
     ];
 
-    return Container(
-      color: context.warna.surfaceRaised,
+    return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            spacing: AppSpacing.s2,
-            runSpacing: AppSpacing.s2,
-            children: [
-              _chipAlergi(h.alergi),
-              if (h.triage case final triage?) StatusChip(triage, tone: triageTone(_angka(triage) ?? 5)),
-              if (h.ews case final ews?) StatusChip('EWS $ews', tone: _toneEws(ews)),
-            ],
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.s3),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [context.warna.brandSoft, context.warna.surfaceRaised]),
+              border: Border.all(color: context.warna.brandPastel),
+              borderRadius: const BorderRadius.all(AppRadius.lg),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Informasi tambahan', style: context.teks.bodyStrong),
+                const SizedBox(height: AppSpacing.s2),
+                Wrap(
+                  spacing: AppSpacing.s2,
+                  runSpacing: AppSpacing.s2,
+                  children: [
+                    _chipAlergi(h.alergi),
+                    if (h.triage case final triage?) StatusChip(triage, tone: triageTone(_angka(triage) ?? 5)),
+                    if (h.ews case final ews?) StatusChip('EWS $ews', tone: _toneEws(ews)),
+                  ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppSpacing.s3),
           Container(
@@ -71,42 +85,45 @@ class _PatientHeaderState extends State<PatientHeader> {
   }
 
   Widget _chipAlergi(String? alergi) => alergi == null || alergi.trim().isEmpty
-      ? const StatusChip('Tidak ada alergi tercatat')
+      ? const StatusChip('Alergi tidak tercatat')
       : StatusChip(alergi, tone: ChipTone.danger, icon: Icons.warning_amber_rounded);
 
   Widget _barisRingkas(String jam, List<(String, String)> abnormal) {
     return Padding(
-      padding: const EdgeInsets.only(left: AppSpacing.s3),
-      child: Row(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s1),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Vital $jam', style: context.teks.caption),
-          const SizedBox(width: AppSpacing.s2),
-          Expanded(
-            child: abnormal.isEmpty
-                ? Text('Dalam batas normal', style: context.teks.caption.copyWith(color: context.warna.ink))
-                : Text.rich(
-                    TextSpan(
-                      children: [
-                        for (var i = 0; i < abnormal.length; i++) ...[
-                          if (i > 0) TextSpan(text: ' · ', style: context.teks.caption),
-                          _spanAbnormal(abnormal[i].$1, abnormal[i].$2),
-                        ],
-                      ],
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+          Row(
+            children: [
+              Expanded(child: Text('Vital · $jam', style: context.teks.caption)),
+              TextButton(
+                onPressed: () => setState(() => _terbuka = !_terbuka),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(_terbuka ? 'Tutup' : 'Detail'),
+                    Icon(_terbuka ? Icons.expand_less : Icons.expand_more, size: AppSize.iconSm + AppSpacing.s1),
+                  ],
+                ),
+              ),
+            ],
           ),
-          TextButton(
-            onPressed: () => setState(() => _terbuka = !_terbuka),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(_terbuka ? 'Tutup' : 'Detail'),
-                Icon(_terbuka ? Icons.expand_less : Icons.expand_more, size: AppSize.iconSm + AppSpacing.s1),
-              ],
+          if (abnormal.isEmpty)
+            Text('Dalam batas normal', style: context.teks.caption.copyWith(color: context.warna.ink))
+          else
+            Text.rich(
+              TextSpan(
+                children: [
+                  for (var i = 0; i < abnormal.length; i++) ...[
+                    if (i > 0) TextSpan(text: ' · ', style: context.teks.caption),
+                    _spanAbnormal(abnormal[i].$1, abnormal[i].$2),
+                  ],
+                ],
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
         ],
       ),
     );
@@ -120,7 +137,7 @@ class _PatientHeaderState extends State<PatientHeader> {
 
   Widget _detail(HeaderPasien h) {
     final entri = h.vital.nilai.entries.toList();
-    const kolom = 4;
+    const kolom = 2;
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.s2, 0, AppSpacing.s2, AppSpacing.s3),
       child: Column(
@@ -140,10 +157,7 @@ class _PatientHeaderState extends State<PatientHeader> {
                 ],
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1),
-            child: Text('Datang ${h.datang} · ${h.penjamin}', style: context.teks.caption),
-          ),
+          Text('Datang ${h.datang} · ${h.penjamin}', style: context.teks.caption),
         ],
       ),
     );

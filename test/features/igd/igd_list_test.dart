@@ -1,8 +1,8 @@
 import 'package:ciputracare_doctor/app/routes.dart';
 import 'package:ciputracare_doctor/core/widgets/triage_tile.dart';
 import 'package:ciputracare_doctor/data/models/pasien_igd.dart';
-import 'package:ciputracare_doctor/features/igd/pasien_card.dart';
-import 'package:ciputracare_doctor/features/igd/saring_pasien.dart';
+import 'package:ciputracare_doctor/features/kajian/pasien_card.dart';
+import 'package:ciputracare_doctor/features/kajian/saring_pasien.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

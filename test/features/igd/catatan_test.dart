@@ -1,6 +1,6 @@
 import 'package:ciputracare_doctor/app/routes.dart';
 import 'package:ciputracare_doctor/data/models/cppt.dart';
-import 'package:ciputracare_doctor/features/igd/catatan/catatan_tab.dart';
+import 'package:ciputracare_doctor/features/kajian/catatan/catatan_tab.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

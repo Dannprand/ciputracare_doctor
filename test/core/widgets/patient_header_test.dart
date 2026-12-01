@@ -63,7 +63,7 @@ void main() {
     expect(find.text('Alergi obat · nama tidak diingat'), findsOneWidget);
     expect(find.text('Triage 3'), findsOneWidget);
     expect(find.text('EWS 2'), findsOneWidget);
-    expect(find.text('Vital 07:20'), findsOneWidget);
+    expect(find.text('Vital · 07:20'), findsOneWidget);
     expect(find.text('TD 156/86 ▲ · Nyeri 7/10 ▲', findRichText: true), findsOneWidget);
     expect(spanColor(tester, 'TD 156/86 ▲'), AppColors.terang.danger);
     expect(find.text('Detail'), findsOneWidget);
@@ -89,8 +89,14 @@ void main() {
 
   testWidgets('tanpa alergi → chip netral; EWS tinggi → merah', (tester) async {
     await pumpThemed(tester, PatientHeader(header: _header.copyWith(alergi: null, ews: 7)));
-    expect(find.text('Tidak ada alergi tercatat'), findsOneWidget);
+    expect(find.text('Alergi tidak tercatat'), findsOneWidget);
     final ews = tester.widget<StatusChip>(find.widgetWithText(StatusChip, 'EWS 7'));
     expect(ews.tone, ChipTone.danger);
+  });
+
+  testWidgets('triage kritis ditampilkan dengan warna merah', (tester) async {
+    await pumpThemed(tester, PatientHeader(header: _header.copyWith(triage: 'Triage 1')));
+    final triage = tester.widget<StatusChip>(find.widgetWithText(StatusChip, 'Triage 1'));
+    expect(triage.tone, ChipTone.danger);
   });
 }

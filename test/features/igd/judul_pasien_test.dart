@@ -1,5 +1,5 @@
 import 'package:ciputracare_doctor/app/routes.dart';
-import 'package:ciputracare_doctor/features/igd/pasien_page.dart';
+import 'package:ciputracare_doctor/features/kajian/pasien_page.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';

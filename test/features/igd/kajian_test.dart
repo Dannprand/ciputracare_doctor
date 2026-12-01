@@ -5,7 +5,7 @@ import 'package:ciputracare_doctor/app/routes.dart';
 import 'package:ciputracare_doctor/core/format/vital.dart';
 import 'package:ciputracare_doctor/core/widgets/value_text.dart';
 import 'package:ciputracare_doctor/data/models/kajian_awal.dart';
-import 'package:ciputracare_doctor/features/igd/kajian/bagian_kajian.dart';
+import 'package:ciputracare_doctor/features/kajian/igd/bagian_kajian.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
