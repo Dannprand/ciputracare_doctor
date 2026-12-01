@@ -46,6 +46,7 @@ class _PatientHeaderState extends State<PatientHeader> {
               gradient: LinearGradient(colors: [context.warna.brandSoft, context.warna.surfaceRaised]),
               border: Border.all(color: context.warna.brandPastel),
               borderRadius: const BorderRadius.all(AppRadius.lg),
+              boxShadow: AppShadow.card,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -66,7 +67,11 @@ class _PatientHeaderState extends State<PatientHeader> {
           ),
           const SizedBox(height: AppSpacing.s3),
           Container(
-            decoration: BoxDecoration(color: context.warna.surfaceSunken, borderRadius: BorderRadius.all(AppRadius.md)),
+            decoration: BoxDecoration(
+              color: context.warna.surfaceRaised,
+              border: Border.all(color: context.warna.line),
+              borderRadius: const BorderRadius.all(AppRadius.md),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -90,40 +95,53 @@ class _PatientHeaderState extends State<PatientHeader> {
 
   Widget _barisRingkas(String jam, List<(String, String)> abnormal) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s1),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s3),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Row(
-            children: [
-              Expanded(child: Text('Vital · $jam', style: context.teks.caption)),
-              TextButton(
-                onPressed: () => setState(() => _terbuka = !_terbuka),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(_terbuka ? 'Tutup' : 'Detail'),
-                    Icon(_terbuka ? Icons.expand_less : Icons.expand_more, size: AppSize.iconSm + AppSpacing.s1),
-                  ],
-                ),
-              ),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Vital · $jam', style: context.teks.caption),
+                const SizedBox(height: AppSpacing.s1),
+                if (abnormal.isEmpty)
+                  Text('Dalam batas normal', style: context.teks.caption.copyWith(color: context.warna.ink))
+                else
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        for (var i = 0; i < abnormal.length; i++) ...[
+                          if (i > 0) TextSpan(text: ' · ', style: context.teks.caption),
+                          _spanAbnormal(abnormal[i].$1, abnormal[i].$2),
+                        ],
+                      ],
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+              ],
+            ),
           ),
-          if (abnormal.isEmpty)
-            Text('Dalam batas normal', style: context.teks.caption.copyWith(color: context.warna.ink))
-          else
-            Text.rich(
-              TextSpan(
+          const SizedBox(width: AppSpacing.s2),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton(
+              onPressed: () => setState(() => _terbuka = !_terbuka),
+              style: TextButton.styleFrom(
+                minimumSize: const Size(0, 36),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (var i = 0; i < abnormal.length; i++) ...[
-                    if (i > 0) TextSpan(text: ' · ', style: context.teks.caption),
-                    _spanAbnormal(abnormal[i].$1, abnormal[i].$2),
-                  ],
+                  Text(_terbuka ? 'Tutup' : 'Detail'),
+                  Icon(_terbuka ? Icons.expand_less : Icons.expand_more, size: AppSize.iconSm + AppSpacing.s1),
                 ],
               ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
             ),
+          ),
         ],
       ),
     );

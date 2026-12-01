@@ -86,7 +86,7 @@ class _HeaderIgd extends ConsumerWidget {
                     shift: false,
                   ),
                   if (shift != null && shift!.isNotEmpty)
-                    _HeaderInfoIgd(ikon: Icons.schedule, teks: shift!, shift: true),
+                    _HeaderInfoIgd(ikon: Icons.schedule, teks: formatShift(shift!), shift: true),
                 ],
               ),
             ],

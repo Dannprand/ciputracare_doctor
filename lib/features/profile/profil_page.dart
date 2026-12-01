@@ -226,6 +226,7 @@ class _KartuDokter extends StatelessWidget {
         gradient: LinearGradient(colors: [context.warna.brandSoft, context.warna.surfaceRaised]),
         borderRadius: const BorderRadius.all(AppRadius.lg),
         border: Border.all(color: context.warna.brandPastel),
+        boxShadow: AppShadow.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,

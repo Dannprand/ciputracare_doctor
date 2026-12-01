@@ -140,6 +140,7 @@ class _RingkasanPasien extends StatelessWidget {
         ),
         border: Border.all(color: warna.brandPastel),
         borderRadius: const BorderRadius.all(AppRadius.lg),
+        boxShadow: AppShadow.card,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
