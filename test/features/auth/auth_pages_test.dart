@@ -1,6 +1,9 @@
 import 'package:ciputracare_doctor/app/routes.dart';
+import 'package:ciputracare_doctor/app/router.dart';
 import 'package:ciputracare_doctor/data/local/key_value_store.dart';
 import 'package:ciputracare_doctor/features/auth/auth_controller.dart';
+import 'package:ciputracare_doctor/features/auth/auth_layout.dart';
+import 'package:ciputracare_doctor/features/auth/splash_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,6 +26,34 @@ Finder get _tombolMasuk => find.widgetWithText(FilledButton, 'Masuk');
 void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
   setUp(rootBundle.clear);
+
+  testWidgets('splash menampilkan Lottie saja sebelum menuju login', (tester) async {
+    await pumpApp(tester, initial: Routes.splash, settleApp: false);
+    expect(find.byType(SplashPage), findsOneWidget);
+    expect(find.byType(IlustrasiDokter), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
+
+    await settle(tester);
+    expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+  });
+
+  testWidgets('splash menjaga alur sesi aktif menuju Beranda', (tester) async {
+    await pumpApp(
+      tester,
+      initial: Routes.splash,
+      auth: const AuthState(status: AuthStatus.masuk),
+      settleApp: false,
+    );
+    await settle(tester);
+    expect(find.byType(AppTabBar), findsOneWidget);
+  });
+
+  test('splash diizinkan sebagai tujuan awal untuk semua status sesi', () {
+    expect(authRedirect(const AuthState(), Routes.splash), isNull);
+    expect(authRedirect(const AuthState(status: AuthStatus.terkunci), Routes.splash), isNull);
+    expect(authRedirect(const AuthState(status: AuthStatus.masuk), Routes.splash), isNull);
+    expect(authRedirect(const AuthState(status: AuthStatus.masuk, perluBuatPin: true), Routes.splash), isNull);
+  });
 
   group('Layar masuk', () {
     testWidgets('isian kosong → pesan validasi', (tester) async {

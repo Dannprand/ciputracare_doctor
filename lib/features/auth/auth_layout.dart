@@ -6,9 +6,12 @@ import '../../core/theme/app_text.dart';
 import '../../core/widgets/app_background.dart';
 
 class IlustrasiDokter extends StatelessWidget {
-  const IlustrasiDokter({super.key, this.ukuran = 190});
+  const IlustrasiDokter({super.key, this.ukuran = 190, this.controller, this.onLoaded, this.onError});
 
   final double ukuran;
+  final AnimationController? controller;
+  final ValueChanged<LottieComposition>? onLoaded;
+  final VoidCallback? onError;
 
   @override
   Widget build(BuildContext context) => Lottie.asset(
@@ -16,7 +19,10 @@ class IlustrasiDokter extends StatelessWidget {
     height: ukuran,
     width: ukuran,
     fit: BoxFit.contain,
-    animate: !MediaQuery.disableAnimationsOf(context),
+    controller: controller,
+    repeat: false,
+    animate: controller == null && !MediaQuery.disableAnimationsOf(context),
+    onLoaded: onLoaded,
     decoder: (bytes) => LottieComposition.decodeZip(
       bytes,
       filePicker: (files) {
@@ -26,7 +32,10 @@ class IlustrasiDokter extends StatelessWidget {
         return null;
       },
     ),
-    errorBuilder: (context, error, stackTrace) => Image.asset('assets/images/logo_ikon.png', height: ukuran / 2),
+    errorBuilder: (context, error, stackTrace) {
+      onError?.call();
+      return Image.asset('assets/images/logo_ikon.png', height: ukuran / 2);
+    },
   );
 }
 
@@ -68,7 +77,9 @@ class LoginLayout extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 8),
-                        Center(child: header),
+                        Center(
+                          child: Hero(tag: 'doctor-lottie', child: header),
+                        ),
                         const SizedBox(height: 8),
                         child,
                       ],

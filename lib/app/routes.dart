@@ -1,5 +1,6 @@
-﻿/// Alamat rute aplikasi.
+/// Alamat rute aplikasi.
 abstract final class Routes {
+  static const splash = '/splash';
   static const login = '/login';
   static const pin = '/pin';
   static const pinBuat = '/pin/buat';

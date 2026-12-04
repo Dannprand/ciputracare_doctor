@@ -109,6 +109,7 @@ Future<ProviderContainer> pumpApp(
   BiometrikService? biometrik,
   NotifikasiLokal? notifLokal,
   List<Override> overrides = const [],
+  bool settleApp = true,
 }) async {
   await tester.pumpWidget(
     ProviderScope(
@@ -123,7 +124,7 @@ Future<ProviderContainer> pumpApp(
       child: const CiputraCareApp(),
     ),
   );
-  await settle(tester);
+  if (settleApp) await settle(tester);
   return ProviderScope.containerOf(tester.element(find.byType(CiputraCareApp)));
 }
 
