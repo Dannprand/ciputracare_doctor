@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,6 +21,7 @@ import '../features/lab/tren_page.dart';
 import '../features/notif/notifikasi_page.dart';
 import '../features/profile/profil_page.dart';
 import 'app_shell.dart';
+import 'transisi.dart';
 import 'routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) => buildRouter(ref));
@@ -33,21 +33,33 @@ GoRouter buildRouter(Ref ref, {String initialLocation = Routes.splash}) {
     refreshListenable: refresh,
     redirect: (context, state) => authRedirect(ref.read(authControllerProvider), state.matchedLocation),
     routes: [
+      // Layar masuk: naik halus dari bawah. Splash memudar sendiri ke tujuan (lihat SplashPage).
       GoRoute(
         path: Routes.splash,
-        pageBuilder: (context, state) => _authTransitionPage(state.pageKey, const SplashPage()),
+        pageBuilder: (context, state) => CustomTransitionPage<void>(
+          key: state.pageKey,
+          child: const SplashPage(),
+          transitionDuration: Duration.zero,
+          transitionsBuilder: (context, animation, secondaryAnimation, child) => child,
+          reverseTransitionDuration: const Duration(milliseconds: 320),
+        ),
       ),
       GoRoute(
         path: Routes.login,
-        pageBuilder: (context, state) => _authTransitionPage(state.pageKey, const LoginPage()),
+        pageBuilder: (context, state) => halamanApp(state.pageKey, const LoginPage(), rincian: false),
       ),
-      GoRoute(path: Routes.pin, builder: (context, state) => const PinPage()),
+      GoRoute(
+        path: Routes.pin,
+        pageBuilder: (context, state) => halamanApp(state.pageKey, const PinPage(), rincian: false),
+      ),
       GoRoute(
         path: Routes.pinBuat,
-        builder: (context, state) => const PinPage(mode: PinMode.buat),
+        pageBuilder: (context, state) => halamanApp(state.pageKey, const PinPage(mode: PinMode.buat), rincian: false),
       ),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(navigationShell: shell),
+      StatefulShellRoute(
+        pageBuilder: (context, state, shell) =>
+            halamanApp(state.pageKey, AppShell(navigationShell: shell), rincian: false),
+        navigatorContainerBuilder: wadahTabMemudar,
         branches: [
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.beranda, builder: (context, state) => const BerandaPage())],
@@ -67,39 +79,55 @@ GoRouter buildRouter(Ref ref, {String initialLocation = Routes.splash}) {
         ],
       ),
       // Di luar shell: menutupi tab bar.
-      GoRoute(path: Routes.notifikasi, builder: (context, state) => const NotifikasiPage()),
+      GoRoute(
+        path: Routes.notifikasi,
+        pageBuilder: (context, state) => halamanApp(state.pageKey, const NotifikasiPage()),
+      ),
       GoRoute(
         path: '/pasien/:noReg',
-        builder: (context, state) => PasienPage(
-          noReg: state.pathParameters['noReg']!,
-          initialTab: PasienTab.fromKey(state.uri.queryParameters['tab']),
+        pageBuilder: (context, state) => halamanApp(
+          state.pageKey,
+          PasienPage(
+            noReg: state.pathParameters['noReg']!,
+            initialTab: PasienTab.fromKey(state.uri.queryParameters['tab']),
+          ),
         ),
         routes: [
           GoRoute(
             path: 'kajian/:bagian',
-            builder: (context, state) => KajianDetailPage(
-              noReg: state.pathParameters['noReg']!,
-              bagianAwal: BagianKajian.dariNomor(int.tryParse(state.pathParameters['bagian'] ?? '')),
+            pageBuilder: (context, state) => halamanApp(
+              state.pageKey,
+              KajianDetailPage(
+                noReg: state.pathParameters['noReg']!,
+                bagianAwal: BagianKajian.dariNomor(int.tryParse(state.pathParameters['bagian'] ?? '')),
+              ),
             ),
           ),
           GoRoute(
             path: 'lab/order/:noTrx',
-            builder: (context, state) =>
-                OrderDetailPage(noReg: state.pathParameters['noReg']!, noTrx: state.pathParameters['noTrx']!),
+            pageBuilder: (context, state) => halamanApp(
+              state.pageKey,
+              OrderDetailPage(noReg: state.pathParameters['noReg']!, noTrx: state.pathParameters['noTrx']!),
+            ),
           ),
           GoRoute(
             path: 'lab/order/:noTrx/pdf',
-            builder: (context, state) =>
-                PdfHasilPage(noReg: state.pathParameters['noReg']!, noTrx: state.pathParameters['noTrx']!),
+            pageBuilder: (context, state) => halamanApp(
+              state.pageKey,
+              PdfHasilPage(noReg: state.pathParameters['noReg']!, noTrx: state.pathParameters['noTrx']!),
+            ),
           ),
           GoRoute(
             path: 'lab/hari-ini',
-            builder: (context, state) => HasilHariIniPage(noReg: state.pathParameters['noReg']!),
+            pageBuilder: (context, state) =>
+                halamanApp(state.pageKey, HasilHariIniPage(noReg: state.pathParameters['noReg']!)),
           ),
           GoRoute(
             path: 'lab/tren',
-            builder: (context, state) =>
-                TrenPage(noReg: state.pathParameters['noReg']!, itemAwal: state.uri.queryParameters['item'] ?? 'GDS'),
+            pageBuilder: (context, state) => halamanApp(
+              state.pageKey,
+              TrenPage(noReg: state.pathParameters['noReg']!, itemAwal: state.uri.queryParameters['item'] ?? 'GDS'),
+            ),
           ),
         ],
       ),
@@ -112,24 +140,6 @@ GoRouter buildRouter(Ref ref, {String initialLocation = Routes.splash}) {
   });
   return router;
 }
-
-CustomTransitionPage<void> _authTransitionPage(LocalKey key, Widget child) => CustomTransitionPage<void>(
-  key: key,
-  child: child,
-  transitionDuration: const Duration(milliseconds: 450),
-  reverseTransitionDuration: const Duration(milliseconds: 250),
-  transitionsBuilder: (context, animation, secondaryAnimation, child) {
-    if (MediaQuery.disableAnimationsOf(context)) return child;
-    final progress = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
-    return FadeTransition(
-      opacity: progress,
-      child: SlideTransition(
-        position: Tween<Offset>(begin: const Offset(0, 0.035), end: Offset.zero).animate(progress),
-        child: child,
-      ),
-    );
-  },
-);
 
 /// Penjaga rute berdasarkan status sesi.
 @visibleForTesting

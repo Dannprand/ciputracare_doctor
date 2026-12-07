@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: sistem menampilkan splash sendiri (ikon di dalam lingkaran, ukurannya tidak bisa disamakan
+         dengan logo Flutter). Ikon dikosongkan dan hanya warna latar yang dipakai; logo langsung muncul di bingkai
+         pertama Flutter (sudah dimuat sebelum runApp) pada latar berwarna sama, jadi tidak ada lompatan. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+    </style>
+</resources>

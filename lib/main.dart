@@ -7,6 +7,7 @@ import 'app/kunci_sesi.dart';
 import 'app/router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/auth_controller.dart';
+import 'features/auth/splash_page.dart';
 import 'features/notif/pemantau_notifikasi.dart';
 import 'features/profile/preferensi.dart';
 
@@ -17,7 +18,8 @@ Future<void> main() async {
 
   // Baca sesi tersimpan sebelum layar pertama: perangkat diingat â†’ PIN, selain itu â†’ masuk.
   final container = ProviderContainer();
-  await container.read(authControllerProvider.notifier).muat();
+  // Logo splash dimuat bersamaan agar bingkai pertama Flutter langsung berisi logo (tanpa kedip kosong).
+  await Future.wait([container.read(authControllerProvider.notifier).muat(), SplashPage.siapkan()]);
 
   runApp(UncontrolledProviderScope(container: container, child: const CiputraCareApp()));
 }

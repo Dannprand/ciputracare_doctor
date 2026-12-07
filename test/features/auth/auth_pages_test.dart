@@ -27,13 +27,41 @@ void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
   setUp(rootBundle.clear);
 
-  testWidgets('splash menampilkan Lottie saja sebelum menuju login', (tester) async {
+  testWidgets('splash menampilkan logo (bukan Lottie) lalu menuju login yang masih berilustrasi dokter', (tester) async {
     await pumpApp(tester, initial: Routes.splash, settleApp: false);
     expect(find.byType(SplashPage), findsOneWidget);
-    expect(find.byType(IlustrasiDokter), findsOneWidget);
+    expect(find.bySemanticsLabel('Ciputra Hospital Surabaya'), findsOneWidget);
+    expect(find.byType(IlustrasiDokter), findsNothing);
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
 
+    // Nama aplikasi belum terlihat di awal (muncul setelah kilau), lalu seluruh animasi selesai → login.
+    expect(tester.widget<Opacity>(find.ancestor(of: find.text('CiputraCare Doctor'), matching: find.byType(Opacity))).opacity, 0);
+    await tester.pump(const Duration(milliseconds: 1000));
+    expect(
+      tester.widget<Opacity>(find.ancestor(of: find.text('CiputraCare Doctor'), matching: find.byType(Opacity))).opacity,
+      greaterThan(0.95),
+    );
+
     await settle(tester);
+    expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+    expect(find.byType(IlustrasiDokter), findsOneWidget); // Lottie tetap ada di halaman login
+  });
+
+  testWidgets('splash tidak menahan lebih dari ±1,3 detik', (tester) async {
+    await pumpApp(tester, initial: Routes.splash, settleApp: false);
+    await tester.pump(SplashPage.durasi + const Duration(milliseconds: 50));
+    // Setelah durasi splash, router sudah berpindah (transisi masuk sedang/baru berjalan).
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
+  });
+
+  testWidgets('splash dengan "kurangi gerak": langsung tampil lengkap lalu pindah dalam ±0,3 detik', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await pumpApp(tester, initial: Routes.splash, settleApp: false);
+    expect(tester.widget<Opacity>(find.ancestor(of: find.text('CiputraCare Doctor'), matching: find.byType(Opacity))).opacity, 1);
+    await tester.pump(SplashPage.durasiKurangiGerak + const Duration(milliseconds: 50));
+    await tester.pump();
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
   });
 
