@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
@@ -16,7 +15,17 @@ class AppText {
       caption = _sans(12, 16, FontWeight.w500, c.inkMuted),
       small = _sans(12, 16, FontWeight.w500, c.inkMuted),
       vital = _sans(15, 21, FontWeight.w700, c.ink),
+<<<<<<< HEAD
       data = GoogleFonts.ibmPlexMono(fontSize: 12.6, height: 16 / 12, fontWeight: FontWeight.w500, color: c.ink);
+=======
+      data = TextStyle(
+        fontFamily: 'IBM Plex Mono',
+        fontSize: 10.2,
+        height: 16 / 12,
+        fontWeight: FontWeight.w500,
+        color: c.ink,
+      );
+>>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
 
   static final terang = AppText._(AppColors.terang);
   static final gelap = AppText._(AppColors.gelap);
@@ -24,8 +33,20 @@ class AppText {
   static AppText dari(AppColors c) =>
       identical(c, AppColors.gelap) ? gelap : (identical(c, AppColors.terang) ? terang : AppText._(c));
 
+<<<<<<< HEAD
   static TextStyle _sans(double size, double height, FontWeight w, Color color, {double ls = 0}) =>
       GoogleFonts.kumbhSans(fontSize: size, height: height / size, fontWeight: w, color: color, letterSpacing: ls);
+=======
+  static TextStyle _sans(double size, double height, FontWeight w, Color color, {double ls = 0}) => TextStyle(
+    fontFamily: 'Kumbh Sans',
+    fontVariations: [FontVariation('wght', w.value.toDouble())],
+    fontSize: size * 0.85,
+    height: height / size,
+    fontWeight: w,
+    color: color,
+    letterSpacing: ls,
+  );
+>>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
 
   /// Sapaan beranda.
   final TextStyle display;

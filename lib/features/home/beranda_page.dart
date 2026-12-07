@@ -68,7 +68,11 @@ class _HeaderBeranda extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Padding(
+<<<<<<< HEAD
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+=======
+          padding: AppSpacing.header,
+>>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -195,7 +199,11 @@ class _Isi extends StatelessWidget {
     final warna = context.warna;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
+<<<<<<< HEAD
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+=======
+      padding: AppSpacing.tabBody,
+>>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
       children: [
         SectionTitle('Ringkasan hari ini'),
         const SizedBox(height: AppSpacing.s2),

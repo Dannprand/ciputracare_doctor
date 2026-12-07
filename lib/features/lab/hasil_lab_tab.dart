@@ -35,7 +35,7 @@ class _HasilLabTabState extends ConsumerState<HasilLabTab> {
         onRefresh: () => ref.refresh(labPasienProvider(widget.noReg).future),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+          padding: AppSpacing.pageBody,
           children: [
             SegmentedTabs(
               segmen: [

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -41,7 +41,7 @@ class _LabPageState extends ConsumerState<LabPage> {
           TabPageHeader(
             title: 'Hasil lab masuk',
             label: 'Laboratorium',
-            subtitle: 'Pasien IGD Anda Â· diperbarui ${formatJam(_diperbarui)}',
+            subtitle: 'Pasien IGD Anda · diperbarui ${formatJam(_diperbarui)}',
           ),
           Expanded(
             child: AsyncBody(
@@ -68,7 +68,7 @@ class _LabPageState extends ConsumerState<LabPage> {
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+      padding: AppSpacing.tabBody,
       children: [
         Wrap(
           spacing: AppSpacing.s2,
@@ -152,7 +152,7 @@ class _KartuMasuk extends StatelessWidget {
                       textBaseline: TextBaseline.alphabetic,
                       children: [
                         Expanded(child: Text(m.nama, style: context.teks.bodyStrong)),
-                        Text('${m.bed} Â· ${m.jam}', style: context.teks.small),
+                        Text('${m.bed} · ${m.jam}', style: context.teks.small),
                       ],
                     ),
                     Text(m.pemeriksaan, style: context.teks.caption),

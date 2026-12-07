@@ -29,7 +29,7 @@ class DisposisiTab extends ConsumerWidget {
         onRefresh: () => ref.refresh(disposisiProvider(noReg).future),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+          padding: AppSpacing.pageBody,
           children: [
             _KartuStatus(d),
             if (d.catatan != null && d.catatan!.isNotEmpty) ...[

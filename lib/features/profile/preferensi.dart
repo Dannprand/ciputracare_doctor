@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/providers.dart';
@@ -38,27 +37,3 @@ class PreferensiController extends Notifier<Preferensi> {
 
 /// Perangkat punya biometrik yang bisa dipakai.
 final biometrikTersediaProvider = FutureProvider<bool>((ref) => ref.watch(biometrikServiceProvider).tersedia());
-
-/// Tampilan terang secara bawaan, dengan pilihan gelap yang disimpan di perangkat.
-final temaProvider = NotifierProvider<TemaController, ThemeMode>(TemaController.new);
-
-class TemaController extends Notifier<ThemeMode> {
-  static const _kunci = 'pref_tema';
-
-  @override
-  ThemeMode build() {
-    _muat();
-    return ThemeMode.light;
-  }
-
-  Future<void> _muat() async {
-    final nilai = await ref.read(keyValueStoreProvider).read(_kunci);
-    state = nilai == ThemeMode.dark.name ? ThemeMode.dark : ThemeMode.light;
-  }
-
-  Future<void> atur(ThemeMode mode) async {
-    final pilihan = mode == ThemeMode.dark ? ThemeMode.dark : ThemeMode.light;
-    state = pilihan;
-    await ref.read(keyValueStoreProvider).write(_kunci, pilihan.name);
-  }
-}

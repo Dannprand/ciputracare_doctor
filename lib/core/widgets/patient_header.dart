@@ -35,8 +35,14 @@ class _PatientHeaderState extends State<PatientHeader> {
         if (vital.nilai[label] != null) (label, vital.nilai[label]!),
     ];
 
+<<<<<<< HEAD
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s3),
+=======
+    return Container(
+      color: context.warna.surfaceRaised,
+      padding: const EdgeInsets.fromLTRB(AppSpacing.gutter, 0, AppSpacing.gutter, AppSpacing.s3),
+>>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
