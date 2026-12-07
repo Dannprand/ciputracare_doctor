@@ -83,7 +83,7 @@ class _PinPageState extends ConsumerState<PinPage> {
         setState(() {
           _sibuk = false;
           _pin = '';
-          _galat = 'PIN salah · sisa $sisa percobaan';
+          _galat = 'PIN salah Â· sisa $sisa percobaan';
         });
       case PinMode.buat:
         if (_pinPertama == null) {
@@ -113,18 +113,14 @@ class _PinPageState extends ConsumerState<PinPage> {
         : 'Masukkan PIN';
     final subjudul = buat
         ? 'PIN $_panjang digit untuk membuka aplikasi di perangkat ini'
-        : [?auth.dokter?.nama, '$_panjang digit'].join(' · ');
+        : [?auth.dokter?.nama, '$_panjang digit'].join(' Â· ');
 
     return LoginLayout(
-      header: CircleAvatar(
-        radius: AppSpacing.s6,
-        backgroundColor: context.warna.brandSoft,
-        child: Icon(Icons.lock_outline_rounded, color: context.warna.brand),
-      ),
+      header: const IlustrasiDokter(ukuran: 120),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(header: true, child: Text(judul, style: context.teks.title)),
+          Semantics(header: true, child: Text(judul, style: context.teks.titleLg)),
           const SizedBox(height: AppSpacing.s2),
           Text(subjudul, style: context.teks.caption, textAlign: TextAlign.center),
           const SizedBox(height: AppSpacing.s5),

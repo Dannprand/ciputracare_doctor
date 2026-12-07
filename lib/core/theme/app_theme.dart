@@ -49,9 +49,7 @@ ThemeData buildAppTheme({bool gelap = false}) {
       backgroundColor: c.surfaceRaised,
       foregroundColor: c.ink,
       elevation: 0,
-      scrolledUnderElevation: 1,
-      surfaceTintColor: c.brandSoft,
-      iconTheme: IconThemeData(color: c.brand),
+      scrolledUnderElevation: 0,
       titleTextStyle: t.title,
       // Ikon status bar mengikuti latar app bar.
       systemOverlayStyle: gelap ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,

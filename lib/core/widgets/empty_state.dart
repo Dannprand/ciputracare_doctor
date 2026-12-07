@@ -38,7 +38,7 @@ class EmptyState extends StatelessWidget {
                   side: BorderSide(color: context.warna.line),
                   textStyle: context.teks.bodyStrong,
                 ),
-                child: const Text('Coba lagi'),
+                child: const Text('Coba Lagi'),
               ),
             ],
           ],

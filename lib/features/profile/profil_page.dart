@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
-<<<<<<< HEAD
 import 'package:flutter/services.dart';
-=======
->>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -36,7 +33,6 @@ class ProfilPage extends ConsumerWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-<<<<<<< HEAD
           _HeaderProfil(belumDibaca: belumDibaca),
           Expanded(
             child: ListView(
@@ -46,28 +42,6 @@ class ProfilPage extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.s4),
                 const SectionTitle('Keamanan'),
                 const SizedBox(height: AppSpacing.s2),
-=======
-          TabPageHeader(title: 'Profil', subtitle: [?dokter?.nama, ?dokter?.unit].join(' · ')),
-          Expanded(
-            child: ListView(
-              padding: AppSpacing.tabBody,
-              children: [
-                if (dokter != null) _KartuDokter(dokter),
-                const SizedBox(height: AppSpacing.s4),
-                ListCard(
-                  children: [
-                    ListCardItem(
-                      leading: Icon(Icons.notifications_none, color: context.warna.goldStrong),
-                      title: 'Notifikasi',
-                      subtitle: belum == 0 ? 'Semua sudah dibaca' : '$belum belum dibaca',
-                      onTap: () => context.push(Routes.notifikasi),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.s6),
-                const SectionTitle('Keamanan dan pemberitahuan'),
-                const SizedBox(height: AppSpacing.s3),
->>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
                 ListCard(
                   children: [
                     _Saklar(
@@ -92,21 +66,6 @@ class ProfilPage extends ConsumerWidget {
                             }
                           : null,
                     ),
-<<<<<<< HEAD
-=======
-                    _Saklar(
-                      judul: 'Hasil lab di luar rujukan',
-                      keterangan: 'Notifikasi segera',
-                      nilai: pref.notifLab,
-                      onChanged: ref.read(preferensiProvider.notifier).aturNotifLab,
-                    ),
-                    _Saklar(
-                      judul: 'Pasien baru triage 1–2',
-                      keterangan: 'Bunyi dan getar',
-                      nilai: pref.notifPasienBaru,
-                      onChanged: ref.read(preferensiProvider.notifier).aturNotifPasienBaru,
-                    ),
->>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
                     if (auth.punyaPin)
                       ListCardItem(
                         leading: _IkonProfil(
@@ -164,15 +123,7 @@ class ProfilPage extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s4),
-<<<<<<< HEAD
                 Text('CiputraCare Doctor $_versi', style: context.teks.small, textAlign: TextAlign.center),
-=======
-                Text(
-                  'CiputraCare Doctor $_versi · data dari MEDINFRAS (hanya baca)',
-                  style: context.teks.small,
-                  textAlign: TextAlign.center,
-                ),
->>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
               ],
             ),
           ),
@@ -295,32 +246,11 @@ class _KartuDokter extends StatelessWidget {
             TextSpan(
               style: context.teks.caption.copyWith(fontSize: 11, height: 1.3, color: context.warna.inkMuted),
               children: [
-<<<<<<< HEAD
                 TextSpan(text: 'Dokter ${dokter.unit} · kode '),
                 TextSpan(
                   text: dokter.kode,
                   style: context.teks.data.copyWith(fontSize: 11, color: context.warna.inkMuted),
                 ),
-=======
-                Text(dokter.nama, style: context.teks.title),
-                Text.rich(
-                  TextSpan(
-                    style: context.teks.caption,
-                    children: [
-                      TextSpan(text: 'Dokter ${dokter.unit} · kode '),
-                      TextSpan(
-                        text: dokter.kode,
-                        style: context.teks.data.copyWith(color: context.warna.inkMuted),
-                      ),
-                    ],
-                  ),
-                ),
-                if (shift != null && shift.isNotEmpty)
-                  Text(
-                    '${dokter.unit} · shift ${shift[0].toLowerCase()}${shift.substring(1)}',
-                    style: context.teks.caption.copyWith(color: context.warna.ink, fontWeight: FontWeight.w600),
-                  ),
->>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
               ],
             ),
             textAlign: TextAlign.center,

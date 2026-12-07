@@ -27,7 +27,7 @@ class BagianView extends StatelessWidget {
     };
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: AppSpacing.pageBody,
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
       children: isi,
     );
   }

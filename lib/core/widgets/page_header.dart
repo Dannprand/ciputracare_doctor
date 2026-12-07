@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
@@ -8,7 +8,8 @@ import '../theme/app_text.dart';
 /// Satu keterangan berikon di bawah judul header, mis. tanggal atau shift.
 typedef HeaderInfo = ({IconData icon, String teks});
 
-/// Judul halaman utama dengan identitas unit dan akses notifikasi.
+/// Header biru halaman utama (Beranda, IGD, Lab, Profil): logo + label, judul besar, subjudul,
+/// lonceng notifikasi di kanan atas, garis emas di bawah.
 class PageHeader extends StatelessWidget {
   const PageHeader({
     super.key,
@@ -37,9 +38,8 @@ class PageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bellLabel = badgeCount > 0 ? 'Notifikasi, $badgeCount belum dibaca' : 'Notifikasi';
+    // Header selalu gelap â†’ ikon status bar putih di kedua mode.
     return AnnotatedRegion<SystemUiOverlayStyle>(
-<<<<<<< HEAD
       value: SystemUiOverlayStyle.light,
       child: Container(
         decoration: BoxDecoration(
@@ -184,57 +184,40 @@ class _BellButton extends StatelessWidget {
                       count > 9 ? '9+' : '$count',
                       style: context.teks.small.copyWith(color: context.warna.onDanger, fontWeight: FontWeight.w700),
                     ),
-=======
-      value: SystemUiOverlayStyle.dark,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: AppSpacing.header,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Image.asset(
-                    'assets/images/logo_ikon_transparan.png',
-                    width: 44,
-                    height: 44,
-                    excludeFromSemantics: true,
->>>>>>> 1c170cbfb6f0e9c3d82e4e0081b5068ed0f61d21
                   ),
-                  const SizedBox(width: AppSpacing.s3),
-                  Expanded(
-                    child: Text(label, style: context.teks.caption.copyWith(color: context.warna.brand)),
-                  ),
-                  if (onNotifikasi != null)
-                    Badge(
-                      isLabelVisible: badgeCount > 0,
-                      label: Text(badgeCount > 9 ? '9+' : '$badgeCount'),
-                      child: Semantics(
-                        label: bellLabel,
-                        button: true,
-                        onTap: onNotifikasi,
-                        excludeSemantics: true,
-                        child: IconButton.filledTonal(
-                          tooltip: bellLabel,
-                          onPressed: onNotifikasi,
-                          icon: const Icon(Icons.notifications_none),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.s3),
-              Semantics(header: true, child: Text(title, style: context.teks.title)),
-              if (subtitle?.isNotEmpty == true || info.isNotEmpty) ...[
-                const SizedBox(height: AppSpacing.s1),
-                Text(
-                  [if (subtitle?.isNotEmpty == true) subtitle!, ...info.map((item) => item.teks)].join(' · '),
-                  style: context.teks.small,
                 ),
-              ],
-            ],
-          ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tanda plus besar samar (dari logo) di pojok kanan bawah header.
+class _PlusDecor extends StatelessWidget {
+  const _PlusDecor();
+
+  static const _arm = AppSpacing.s8 * 3; // panjang lengan
+  static const _width = AppSpacing.s6; // tebal lengan
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: _arm,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(color: context.warna.brandDecor, borderRadius: BorderRadius.all(AppRadius.sm)),
+              child: SizedBox(width: _width, height: _arm),
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(color: context.warna.brandDecor, borderRadius: BorderRadius.all(AppRadius.sm)),
+              child: SizedBox(width: _arm, height: _width),
+            ),
+          ],
         ),
       ),
     );

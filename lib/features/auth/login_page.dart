@@ -66,7 +66,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Selamat datang', style: context.teks.title, textAlign: TextAlign.center),
+              Text('Masuk', style: context.teks.titleLg, textAlign: TextAlign.center),
               if (auth.pesan != null) ...[const SizedBox(height: AppSpacing.s4), _Pemberitahuan(auth.pesan!)],
               const SizedBox(height: AppSpacing.s3),
               TextFormField(

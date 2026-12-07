@@ -10,10 +10,6 @@ class AppSpacing {
   static const s5 = 20.0;
   static const s6 = 24.0; // antar bagian
   static const s8 = 32.0;
-  static const gutter = 28.0;
-  static const pageBody = EdgeInsets.fromLTRB(gutter, s4, gutter, 40);
-  static const tabBody = EdgeInsets.fromLTRB(gutter, 0, gutter, 40);
-  static const header = EdgeInsets.fromLTRB(gutter, s5, gutter, s6);
   static const minTouch = 44.0;
 }
 

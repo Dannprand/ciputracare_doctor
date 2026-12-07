@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
@@ -9,7 +9,7 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/auth_controller.dart';
 import 'features/auth/splash_page.dart';
 import 'features/notif/pemantau_notifikasi.dart';
-import 'core/widgets/app_background.dart';
+import 'features/profile/preferensi.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,9 +34,20 @@ class CiputraCareApp extends ConsumerWidget {
       title: 'CiputraCare Doctor',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      themeMode: ThemeMode.light,
+      darkTheme: buildAppTheme(gelap: true),
+      themeMode: ref.watch(temaProvider),
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => AppBackground(child: KunciSesi(child: child ?? const SizedBox())),
+      builder: (context, child) => DecoratedBox(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          image: const DecorationImage(
+            image: AssetImage('assets/images/background.png'),
+            fit: BoxFit.cover,
+            opacity: 0.8,
+          ),
+        ),
+        child: KunciSesi(child: child ?? const SizedBox()),
+      ),
     );
   }
 }

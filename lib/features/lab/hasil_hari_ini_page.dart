@@ -38,7 +38,7 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
           children: [
             Text('Hasil lab hari ini', style: context.teks.title),
             Text(
-              [?h?.nama, ?h?.bed, if (selesai != null) '$selesai order selesai'].join(' · '),
+              [?h?.nama, ?h?.bed, if (selesai != null) '$selesai order selesai'].join(' Â· '),
               style: context.teks.caption,
               overflow: TextOverflow.ellipsis,
             ),
@@ -66,7 +66,7 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
       final validasi = o.waktu.length > 3 ? o.waktu[3] : null;
       kelompok.add((
         o.judul,
-        [if (sampel != null) 'sampel $sampel', if (validasi != null) 'validasi $validasi'].join(' · '),
+        [if (sampel != null) 'sampel $sampel', if (validasi != null) 'validasi $validasi'].join(' Â· '),
         items,
       ));
     }
@@ -75,7 +75,7 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: AppSpacing.pageBody,
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
       children: [
         SegmentedTabs(
           segmen: [(label: 'Di luar rujukan', count: luar), (label: 'Semua', count: l.hasil.length)],

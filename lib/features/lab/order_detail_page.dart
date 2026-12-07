@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -41,7 +41,7 @@ class OrderDetailPage extends ConsumerWidget {
                     text: noTrx,
                     style: context.teks.data.copyWith(color: context.warna.inkMuted),
                   ),
-                  if (nama != null) TextSpan(text: ' · $nama'),
+                  if (nama != null) TextSpan(text: ' Â· $nama'),
                 ],
               ),
               overflow: TextOverflow.ellipsis,
@@ -65,7 +65,7 @@ class OrderDetailPage extends ConsumerWidget {
   }
 }
 
-/// PDF (hanya lihat, setelah order selesai) · Lihat semua nilai hari ini.
+/// PDF (hanya lihat, setelah order selesai) Â· Lihat semua nilai hari ini.
 class _NavBawah extends StatelessWidget {
   const _NavBawah({required this.noReg, required this.order});
 
@@ -126,7 +126,7 @@ class _Isi extends StatelessWidget {
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: AppSpacing.pageBody,
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
       children: [
         Container(
           padding: const EdgeInsets.all(AppSpacing.s4),
@@ -160,7 +160,7 @@ class _Isi extends StatelessWidget {
         _Tahapan(order: o),
         const SizedBox(height: AppSpacing.s6),
         SectionTitle(
-          'Item pemeriksaan · ${hasil.length}',
+          'Item pemeriksaan Â· ${hasil.length}',
           trailing: o.selesai ? (luar == 0 ? 'semua dalam rujukan' : '$luar di luar rujukan') : null,
         ),
         const SizedBox(height: AppSpacing.s3),
@@ -218,7 +218,7 @@ class _Tahapan extends StatelessWidget {
                           fontWeight: i < order.tahap ? FontWeight.w700 : FontWeight.w500,
                         ),
                       ),
-                      Text((i < order.waktu.length ? order.waktu[i] : null) ?? '–', style: context.teks.small),
+                      Text((i < order.waktu.length ? order.waktu[i] : null) ?? 'â€“', style: context.teks.small),
                     ],
                   ),
                 ),

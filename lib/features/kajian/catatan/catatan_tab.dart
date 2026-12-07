@@ -56,7 +56,7 @@ class _CatatanTabState extends ConsumerState<CatatanTab> {
           onRefresh: () => ref.refresh(cpptProvider(widget.noReg).future),
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: AppSpacing.pageBody,
+            padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
             children: [
               Wrap(
                 spacing: AppSpacing.s2,
