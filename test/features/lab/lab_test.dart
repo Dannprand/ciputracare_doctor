@@ -72,6 +72,7 @@ void main() {
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.lab);
 
     expect(find.text('Hasil lab masuk'), findsOneWidget);
+    expect(find.text('Laboratorium'), findsNothing);
     expect(find.text('Semua · 4'), findsOneWidget);
     expect(find.text('GDS 452 mg/dL ▲ kritis · 10 di luar rujukan'), findsOneWidget);
     expect(find.text('Semua dalam rujukan'), findsOneWidget);

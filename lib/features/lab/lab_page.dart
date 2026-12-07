@@ -40,7 +40,6 @@ class _LabPageState extends ConsumerState<LabPage> {
         children: [
           TabPageHeader(
             title: 'Hasil lab masuk',
-            label: 'Laboratorium',
             subtitle: 'Pasien IGD Anda · diperbarui ${formatJam(_diperbarui)}',
           ),
           Expanded(

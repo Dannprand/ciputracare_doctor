@@ -1,5 +1,6 @@
 export 'async_body.dart';
 export 'bottom_bar.dart';
+export 'chat_bubble.dart';
 export 'code_badge.dart';
 export 'detail_app_bar.dart';
 export 'empty_state.dart';

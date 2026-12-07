@@ -11,6 +11,7 @@ import 'local/key_value_store.dart';
 import 'local/layar_aman.dart';
 import 'local/notifikasi_lokal.dart';
 import 'mock/mock_auth_repository.dart';
+import 'mock/mock_chat_repository.dart';
 import 'mock/mock_beranda_repository.dart';
 import 'mock/mock_igd_repository.dart';
 import 'mock/mock_json_source.dart';
@@ -20,6 +21,7 @@ import 'mock/mock_profil_repository.dart';
 import 'models/models.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/beranda_repository.dart';
+import 'repositories/chat_repository.dart';
 import 'repositories/igd_repository.dart';
 import 'repositories/lab_repository.dart';
 import 'repositories/notifikasi_repository.dart';
@@ -72,6 +74,9 @@ final notifikasiRepositoryProvider = Provider<NotifikasiRepository>(
       ? MockNotifikasiRepository(ref.watch(mockJsonSourceProvider))
       : ApiNotifikasiRepository(ref.watch(apiClientProvider)),
 );
+
+// Chatbot CipCare: masih mock sampai API tersedia. Hanya mengembalikan jawaban, tidak menulis ke Medinfras.
+final chatRepositoryProvider = Provider<ChatRepository>((ref) => MockChatRepository());
 
 // Lokal: token & preferensi (bukan data pasien).
 
