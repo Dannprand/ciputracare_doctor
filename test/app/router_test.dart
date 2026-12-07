@@ -54,7 +54,7 @@ void main() {
 
   testWidgets('belum masuk: halaman apa pun diarahkan ke layar masuk', (tester) async {
     await pumpApp(tester, initial: Routes.igd);
-    expect(find.text('Selamat datang'), findsOneWidget);
+    expect(find.text('Lupa kata sandi?'), findsOneWidget);
     expect(find.byType(AppTabBar), findsNothing);
   });
 
@@ -68,16 +68,17 @@ void main() {
 
     await tester.tap(find.text('Profil'));
     await settle(tester);
-    expect(find.text('Keamanan dan pemberitahuan'), findsOneWidget);
+    expect(find.text('Keamanan'), findsOneWidget);
 
     expect(find.text('4'), findsOneWidget);
     await tester.tap(find.byTooltip('Notifikasi, 4 belum dibaca'));
     await settle(tester);
-    expect(find.text('4 belum dibaca'), findsOneWidget);
+    expect(find.text('4 notifikasi belum dibaca'), findsOneWidget);
     expect(find.byType(AppTabBar), findsNothing);
   });
 
   testWidgets('IGD → halaman pasien dengan 4 tab, tanpa tab bar', (tester) async {
+    layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.igd);
     await tester.tap(find.text('Hendra Kusuma'));
     await settle(tester);
@@ -91,6 +92,7 @@ void main() {
   });
 
   testWidgets('?tab=lab membuka tab Hasil lab', (tester) async {
+    layarPonsel(tester);
     await pumpApp(
       tester,
       auth: sesiMasuk,

@@ -140,34 +140,27 @@ class BannerKritis extends StatelessWidget {
   Widget build(BuildContext context) {
     final belum = kritis.statusKonfirmasi.toLowerCase().startsWith('belum');
     final fg = belum ? context.warna.onDanger : context.warna.dangerStrong;
-    return Material(
-      color: belum ? context.warna.dangerFill : context.warna.dangerSoft,
-      borderRadius: const BorderRadius.all(AppRadius.md),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.s4),
-          child: Row(
-            children: [
-              Icon(Icons.warning_amber_rounded, color: fg, size: AppSize.icon),
-              const SizedBox(width: AppSpacing.s3),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Kritis: ${kritis.item} ${kritis.nilai}', style: context.teks.section.copyWith(color: fg)),
-                    Text(
-                      'Lab ${kritis.dilaporkan} · ${kritis.statusKonfirmasi.toLowerCase()}',
-                      style: context.teks.caption.copyWith(color: fg),
-                    ),
-                  ],
+    return SurfaceCard(
+      tone: belum ? CardTone.dangerSolid : CardTone.danger,
+      onTap: onTap,
+      child: Row(
+        children: [
+          Icon(Icons.warning_amber_rounded, color: fg, size: AppSize.icon),
+          const SizedBox(width: AppSpacing.s3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Kritis: ${kritis.item} ${kritis.nilai}', style: context.teks.section.copyWith(color: fg)),
+                Text(
+                  'Lab ${kritis.dilaporkan} · ${kritis.statusKonfirmasi.toLowerCase()}',
+                  style: context.teks.caption.copyWith(color: fg),
                 ),
-              ),
-              if (onTap != null) Icon(Icons.chevron_right, color: fg),
-            ],
+              ],
+            ),
           ),
-        ),
+          if (onTap != null) Icon(Icons.chevron_right, color: fg),
+        ],
       ),
     );
   }

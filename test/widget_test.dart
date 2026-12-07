@@ -8,6 +8,6 @@ void main() {
 
   testWidgets('Aplikasi terbangun dan mulai di layar masuk', (tester) async {
     await pumpApp(tester);
-    expect(find.text('Selamat datang'), findsOneWidget);
+    expect(find.text('Masuk'), findsWidgets);
   });
 }

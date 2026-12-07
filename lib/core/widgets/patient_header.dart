@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 
 import '../../data/models/header_pasien.dart';
 import '../format/vital.dart';
+import '../motion/app_motion.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text.dart';
 import 'status_chip.dart';
+import 'surface_card.dart';
 import 'triage_tile.dart';
 import 'value_text.dart';
 
@@ -40,44 +42,37 @@ class _PatientHeaderState extends State<PatientHeader> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
+          SurfaceCard(
             padding: const EdgeInsets.all(AppSpacing.s3),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [context.warna.brandSoft, context.warna.surfaceRaised]),
-              border: Border.all(color: context.warna.brandPastel),
-              borderRadius: const BorderRadius.all(AppRadius.lg),
-              boxShadow: AppShadow.card,
-            ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text('Informasi tambahan', style: context.teks.bodyStrong),
                 const SizedBox(height: AppSpacing.s2),
-                Wrap(
-                  spacing: AppSpacing.s2,
-                  runSpacing: AppSpacing.s2,
-                  children: [
-                    _chipAlergi(h.alergi),
-                    if (h.triage case final triage?) StatusChip(triage, tone: triageTone(_angka(triage) ?? 5)),
-                    if (h.ews case final ews?) StatusChip('EWS $ews', tone: _toneEws(ews)),
-                  ],
-                ),
+                _alergi(h.alergi),
+                if (h.triage != null || h.ews != null) ...[
+                  const SizedBox(height: AppSpacing.s2),
+                  Wrap(
+                    spacing: AppSpacing.s2,
+                    runSpacing: AppSpacing.s2,
+                    children: [
+                      if (h.triage case final triage?) StatusChip(triage, tone: triageTone(_angka(triage) ?? 5)),
+                      if (h.ews case final ews?) StatusChip('EWS $ews', tone: _toneEws(ews)),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
           const SizedBox(height: AppSpacing.s3),
-          Container(
-            decoration: BoxDecoration(
-              color: context.warna.surfaceRaised,
-              border: Border.all(color: context.warna.line),
-              borderRadius: const BorderRadius.all(AppRadius.md),
-            ),
+          SurfaceCard(
+            padding: EdgeInsets.zero,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _barisRingkas(vital.jam, abnormal),
                 AnimatedSize(
-                  duration: const Duration(milliseconds: 200),
+                  duration: AppMotion.kurangiGerak(context) ? Duration.zero : AppMotion.cepat,
                   alignment: Alignment.topCenter,
                   child: _terbuka ? _detail(h) : const SizedBox(width: double.infinity),
                 ),
@@ -89,68 +84,88 @@ class _PatientHeaderState extends State<PatientHeader> {
     );
   }
 
-  Widget _chipAlergi(String? alergi) => alergi == null || alergi.trim().isEmpty
-      ? const StatusChip('Alergi tidak tercatat')
-      : StatusChip(alergi, tone: ChipTone.danger, icon: Icons.warning_amber_rounded);
-
-  Widget _barisRingkas(String jam, List<(String, String)> abnormal) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s3),
+  /// Alergi selalu di baris sendiri selebar kartu: teks panjang turun baris utuh, tidak dipotong.
+  Widget _alergi(String? alergi) {
+    final ada = alergi != null && alergi.trim().isNotEmpty;
+    if (!ada) return const Align(alignment: Alignment.centerLeft, child: StatusChip('Alergi tidak tercatat'));
+    final c = context.warna;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s2),
+      decoration: BoxDecoration(color: c.dangerSoft, borderRadius: const BorderRadius.all(AppRadius.md)),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Vital · $jam', style: context.teks.caption),
-                const SizedBox(height: AppSpacing.s1),
-                if (abnormal.isEmpty)
-                  Text('Dalam batas normal', style: context.teks.caption.copyWith(color: context.warna.ink))
-                else
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        for (var i = 0; i < abnormal.length; i++) ...[
-                          if (i > 0) TextSpan(text: ' · ', style: context.teks.caption),
-                          _spanAbnormal(abnormal[i].$1, abnormal[i].$2),
-                        ],
-                      ],
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-              ],
-            ),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.s05),
+            child: Icon(Icons.warning_amber_rounded, size: AppSize.iconSm, color: c.danger),
           ),
           const SizedBox(width: AppSpacing.s2),
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton(
-              onPressed: () => setState(() => _terbuka = !_terbuka),
-              style: TextButton.styleFrom(
-                minimumSize: const Size(0, 36),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(_terbuka ? 'Tutup' : 'Detail'),
-                  Icon(_terbuka ? Icons.expand_less : Icons.expand_more, size: AppSize.iconSm + AppSpacing.s1),
-                ],
-              ),
-            ),
+          Expanded(
+            child: Text(alergi, style: context.teks.bodyStrong.copyWith(color: c.danger)),
           ),
         ],
       ),
     );
   }
 
-  TextSpan _spanAbnormal(String label, String nilai) {
+  Widget _barisRingkas(String jam, List<(String, String)> abnormal) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s3, AppSpacing.s1, AppSpacing.s2, AppSpacing.s3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text('Vital · $jam', style: context.teks.caption)),
+              TextButton(
+                onPressed: () => setState(() => _terbuka = !_terbuka),
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(0, AppSpacing.minTouch),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(_terbuka ? 'Tutup' : 'Detail'),
+                    Icon(_terbuka ? Icons.expand_less : Icons.expand_more, size: AppSize.iconSm + AppSpacing.s1),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.s1),
+            child: abnormal.isEmpty
+                ? Text('Dalam batas normal', style: context.teks.caption.copyWith(color: context.warna.ink))
+                : Wrap(
+                    spacing: AppSpacing.s2,
+                    runSpacing: AppSpacing.s2,
+                    children: [for (final (label, nilai) in abnormal) _tileAbnormal(label, nilai)],
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Satu vital abnormal: satu pil utuh (tidak terpecah antar baris), warna + panah.
+  Widget _tileAbnormal(String label, String nilai) {
     final status = statusVital(label, nilai, abnormal: true);
-    final style = context.teks.caption.copyWith(color: status.warna(context.warna), fontWeight: FontWeight.w700);
-    return TextSpan(text: [labelVital(label), nilai, ?status.arrow].join(' '), style: style);
+    final warna = status.warna(context.warna);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s1 + AppSpacing.s05),
+      decoration: BoxDecoration(color: context.warna.surfaceSunken, borderRadius: const BorderRadius.all(AppRadius.sm)),
+      child: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(
+              text: [labelVital(label), nilai, ?status.arrow].join(' '),
+              style: context.teks.bodyStrong.copyWith(color: warna),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _detail(HeaderPasien h) {

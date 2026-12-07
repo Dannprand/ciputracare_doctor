@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 /// Satu bahasa gerak untuk seluruh aplikasi: durasi & kurva dipakai bersama agar perpindahan terasa seragam.
 /// Semua gerak menghormati pengaturan "kurangi gerak" perangkat lewat [AppMotion.kurangiGerak].
 abstract final class AppMotion {
+  /// Umpan balik saat disentuh: harus terasa langsung.
+  static const tekan = Duration(milliseconds: 100);
+
   /// Pindah tab, perubahan kecil.
   static const cepat = Duration(milliseconds: 180);
 

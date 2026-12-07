@@ -25,7 +25,9 @@ void main() {
 
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.pasien('EMR/20261028/00002'));
 
-    expect(find.text('Bed 2 · 36 tahun · Laki-laki'), findsOneWidget);
+    expect(find.text('Bed 2'), findsOneWidget);
+    expect(find.text('36 tahun'), findsOneWidget);
+    expect(find.text('Laki-laki'), findsOneWidget);
     expect(find.text('RM 00-03-17-42', findRichText: true), findsOneWidget);
   });
 }

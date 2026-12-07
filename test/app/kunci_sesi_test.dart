@@ -118,9 +118,10 @@ void main() {
     await pasangDenganPin(tester);
     await tester.pump(_batas);
     await settle(tester);
+    await tester.ensureVisible(find.text('Pakai kata sandi'));
     await tester.tap(find.text('Pakai kata sandi'));
     await settle(tester);
-    expect(find.text('Selamat datang'), findsOneWidget);
+    expect(find.text('Lupa kata sandi?'), findsOneWidget);
     expect(find.text('Masuk dengan biometrik / PIN'), findsOneWidget);
   });
 
@@ -128,7 +129,7 @@ void main() {
     await pasang(tester, auth: sesiMasuk);
     await tester.pump(_batas);
     await settle(tester);
-    expect(find.text('Selamat datang'), findsOneWidget);
+    expect(find.text('Lupa kata sandi?'), findsOneWidget);
     expect(find.textContaining('tidak aktif'), findsOneWidget);
   });
 

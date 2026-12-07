@@ -176,9 +176,10 @@ void main() {
 
     testWidgets('Pakai kata sandi → layar masuk dengan tombol biometrik / PIN', (tester) async {
       await perangkatDiingat(tester);
+      await tester.ensureVisible(find.text('Pakai kata sandi'));
       await tester.tap(find.text('Pakai kata sandi'));
       await settle(tester);
-      expect(find.text('Selamat datang'), findsOneWidget);
+      expect(find.text('Lupa kata sandi?'), findsOneWidget);
       await tester.ensureVisible(find.text('Masuk dengan biometrik / PIN'));
       await tester.tap(find.text('Masuk dengan biometrik / PIN'));
       await settle(tester);
@@ -195,7 +196,8 @@ void main() {
       });
       await settle(tester);
       auth.kunci();
-      await settle(tester);
+      await tester.pump();
+      await tester.pump();
       expect(find.text('Masukkan PIN'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
       await settle(tester);

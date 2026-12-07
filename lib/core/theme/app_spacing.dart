@@ -22,7 +22,6 @@ class AppSize {
   static const iconLg = 40.0; // ikon EmptyState
   static const badge = 18.0; // badge jumlah notifikasi
   static const logo = 32.0; // logo di PageHeader
-  static const accentLine = 3.0; // garis emas di bawah header
   static const stroke = 2.0; // garis fokus, garis grafik, tepi kartu penting
   static const strokeThin = 1.0; // garis bantu grafik
   static const strokeEmphasis = 1.5; // tepi kartu kritis
@@ -34,8 +33,16 @@ class AppSize {
   static const pinKeyWidth = 72.0;
   static const pinKeyHeight = 56.0;
   static const tabBar = 64.0; // tinggi tab bar bawah
-  static const tabMarker = 24.0; // lebar garis emas tab aktif
+  static const tabBubble = 36.0; // lingkaran ikon tab aktif
+  static const tabIcon = 22.0; // ikon di tab bar
+  static const iconTile = 32.0; // kotak ikon di kartu ringkasan / baris perhatian
+  static const iconTileGlyph = 18.0; // ikon di dalam iconTile
+  static const avatar = 40.0; // inisial di daftar
+  static const avatarLg = 88.0; // inisial dokter di kartu profil
+  static const progress = 4.0; // tinggi garis progres / tahap
+  static const pressScale = 0.985; // skala kartu saat ditekan
   static const triageTile = 56.0; // lebar kotak level triage
+  static const segmen = 40.0; // tinggi satu segmen di PillTabBar
 }
 
 class AppRadius {
@@ -44,12 +51,4 @@ class AppRadius {
   static const md = Radius.circular(10); // input, tombol, tile vital
   static const lg = Radius.circular(16); // kartu
   static const pill = Radius.circular(999);
-}
-
-class AppShadow {
-  AppShadow._();
-  static const card = [
-    BoxShadow(color: Color(0x0D0E2846), blurRadius: 2, offset: Offset(0, 1)),
-    BoxShadow(color: Color(0x0D0E2846), blurRadius: 8, offset: Offset(0, 2)),
-  ];
 }

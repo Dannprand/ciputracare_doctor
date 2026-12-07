@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'app_colors.dart';
 
 /// Skala huruf. Jangan pakai ukuran lain. Label bagian = [section] (huruf biasa, bukan KAPITAL).
 /// Di widget: `context.teks.caption` (warna mengikuti mode terang/gelap).
 class AppText {
+  /// Keluarga huruf bawaan aplikasi (dibundel di assets/fonts, tanpa unduhan saat jalan).
+  static const keluargaSans = 'KumbhSans';
+  static const keluargaMono = 'IBMPlexMono';
+
   AppText._(AppColors c)
     : display = _sans(24, 30, FontWeight.w700, c.ink, ls: -0.48),
       titleLg = _sans(22, 28, FontWeight.w700, c.ink, ls: -0.22),
@@ -16,7 +19,13 @@ class AppText {
       caption = _sans(12, 16, FontWeight.w500, c.inkMuted),
       small = _sans(12, 16, FontWeight.w500, c.inkMuted),
       vital = _sans(15, 21, FontWeight.w700, c.ink),
-      data = GoogleFonts.ibmPlexMono(fontSize: 12.6, height: 16 / 12, fontWeight: FontWeight.w500, color: c.ink);
+      data = TextStyle(
+        fontFamily: keluargaMono,
+        fontSize: 12.6,
+        height: 16 / 12,
+        fontWeight: FontWeight.w500,
+        color: c.ink,
+      );
 
   static final terang = AppText._(AppColors.terang);
   static final gelap = AppText._(AppColors.gelap);
@@ -24,8 +33,16 @@ class AppText {
   static AppText dari(AppColors c) =>
       identical(c, AppColors.gelap) ? gelap : (identical(c, AppColors.terang) ? terang : AppText._(c));
 
-  static TextStyle _sans(double size, double height, FontWeight w, Color color, {double ls = 0}) =>
-      GoogleFonts.kumbhSans(fontSize: size, height: height / size, fontWeight: w, color: color, letterSpacing: ls);
+  static TextStyle _sans(double size, double height, FontWeight w, Color color, {double ls = 0}) => TextStyle(
+    fontFamily: keluargaSans,
+    fontSize: size,
+    height: height / size,
+    fontWeight: w,
+    // KumbhSans variabel: sumbu bobot diatur eksplisit agar w400/w600/w700 benar-benar berbeda.
+    fontVariations: [FontVariation.weight(w.value.toDouble())],
+    color: color,
+    letterSpacing: ls,
+  );
 
   /// Sapaan beranda.
   final TextStyle display;

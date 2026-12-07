@@ -56,7 +56,6 @@ class _KartuTriage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SurfaceCard(
-      bayangan: true,
       padding: const EdgeInsets.all(AppSpacing.s3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -80,15 +79,13 @@ class _KartuTriage extends StatelessWidget {
           Semantics(
             label: 'Triage level ${triage.level}, ${namaTriage(triage.level)}',
             excludeSemantics: true,
-            child: IntrinsicHeight(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   for (var level = 1; level <= 5; level++) ...[
                     if (level > 1) const SizedBox(width: AppSpacing.s2),
-                    Expanded(
-                      child: _SelTriage(level: level, aktif: level == triage.level),
-                    ),
+                    _SelTriage(level: level, aktif: level == triage.level),
                   ],
                 ],
               ),
@@ -110,7 +107,8 @@ class _SelTriage extends StatelessWidget {
   Widget build(BuildContext context) {
     final tone = triageTone(level);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1, vertical: AppSpacing.s2),
+      constraints: const BoxConstraints(minWidth: AppSize.triageTile, minHeight: AppSpacing.minTouch),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s2),
       decoration: BoxDecoration(
         color: aktif ? tone.foreground(context.warna) : context.warna.surfaceRaised,
         borderRadius: const BorderRadius.all(AppRadius.md),
@@ -120,6 +118,7 @@ class _SelTriage extends StatelessWidget {
         ),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
@@ -133,7 +132,8 @@ class _SelTriage extends StatelessWidget {
               fontWeight: aktif ? FontWeight.w700 : FontWeight.w500,
             ),
             textAlign: TextAlign.center,
-            maxLines: 2,
+            maxLines: 1,
+            softWrap: false,
             overflow: TextOverflow.ellipsis,
           ),
         ],
@@ -152,7 +152,6 @@ class _Kelengkapan extends StatelessWidget {
     final total = BagianKajian.values.length;
     final lengkap = BagianKajian.values.where((b) => b.lengkap(k)).length;
     return SurfaceCard(
-      bayangan: true,
       padding: const EdgeInsets.all(AppSpacing.s3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -165,14 +164,22 @@ class _Kelengkapan extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.s3),
-          ClipRRect(
-            borderRadius: const BorderRadius.all(AppRadius.pill),
-            child: LinearProgressIndicator(
-              value: lengkap / total,
-              minHeight: AppSpacing.s1 + AppSpacing.s05,
-              backgroundColor: context.warna.surfaceSunken,
-              color: lengkap == total ? context.warna.success : context.warna.brand,
-            ),
+          // Satu ruas per bagian: terlihat bagian mana yang sudah lengkap.
+          Row(
+            children: [
+              for (final (i, b) in BagianKajian.values.indexed) ...[
+                if (i > 0) const SizedBox(width: AppSpacing.s1),
+                Expanded(
+                  child: Container(
+                    height: AppSize.progress,
+                    decoration: BoxDecoration(
+                      color: b.lengkap(k) ? context.warna.success : context.warna.surfaceSunken,
+                      borderRadius: const BorderRadius.all(AppRadius.pill),
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
         ],
       ),

@@ -27,7 +27,7 @@ void main() {
 
     expect(find.text('dr. Andreas Wijaya'), findsWidgets);
     expect(find.text('AW'), findsOneWidget);
-    expect(find.text('4 belum dibaca'), findsOneWidget);
+    expect(find.byTooltip('Notifikasi, 4 belum dibaca'), findsOneWidget);
     expect(find.text('Hasil lab di luar rujukan'), findsOneWidget);
     expect(find.text('Ubah PIN'), findsNothing);
     final bio = tester.widget<Switch>(
@@ -83,7 +83,7 @@ void main() {
     await tester.tap(find.widgetWithText(TextButton, 'Keluar'));
     await settle(tester);
 
-    expect(find.text('Selamat datang'), findsOneWidget);
+    expect(find.text('Lupa kata sandi?'), findsOneWidget);
     expect(store.values, isEmpty);
   });
 
@@ -91,11 +91,11 @@ void main() {
     layarPonsel(tester);
     final store = MemoryKeyValueStore();
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.profil, store: store);
-    expect(Theme.of(tester.element(find.text('Tampilan'))).brightness, Brightness.light);
+    expect(Theme.of(tester.element(find.text('Keamanan'))).brightness, Brightness.light);
 
-    await tester.tap(find.text('Gelap'));
+    await tester.tap(find.byTooltip('Tema gelap'));
     await settle(tester);
     expect(store.values['pref_tema'], 'dark');
-    expect(Theme.of(tester.element(find.text('Tampilan'))).brightness, Brightness.dark);
+    expect(Theme.of(tester.element(find.text('Keamanan'))).brightness, Brightness.dark);
   });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/widgets.dart';
@@ -115,7 +116,6 @@ class KartuCppt extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = cppt;
     return SurfaceCard(
-      bayangan: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -137,17 +137,30 @@ class KartuCppt extends StatelessWidget {
                   : const StatusChip('Belum diverifikasi', tone: ChipTone.warn, icon: Icons.warning_amber_rounded),
             ],
           ),
-          const SizedBox(height: AppSpacing.s3),
-          for (final (huruf, isi) in [('S', c.s), ('O', c.o), ('A', c.a), ('P', c.p)])
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: AppSpacing.s3),
+            child: Divider(),
+          ),
+          for (final (i, (huruf, isi)) in [('S', c.s), ('O', c.o), ('A', c.a), ('P', c.p)].indexed)
             Padding(
-              padding: const EdgeInsets.only(bottom: AppSpacing.s1),
+              padding: EdgeInsets.only(top: i == 0 ? 0 : AppSpacing.s3),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(
-                    width: AppSpacing.s6,
-                    child: Text(huruf, style: context.teks.bodyStrong),
+                  Container(
+                    width: AppSize.iconTileGlyph + AppSpacing.s1,
+                    height: AppSize.iconTileGlyph + AppSpacing.s1,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: context.warna.surfaceSunken,
+                      borderRadius: const BorderRadius.all(AppRadius.sm),
+                    ),
+                    child: Text(
+                      huruf,
+                      style: context.teks.small.copyWith(fontWeight: FontWeight.w700, color: context.warna.ink),
+                    ),
                   ),
+                  const SizedBox(width: AppSpacing.s3),
                   Expanded(child: Text(isi.isEmpty ? '–' : isi, style: context.teks.body)),
                 ],
               ),

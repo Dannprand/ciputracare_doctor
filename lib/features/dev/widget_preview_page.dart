@@ -34,6 +34,31 @@ class WidgetPreviewPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const SectionTitle('SurfaceCard & InfoPill', trailing: '5 nada'),
+                _titleGap,
+                const Wrap(
+                  spacing: AppSpacing.s2,
+                  runSpacing: AppSpacing.s2,
+                  children: [
+                    InfoPill(icon: Icons.calendar_today_outlined, teks: 'Rabu, 28 Okt'),
+                    InfoPill(icon: Icons.schedule, teks: 'Shift pagi · 07.00–14.00'),
+                    InfoPill(icon: Icons.bed_outlined, teks: 'Bed 2', netral: true),
+                  ],
+                ),
+                _titleGap,
+                SurfaceCard(
+                  onTap: () => _info(context, 'Kartu bisa diketuk'),
+                  child: const Text('Kartu biasa (ketuk untuk melihat umpan balik tekan)'),
+                ),
+                _titleGap,
+                const SurfaceCard(tone: CardTone.info, child: Text('Ringkasan / keterangan')),
+                _titleGap,
+                const SurfaceCard(tone: CardTone.warn, child: Text('Perlu perhatian')),
+                _titleGap,
+                const SurfaceCard(tone: CardTone.danger, tegas: true, child: Text('Kritis')),
+                _titleGap,
+                const SurfaceCard(tone: CardTone.success, child: Text('Selesai')),
+                _gap,
                 const SectionTitle('StatusChip', trailing: '5 nada'),
                 _titleGap,
                 const Wrap(

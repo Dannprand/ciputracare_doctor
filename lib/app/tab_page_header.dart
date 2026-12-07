@@ -8,18 +8,12 @@ import 'routes.dart';
 
 /// [PageHeader] untuk halaman tab: lonceng membuka /notifikasi dengan badge belum dibaca.
 class TabPageHeader extends ConsumerWidget {
-  const TabPageHeader({
-    super.key,
-    required this.title,
-    this.subtitle,
-    this.info = const [],
-    this.label = 'CiputraCare Doctor',
-  });
+  const TabPageHeader({super.key, required this.title, this.subtitle, this.info = const [], this.label});
 
   final String title;
   final String? subtitle;
   final List<HeaderInfo> info;
-  final String label;
+  final String? label;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

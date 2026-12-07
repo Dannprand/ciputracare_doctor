@@ -1,22 +1,24 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text.dart';
+import 'info_pill.dart';
 
 /// Satu keterangan berikon di bawah judul header, mis. tanggal atau shift.
 typedef HeaderInfo = ({IconData icon, String teks});
 
-/// Header biru halaman utama (Beranda, IGD, Lab, Profil): logo + label, judul besar, subjudul,
-/// lonceng notifikasi di kanan atas, garis emas di bawah.
+/// Header halaman utama (Beranda, IGD, Lab, Profil, CipCare): logo (+ label), lonceng notifikasi di kanan atas,
+/// judul besar, subjudul, dan keterangan berikon. Latar menyatu dengan halaman (tanpa blok warna atau garis),
+/// sejajar dengan gutter isi halaman.
 class PageHeader extends StatelessWidget {
   const PageHeader({
     super.key,
     required this.title,
     this.subtitle,
     this.info = const [],
-    this.label = 'CiputraCare Doctor',
+    this.label,
     this.badgeCount = 0,
     this.onNotifikasi,
   });
@@ -24,11 +26,11 @@ class PageHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  /// Keterangan berikon (chip) di bawah judul/subjudul, mis. tanggal & shift di Beranda.
+  /// Keterangan berikon di bawah judul/subjudul, mis. tanggal & shift di Beranda.
   final List<HeaderInfo> info;
 
-  /// Label kecil di samping logo, mis. "Emergency Unit".
-  final String label;
+  /// Label kecil di samping logo, mis. "Laboratorium". Tanpa label hanya logo yang tampil.
+  final String? label;
 
   /// Jumlah notifikasi belum dibaca; 0 = tanpa badge.
   final int badgeCount;
@@ -38,104 +40,61 @@ class PageHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Header selalu gelap â†’ ikon status bar putih di kedua mode.
+    final c = context.warna;
+    final gelap = Theme.of(context).brightness == Brightness.dark;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Container(
-        decoration: BoxDecoration(
-          color: context.warna.chrome,
-          border: Border(
-            bottom: BorderSide(color: context.warna.gold, width: AppSize.accentLine),
-          ),
-        ),
-        child: Stack(
-          children: [
-            const Positioned(right: -AppSpacing.s4, bottom: -AppSpacing.s6, child: _PlusDecor()),
-            SafeArea(
-              bottom: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s3, AppSpacing.s4, AppSpacing.s4),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        // Logo menyentuh tepi gambarnya; beri jarak di dalam kotak agar tidak terpotong sudut.
-                        Container(
-                          width: AppSize.logo,
-                          height: AppSize.logo,
-                          padding: const EdgeInsets.all(AppSpacing.s05),
-                          decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            borderRadius: const BorderRadius.all(AppRadius.md),
-                          ),
-                          child: Image.asset(
-                            'assets/images/logo_ikon_transparan.png',
-                            fit: BoxFit.contain,
-                            color: context.warna.onChrome,
-                            excludeFromSemantics: true,
-                          ),
-                        ),
-                        const SizedBox(width: AppSpacing.s2),
-                        Expanded(
-                          child: Text(
-                            label,
-                            style: context.teks.caption.copyWith(
-                              color: context.warna.onChrome,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                        if (onNotifikasi != null) _BellButton(count: badgeCount, onPressed: onNotifikasi!),
-                      ],
-                    ),
-                    const SizedBox(height: AppSpacing.s3),
-                    Semantics(
-                      header: true,
-                      child: Text(title, style: context.teks.titleLg.copyWith(color: context.warna.onChrome)),
-                    ),
-                    if (subtitle != null)
-                      Text(subtitle!, style: context.teks.caption.copyWith(color: context.warna.onBrandMuted)),
-                    if (info.isNotEmpty) ...[
-                      const SizedBox(height: AppSpacing.s2),
-                      Wrap(
-                        spacing: AppSpacing.s2,
-                        runSpacing: AppSpacing.s2,
-                        children: [for (final i in info) _InfoChip(info: i)],
+      value: gelap ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s3, AppSpacing.s4, AppSpacing.s3),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Image.asset(
+                    'assets/images/logo_ikon_transparan.png',
+                    width: AppSize.logo,
+                    height: AppSize.logo,
+                    fit: BoxFit.contain,
+                    color: gelap ? c.brand : null,
+                    semanticLabel: label == null ? 'CiputraCare Doctor' : null,
+                    excludeFromSemantics: label != null,
+                  ),
+                  if (label != null) ...[
+                    const SizedBox(width: AppSpacing.s2),
+                    Expanded(
+                      child: Text(
+                        label!,
+                        style: context.teks.caption.copyWith(color: c.ink, fontWeight: FontWeight.w700),
                       ),
-                    ],
-                  ],
-                ),
+                    ),
+                  ] else
+                    const Spacer(),
+                  if (onNotifikasi != null) _BellButton(count: badgeCount, onPressed: onNotifikasi!),
+                ],
               ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Pil tembus pandang (senada tombol lonceng): ikon kecil + teks.
-class _InfoChip extends StatelessWidget {
-  const _InfoChip({required this.info});
-
-  final HeaderInfo info;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s1 + AppSpacing.s05),
-      decoration: BoxDecoration(color: context.warna.brandDecor, borderRadius: const BorderRadius.all(AppRadius.pill)),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(info.icon, size: AppSize.iconSm, color: context.warna.onBrandMuted),
-          const SizedBox(width: AppSpacing.s1 + AppSpacing.s05),
-          Text(
-            info.teks,
-            style: context.teks.caption.copyWith(color: context.warna.onChrome, fontWeight: FontWeight.w600),
+              const SizedBox(height: AppSpacing.s3),
+              Semantics(
+                header: true,
+                child: Text(title, style: context.teks.titleLg, maxLines: 2, overflow: TextOverflow.ellipsis),
+              ),
+              if (subtitle != null) ...[
+                const SizedBox(height: AppSpacing.s05),
+                Text(subtitle!, style: context.teks.caption),
+              ],
+              if (info.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.s3),
+                Wrap(
+                  spacing: AppSpacing.s2,
+                  runSpacing: AppSpacing.s2,
+                  children: [for (final i in info) InfoPill(icon: i.icon, teks: i.teks)],
+                ),
+              ],
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -149,6 +108,7 @@ class _BellButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.warna;
     final label = count > 0 ? 'Notifikasi, $count belum dibaca' : 'Notifikasi';
     return Semantics(
       button: true,
@@ -163,8 +123,8 @@ class _BellButton extends StatelessWidget {
               child: IconButton(
                 onPressed: onPressed,
                 tooltip: label,
-                style: IconButton.styleFrom(backgroundColor: context.warna.brandDecor),
-                icon: Icon(Icons.notifications_none, color: context.warna.onChrome, size: AppSize.icon),
+                style: IconButton.styleFrom(backgroundColor: c.brandSoft, foregroundColor: c.brand),
+                icon: Icon(Icons.notifications_none, color: c.brand, size: AppSize.icon),
               ),
             ),
             if (count > 0)
@@ -177,46 +137,16 @@ class _BellButton extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: context.warna.dangerFill,
-                      borderRadius: BorderRadius.all(AppRadius.pill),
+                      color: c.dangerFill,
+                      borderRadius: const BorderRadius.all(AppRadius.pill),
                     ),
                     child: Text(
                       count > 9 ? '9+' : '$count',
-                      style: context.teks.small.copyWith(color: context.warna.onDanger, fontWeight: FontWeight.w700),
+                      style: context.teks.small.copyWith(color: c.onDanger, fontWeight: FontWeight.w700),
                     ),
                   ),
                 ),
               ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Tanda plus besar samar (dari logo) di pojok kanan bawah header.
-class _PlusDecor extends StatelessWidget {
-  const _PlusDecor();
-
-  static const _arm = AppSpacing.s8 * 3; // panjang lengan
-  static const _width = AppSpacing.s6; // tebal lengan
-
-  @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: SizedBox.square(
-        dimension: _arm,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            DecoratedBox(
-              decoration: BoxDecoration(color: context.warna.brandDecor, borderRadius: BorderRadius.all(AppRadius.sm)),
-              child: SizedBox(width: _width, height: _arm),
-            ),
-            DecoratedBox(
-              decoration: BoxDecoration(color: context.warna.brandDecor, borderRadius: BorderRadius.all(AppRadius.sm)),
-              child: SizedBox(width: _arm, height: _width),
-            ),
           ],
         ),
       ),

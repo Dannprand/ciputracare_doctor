@@ -131,3 +131,10 @@ Future<ProviderContainer> pumpApp(
 const dokterContoh = Dokter(nama: 'dr. Andreas Wijaya', kode: 'D0412', unit: 'IGD');
 
 const sesiMasuk = AuthState(status: AuthStatus.masuk, dokter: dokterContoh);
+
+/// Layar setinggi ponsel biasa, agar halaman bertumpuk (header pasien + tab) terlihat utuh di test.
+void layarPonsel(WidgetTester tester, {double lebar = 400, double tinggi = 1600}) {
+  tester.view.physicalSize = Size(lebar, tinggi);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/widgets/widgets.dart';
@@ -30,19 +31,14 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
     final selesai = lab.valueOrNull?.order.where((o) => o.selesai).length;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        titleSpacing: context.canPop() ? 0 : AppSpacing.s4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Hasil lab hari ini', style: context.teks.title),
-            Text(
-              [?h?.nama, ?h?.bed, if (selesai != null) '$selesai order selesai'].join(' Â· '),
-              style: context.teks.caption,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+      backgroundColor: context.warna.canvas,
+      appBar: DetailAppBar(
+        title: 'Hasil lab hari ini',
+        subtitle: Text(
+          [?h?.nama, ?h?.bed, if (selesai != null) '$selesai order selesai'].join(' · '),
+          style: context.teks.caption,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
       ),
       body: AsyncBody(
@@ -66,7 +62,7 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
       final validasi = o.waktu.length > 3 ? o.waktu[3] : null;
       kelompok.add((
         o.judul,
-        [if (sampel != null) 'sampel $sampel', if (validasi != null) 'validasi $validasi'].join(' Â· '),
+        [if (sampel != null) 'sampel $sampel', if (validasi != null) 'validasi $validasi'].join(' · '),
         items,
       ));
     }

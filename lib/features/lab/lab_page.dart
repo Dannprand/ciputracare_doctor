@@ -34,14 +34,14 @@ class _LabPageState extends ConsumerState<LabPage> {
     });
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
+      backgroundColor: context.warna.canvas,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TabPageHeader(
             title: 'Hasil lab masuk',
             label: 'Laboratorium',
-            subtitle: 'Pasien IGD Anda Â· diperbarui ${formatJam(_diperbarui)}',
+            subtitle: 'Pasien IGD Anda · diperbarui ${formatJam(_diperbarui)}',
           ),
           Expanded(
             child: AsyncBody(
@@ -109,64 +109,55 @@ class _KartuMasuk extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = masuk;
+    final warna = context.warna;
     final kritisBaru = m.status == StatusLabMasuk.kritis;
     final warnaRingkas = switch (m.status) {
-      StatusLabMasuk.kritis || StatusLabMasuk.kritisDikonfirmasi || StatusLabMasuk.abnormal => context.warna.danger,
-      StatusLabMasuk.diproses => context.warna.amber,
-      StatusLabMasuk.normal => context.warna.success,
+      StatusLabMasuk.kritis || StatusLabMasuk.kritisDikonfirmasi || StatusLabMasuk.abnormal => warna.danger,
+      StatusLabMasuk.diproses => warna.amber,
+      StatusLabMasuk.normal => warna.success,
     };
     final inisial = m.nama.split(' ').where((k) => k.isNotEmpty).take(2).map((k) => k[0].toUpperCase()).join();
 
-    return Material(
-      color: context.warna.surfaceRaised,
-      shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(AppRadius.lg),
-        side: BorderSide(
-          color: kritisBaru ? context.warna.danger : context.warna.line,
-          width: kritisBaru ? AppSize.strokeEmphasis : AppSize.strokeThin,
-        ),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.s4),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CircleAvatar(
-                radius: AppSpacing.s5,
-                backgroundColor: context.warna.brandSoft,
-                child: Text(
-                  inisial,
-                  style: context.teks.caption.copyWith(color: context.warna.brand, fontWeight: FontWeight.w700),
-                ),
+    return SurfaceCard(
+      onTap: onTap,
+      tone: kritisBaru ? CardTone.danger : CardTone.plain,
+      tegas: kritisBaru,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: CircleAvatar(
+              radius: AppSize.avatar / 2,
+              backgroundColor: warna.brandSoft,
+              child: Text(
+                inisial,
+                style: context.teks.caption.copyWith(color: warna.brand, fontWeight: FontWeight.w700),
               ),
-              const SizedBox(width: AppSpacing.s3),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.s3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Expanded(child: Text(m.nama, style: context.teks.bodyStrong)),
-                        Text('${m.bed} Â· ${m.jam}', style: context.teks.small),
-                      ],
-                    ),
-                    Text(m.pemeriksaan, style: context.teks.caption),
-                    const SizedBox(height: AppSpacing.s1),
-                    Text(
-                      m.ringkasan,
-                      style: context.teks.caption.copyWith(color: warnaRingkas, fontWeight: FontWeight.w700),
-                    ),
+                    Expanded(child: Text(m.nama, style: context.teks.bodyStrong)),
+                    Text('${m.bed} · ${m.jam}', style: context.teks.small),
                   ],
                 ),
-              ),
-            ],
+                Text(m.pemeriksaan, style: context.teks.caption),
+                const SizedBox(height: AppSpacing.s1),
+                Text(
+                  m.ringkasan,
+                  style: context.teks.caption.copyWith(color: warnaRingkas, fontWeight: FontWeight.w700),
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -65,6 +65,7 @@ void main() {
   });
 
   testWidgets('Beranda menampilkan perhatian, angka, serah terima; tanpa tombol aksi', (tester) async {
+    layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk);
 
     expect(find.text('Perlu perhatian'), findsOneWidget);
@@ -72,7 +73,7 @@ void main() {
     expect(find.text('Nilai kritis · Hendra Kusuma'), findsOneWidget);
     expect(find.text('Kajian dokter belum diisi'), findsOneWidget);
     expect(find.text('Catatan belum diverifikasi'), findsOneWidget);
-    expect(find.text('Dari 4 pasien'), findsOneWidget);
+    expect(find.text('dari 4 pasien IGD'), findsOneWidget);
     expect(find.text('Lab diproses'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Serah terima · dr. Yohanes (shift malam)'), 200);
     expect(find.text('Serah terima · dr. Yohanes (shift malam)'), findsOneWidget);
@@ -80,6 +81,7 @@ void main() {
   });
 
   testWidgets('nilai kritis membuka pasien di tab Hasil lab', (tester) async {
+    layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk);
     await tester.tap(find.text('Nilai kritis · Hendra Kusuma'));
     await settle(tester);
@@ -87,8 +89,9 @@ void main() {
   });
 
   testWidgets('kartu "Pasien IGD saya" membuka tab IGD', (tester) async {
+    layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk);
-    await tester.tap(find.text('Pasien IGD saya'));
+    await tester.tap(find.text('Pasien saya'));
     await settle(tester);
     expect(find.text('Pasien IGD'), findsOneWidget);
   });
@@ -106,7 +109,7 @@ void main() {
     );
     await settle(tester);
     expect(find.text('Gagal memuat beranda'), findsOneWidget);
-    await tester.tap(find.text('Coba lagi'));
+    await tester.tap(find.text('Coba Lagi'));
     await settle(tester);
     expect(repo.dipanggil, 2);
   });

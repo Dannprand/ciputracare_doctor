@@ -22,7 +22,7 @@ void main() {
     final store = MemoryKeyValueStore();
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.notifikasi, store: store);
 
-    expect(find.text('4 belum dibaca'), findsOneWidget);
+    expect(find.text('4 notifikasi belum dibaca'), findsOneWidget);
     expect(find.text('Nilai kritis · Hendra Kusuma'), findsOneWidget);
     expect(find.text('Sampel diterima laboratorium'), findsOneWidget);
 
@@ -37,24 +37,24 @@ void main() {
     expect(find.text('Kritis: GDS 452 mg/dL'), findsOneWidget);
     expect(store.values['notif_dibaca'], contains('n1'));
 
-    await tester.pageBack();
+    await tester.tap(find.byTooltip('Kembali'));
     await settle(tester);
-    expect(find.text('3 belum dibaca'), findsOneWidget);
+    expect(find.text('3 notifikasi belum dibaca'), findsOneWidget);
   });
 
   testWidgets('Tandai semua dibaca → 0, tersimpan lokal', (tester) async {
     final store = MemoryKeyValueStore();
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.notifikasi, store: store);
-    await tester.tap(find.text('Tandai semua dibaca'));
+    await tester.tap(find.byTooltip('Tandai semua dibaca'));
     await settle(tester);
     expect(find.text('Semua sudah dibaca'), findsOneWidget);
-    expect(find.text('Tandai semua dibaca'), findsNothing);
+    expect(find.byTooltip('Tandai semua dibaca'), findsNothing);
     expect(store.values['notif_dibaca'], allOf(contains('n1'), contains('n4')));
   });
 
   testWidgets('status baca dibaca dari perangkat saat dibuka', (tester) async {
     final store = MemoryKeyValueStore()..values['notif_dibaca'] = '["n1","n2"]';
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.notifikasi, store: store);
-    expect(find.text('2 belum dibaca'), findsOneWidget);
+    expect(find.text('2 notifikasi belum dibaca'), findsOneWidget);
   });
 }

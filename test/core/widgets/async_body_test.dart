@@ -62,7 +62,7 @@ void main() {
     tester.takeException();
     expect(find.text('Gagal memuat angka'), findsOneWidget);
     gagal = false;
-    await tester.tap(find.text('Coba lagi'));
+    await tester.tap(find.text('Coba Lagi'));
     await tester.pumpAndSettle();
     expect(find.text('Nilai 2'), findsOneWidget);
   });

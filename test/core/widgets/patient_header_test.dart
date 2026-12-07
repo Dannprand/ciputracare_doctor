@@ -64,7 +64,8 @@ void main() {
     expect(find.text('Triage 3'), findsOneWidget);
     expect(find.text('EWS 2'), findsOneWidget);
     expect(find.text('Vital · 07:20'), findsOneWidget);
-    expect(find.text('TD 156/86 ▲ · Nyeri 7/10 ▲', findRichText: true), findsOneWidget);
+    expect(find.text('TD 156/86 ▲', findRichText: true), findsOneWidget);
+    expect(find.text('Nyeri 7/10 ▲', findRichText: true), findsOneWidget);
     expect(spanColor(tester, 'TD 156/86 ▲'), AppColors.terang.danger);
     expect(find.text('Detail'), findsOneWidget);
     expect(find.text('GCS'), findsNothing);

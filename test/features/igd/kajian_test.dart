@@ -73,6 +73,15 @@ void main() {
       find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'Triage level 3, Urgen'),
       findsOneWidget,
     );
+    expect(
+      find.byWidgetPredicate((w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal),
+      findsOneWidget,
+    );
+    for (final label in ['Resusitasi', 'Emergensi', 'Urgen', 'Semi-urgen', 'Tidak urgen']) {
+      final text = tester.widget<Text>(find.text(label));
+      expect(text.maxLines, 1, reason: label);
+      expect(text.softWrap, isFalse, reason: label);
+    }
     expect(find.text('6 dari 6 bagian'), findsOneWidget);
     for (final b in BagianKajian.values) {
       expect(find.text(b.judulDaftar), findsOneWidget);

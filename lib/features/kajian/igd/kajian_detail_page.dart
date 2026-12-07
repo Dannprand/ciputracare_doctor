@@ -1,11 +1,11 @@
-﻿import 'package:flutter/material.dart';
-import '../../../core/widgets/async_body.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../../core/motion/app_motion.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text.dart';
+import '../../../core/widgets/widgets.dart';
 import '../../../data/models/kajian_awal.dart';
 import '../../../data/providers.dart';
 import 'bagian_kajian.dart';
@@ -26,15 +26,17 @@ class _KajianDetailPageState extends ConsumerState<KajianDetailPage> {
   late final _halaman = PageController(initialPage: widget.bagianAwal.index);
   late BagianKajian _bagian = widget.bagianAwal;
 
-  static const _durasi = Duration(milliseconds: 250);
-
   @override
   void dispose() {
     _halaman.dispose();
     super.dispose();
   }
 
-  void _ke(int index) => _halaman.animateToPage(index, duration: _durasi, curve: Curves.easeOut);
+  void _ke(int index) => _halaman.animateToPage(
+    index,
+    duration: AppMotion.kurangiGerak(context) ? Duration.zero : AppMotion.cepat,
+    curve: AppMotion.masuk,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -43,19 +45,14 @@ class _KajianDetailPageState extends ConsumerState<KajianDetailPage> {
     final total = BagianKajian.values.length;
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        titleSpacing: context.canPop() ? 0 : AppSpacing.s4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(_bagian.judul, style: context.teks.title),
-            Text(
-              ['Kajian awal ${_bagian.nomor}/$total', ?nama].join(' Â· '),
-              style: context.teks.caption,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+      backgroundColor: context.warna.canvas,
+      appBar: DetailAppBar(
+        title: _bagian.judul,
+        subtitle: Text(
+          ['Kajian awal ${_bagian.nomor}/$total', ?nama].join(' · '),
+          style: context.teks.caption,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(AppSpacing.s3),
@@ -68,10 +65,11 @@ class _KajianDetailPageState extends ConsumerState<KajianDetailPage> {
         onRetry: () => ref.invalidate(kajianAwalProvider(widget.noReg)),
         builder: (k, diperbarui) => _isi(k),
       ),
-      bottomNavigationBar: _NavBawah(
-        bagian: _bagian,
-        onSebelumnya: _bagian.index > 0 ? () => _ke(_bagian.index - 1) : null,
-        onBerikutnya: _bagian.index < total - 1 ? () => _ke(_bagian.index + 1) : () => Navigator.of(context).pop(),
+      bottomNavigationBar: BottomBar(
+        secondaryLabel: 'Sebelumnya',
+        onSecondary: _bagian.index > 0 ? () => _ke(_bagian.index - 1) : null,
+        primaryLabel: _bagian == BagianKajian.values.last ? 'Selesai' : 'Berikutnya',
+        onPrimary: _bagian.index < total - 1 ? () => _ke(_bagian.index + 1) : () => Navigator.of(context).pop(),
       ),
     );
   }
@@ -108,8 +106,8 @@ class _Progres extends StatelessWidget {
               if (i > 0) const SizedBox(width: AppSpacing.s1),
               Expanded(
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  height: AppSpacing.s1,
+                  duration: AppMotion.kurangiGerak(context) ? Duration.zero : AppMotion.cepat,
+                  height: AppSize.progress,
                   decoration: BoxDecoration(
                     color: i <= aktif ? context.warna.brand : context.warna.line,
                     borderRadius: const BorderRadius.all(AppRadius.pill),
@@ -118,49 +116,6 @@ class _Progres extends StatelessWidget {
               ),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _NavBawah extends StatelessWidget {
-  const _NavBawah({required this.bagian, required this.onSebelumnya, required this.onBerikutnya});
-
-  final BagianKajian bagian;
-  final VoidCallback? onSebelumnya;
-  final VoidCallback onBerikutnya;
-
-  @override
-  Widget build(BuildContext context) {
-    final terakhir = bagian == BagianKajian.values.last;
-    return Material(
-      color: context.warna.surfaceRaised,
-      child: SafeArea(
-        top: false,
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: context.warna.line)),
-          ),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s3, AppSpacing.s4, AppSpacing.s3),
-          child: Row(
-            children: [
-              Expanded(
-                child: FilledButton.tonal(
-                  onPressed: onSebelumnya,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: context.warna.brandSoft,
-                    foregroundColor: context.warna.brand,
-                  ),
-                  child: const Text('Sebelumnya'),
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s3),
-              Expanded(
-                child: FilledButton(onPressed: onBerikutnya, child: Text(terakhir ? 'Selesai' : 'Berikutnya')),
-              ),
-            ],
-          ),
         ),
       ),
     );

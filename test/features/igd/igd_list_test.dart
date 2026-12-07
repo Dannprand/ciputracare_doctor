@@ -70,14 +70,15 @@ void main() {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.igd);
 
-    expect(find.textContaining('3 pasien · urut triage, lalu jam datang'), findsOneWidget);
     expect(find.text('Kevin Hartono'), findsNothing);
     final urutan = tester.widgetList<PasienCard>(find.byType(PasienCard)).map((c) => c.pasien.nama).toList();
     expect(urutan, ['Siti Rahmawati', 'Hendra Kusuma', 'Agus Pratama']);
 
+    await tester.tap(find.byTooltip('Filter aktif: Pasien saya'));
+    await settle(tester);
     await tester.tap(find.text('Semua IGD'));
     await settle(tester);
-    expect(find.textContaining('4 pasien · urut triage, lalu jam datang'), findsOneWidget);
+    expect(find.byType(PasienCard), findsNWidgets(4));
     expect(find.text('Kevin Hartono'), findsOneWidget);
   });
 
@@ -87,7 +88,6 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'hendra');
     await settle(tester);
-    expect(find.text('1 hasil untuk “hendra”'), findsOneWidget);
     expect(find.byType(PasienCard), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'zzz');

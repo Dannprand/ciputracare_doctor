@@ -142,16 +142,16 @@ void main() {
       layarPonsel(tester);
       final lokal = FakeNotifikasiLokal();
       await pumpApp(tester, auth: sesiMasuk, notifLokal: lokal);
-      expect(find.text('Tandai semua dibaca'), findsNothing);
+      expect(find.byTooltip('Tandai semua dibaca'), findsNothing);
 
       lokal.ketuk.add(null);
       await settle(tester);
-      expect(find.text('Tandai semua dibaca'), findsOneWidget);
+      expect(find.byTooltip('Tandai semua dibaca'), findsOneWidget);
 
       // Ketuk lagi saat sudah di Notifikasi: tidak menumpuk halaman.
       lokal.ketuk.add(null);
       await settle(tester);
-      expect(find.text('Tandai semua dibaca'), findsOneWidget);
+      expect(find.byTooltip('Tandai semua dibaca'), findsOneWidget);
     });
 
     testWidgets('aplikasi dibuka dari notifikasi → Notifikasi setelah masuk', (tester) async {
@@ -161,11 +161,11 @@ void main() {
       final peluncuran = Completer<bool>();
       final lokal = FakeNotifikasiLokal()..peluncuran = peluncuran;
       await pumpApp(tester, auth: sesiMasuk, notifLokal: lokal);
-      expect(find.text('Tandai semua dibaca'), findsNothing);
+      expect(find.byTooltip('Tandai semua dibaca'), findsNothing);
 
       peluncuran.complete(true);
       await settle(tester);
-      expect(find.text('Tandai semua dibaca'), findsOneWidget);
+      expect(find.byTooltip('Tandai semua dibaca'), findsOneWidget);
     });
   });
 }

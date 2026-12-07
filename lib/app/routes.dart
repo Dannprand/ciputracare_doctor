@@ -12,7 +12,7 @@ abstract final class Routes {
   static const notifikasi = '/notifikasi';
   static const devWidgets = '/dev/widgets';
 
-  /// Satu bagian kajian awal, [bagian] 1â€“6.
+  /// Satu bagian kajian awal, [bagian] 1–6.
   static String kajian(String noReg, int bagian) => '/pasien/${Uri.encodeComponent(noReg)}/kajian/$bagian';
 
   /// Detail satu order lab (No. transaksi juga berisi "/").

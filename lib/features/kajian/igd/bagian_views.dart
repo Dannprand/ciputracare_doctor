@@ -355,29 +355,30 @@ class _KartuAlergi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final detail = [?alergi.reaksi, ?alergi.keparahan, if (alergi.dicatat != null) 'dicatat ${alergi.dicatat}'];
-    return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.s2),
-      padding: const EdgeInsets.all(AppSpacing.s4),
-      decoration: BoxDecoration(color: context.warna.dangerSoft, borderRadius: BorderRadius.all(AppRadius.lg)),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.warning_amber_rounded, color: context.warna.danger, size: AppSize.icon),
-          const SizedBox(width: AppSpacing.s3),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${alergi.jenis} · ${alergi.nama}',
-                  style: context.teks.bodyStrong.copyWith(color: context.warna.dangerStrong),
-                ),
-                if (detail.isNotEmpty)
-                  Text(detail.join(' · '), style: context.teks.caption.copyWith(color: context.warna.danger)),
-              ],
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.s2),
+      child: SurfaceCard(
+        tone: CardTone.danger,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.warning_amber_rounded, color: context.warna.danger, size: AppSize.icon),
+            const SizedBox(width: AppSpacing.s3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${alergi.jenis} · ${alergi.nama}',
+                    style: context.teks.bodyStrong.copyWith(color: context.warna.dangerStrong),
+                  ),
+                  if (detail.isNotEmpty)
+                    Text(detail.join(' · '), style: context.teks.caption.copyWith(color: context.warna.danger)),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -410,9 +411,9 @@ class _Info extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SurfaceCard(
+      tone: CardTone.info,
       padding: const EdgeInsets.all(AppSpacing.s3),
-      decoration: BoxDecoration(color: context.warna.brandSoft, borderRadius: BorderRadius.all(AppRadius.md)),
       child: Row(
         children: [
           Icon(icon, size: AppSize.iconSm + AppSpacing.s1, color: context.warna.brand),

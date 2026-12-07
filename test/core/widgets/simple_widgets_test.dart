@@ -38,7 +38,7 @@ void main() {
       await pumpThemed(tester, EmptyState(title: 'Gagal memuat', message: 'Periksa koneksi.', onRetry: () => retry++));
       expect(find.text('Gagal memuat'), findsOneWidget);
       expect(find.text('Periksa koneksi.'), findsOneWidget);
-      await tester.tap(find.text('Coba lagi'));
+      await tester.tap(find.text('Coba Lagi'));
       expect(retry, 1);
     });
 
@@ -75,11 +75,14 @@ void main() {
   });
 
   group('SurfaceCard & CodeBadge', () {
-    testWidgets('kartu putih bergaris tepi; bayangan opsional', (tester) async {
-      await pumpThemed(tester, const SurfaceCard(bayangan: true, child: Text('isi')));
-      final dekor = tester.widget<Container>(find.byType(Container).first).decoration! as BoxDecoration;
-      expect(dekor.color, AppColors.terang.surfaceRaised);
-      expect(dekor.boxShadow, isNotEmpty);
+    testWidgets('kartu putih bergaris tepi, rata tanpa bayangan', (tester) async {
+      await pumpThemed(tester, const SurfaceCard(child: Text('isi')));
+      final bahan = tester.widget<Material>(
+        find.descendant(of: find.byType(SurfaceCard), matching: find.byType(Material)),
+      );
+      expect(bahan.color, AppColors.terang.surfaceRaised);
+      expect(bahan.elevation, 0);
+      expect(bahan.shape, isA<RoundedRectangleBorder>());
       expect(find.text('isi'), findsOneWidget);
     });
 

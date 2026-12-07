@@ -25,34 +25,37 @@ class DisposisiTab extends ConsumerWidget {
       value: disposisi,
       judulGalat: 'Gagal memuat disposisi',
       onRetry: () => ref.invalidate(disposisiProvider(noReg)),
-      builder: (d, diperbarui) => RefreshIndicator(
-        onRefresh: () => ref.refresh(disposisiProvider(noReg).future),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
-          children: [
-            _KartuStatus(d),
-            if (d.catatan != null && d.catatan!.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.s3),
-              _BannerCatatan(d.catatan!),
-            ],
-            const SizedBox(height: AppSpacing.s6),
-            const SectionTitle('Tindak lanjut'),
-            const SizedBox(height: AppSpacing.s3),
-            SurfaceCard(
-              child: InfoRow(label: 'Rencana', value: d.rencana),
+      builder: (d, diperbarui) =>
+          RefreshIndicator(
+            onRefresh: () => ref.refresh(disposisiProvider(noReg).future),
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+              children: [
+                _KartuStatus(d),
+                if (d.catatan != null && d.catatan!.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.s3),
+                  _BannerCatatan(d.catatan!),
+                ],
+                const SizedBox(height: AppSpacing.s6),
+                const SectionTitle('Tindak lanjut'),
+                const SizedBox(height: AppSpacing.s3),
+                _Rincian(
+                  isi: [
+                    ('Rencana', d.rencana),
+                    ('Ruang', d.ruang),
+                    ('DPJP', d.dpjp),
+                    ('Penjamin', d.penjamin),
+                    ('Indikasi rawat', d.indikasi),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s6),
+                const SectionTitle('Diagnosis kerja · ICD-10'),
+                const SizedBox(height: AppSpacing.s3),
+                _Diagnosa(diagnosa),
+              ],
             ),
-            const SizedBox(height: AppSpacing.s3),
-            _Grid(
-              isi: [('Ruang', d.ruang), ('DPJP', d.dpjp), ('Penjamin', d.penjamin), ('Indikasi rawat', d.indikasi)],
-            ),
-            const SizedBox(height: AppSpacing.s6),
-            const SectionTitle('Diagnosis kerja · ICD-10'),
-            const SizedBox(height: AppSpacing.s3),
-            _Diagnosa(diagnosa),
-          ],
-        ),
-      ),
+          ),
     );
   }
 }
@@ -83,14 +86,15 @@ class _KartuStatus extends StatelessWidget {
               ],
             ),
           ),
-          StatusChip(d.status, tone: belum ? ChipTone.warn : ChipTone.success),
+          const SizedBox(width: AppSpacing.s2),
+          Flexible(child: StatusChip(d.status, tone: belum ? ChipTone.warn : ChipTone.success)),
         ],
       ),
     );
   }
 }
 
-/// Mis. "2 pemeriksaan lab masih diproses" + tombol lihat tab Hasil lab.
+/// Mis. "2 pemeriksaan lab masih diproses" + tautan ke tab Hasil lab.
 class _BannerCatatan extends StatelessWidget {
   const _BannerCatatan(this.catatan);
 
@@ -98,9 +102,9 @@ class _BannerCatatan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SurfaceCard(
+      tone: CardTone.warn,
       padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s2, AppSpacing.s2),
-      decoration: BoxDecoration(color: context.warna.amberSoft, borderRadius: BorderRadius.all(AppRadius.md)),
       child: Row(
         children: [
           Icon(Icons.info_outline, color: context.warna.amber, size: AppSize.icon),
@@ -118,33 +122,22 @@ class _BannerCatatan extends StatelessWidget {
   }
 }
 
-class _Grid extends StatelessWidget {
-  const _Grid({required this.isi});
+/// Rincian tindak lanjut dalam satu kartu: label di kiri, isi di kanan selebar sisa baris
+/// (nama ruang / DPJP panjang turun baris utuh, tidak terhimpit kolom sempit).
+class _Rincian extends StatelessWidget {
+  const _Rincian({required this.isi});
 
   final List<(String, String?)> isi;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return ListCard(
       children: [
-        for (var i = 0; i < isi.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.s3),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var j = i; j < i + 2 && j < isi.length; j++) ...[
-                  if (j > i) const SizedBox(width: AppSpacing.s3),
-                  Expanded(
-                    child: SurfaceCard(
-                      child: InfoRow(label: isi[j].$1, value: isi[j].$2 ?? ''),
-                    ),
-                  ),
-                ],
-              ],
-            ),
+        for (final (label, nilai) in isi)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
+            child: KeyValueRow(label: label, value: nilai ?? ''),
           ),
-        ],
       ],
     );
   }

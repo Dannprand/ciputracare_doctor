@@ -83,7 +83,7 @@ class _PinPageState extends ConsumerState<PinPage> {
         setState(() {
           _sibuk = false;
           _pin = '';
-          _galat = 'PIN salah Â· sisa $sisa percobaan';
+          _galat = 'PIN salah · sisa $sisa percobaan';
         });
       case PinMode.buat:
         if (_pinPertama == null) {
@@ -113,7 +113,7 @@ class _PinPageState extends ConsumerState<PinPage> {
         : 'Masukkan PIN';
     final subjudul = buat
         ? 'PIN $_panjang digit untuk membuka aplikasi di perangkat ini'
-        : [?auth.dokter?.nama, '$_panjang digit'].join(' Â· ');
+        : [?auth.dokter?.nama, '$_panjang digit'].join(' · ');
 
     return LoginLayout(
       header: const IlustrasiDokter(ukuran: 120),

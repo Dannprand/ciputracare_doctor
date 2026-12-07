@@ -17,7 +17,6 @@ class ListCard extends StatelessWidget {
         color: context.warna.surfaceRaised,
         borderRadius: const BorderRadius.all(AppRadius.lg),
         border: Border.all(color: context.warna.line),
-        boxShadow: AppShadow.card,
       ),
       child: ClipRRect(
         borderRadius: const BorderRadius.all(AppRadius.lg),

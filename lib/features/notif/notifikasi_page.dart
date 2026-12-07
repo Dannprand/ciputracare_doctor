@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -34,22 +34,7 @@ class _NotifikasiPageState extends ConsumerState<NotifikasiPage> {
 
     return Scaffold(
       backgroundColor: context.warna.canvas,
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        backgroundColor: context.warna.canvas,
-        surfaceTintColor: Colors.transparent,
-        toolbarHeight: 72,
-        centerTitle: true,
-        leadingWidth: context.canPop() ? 56 : 0,
-        leading: context.canPop()
-            ? IconButton(
-                tooltip: 'Kembali',
-                onPressed: () => context.pop(),
-                icon: const Icon(Icons.chevron_left_rounded, size: 28),
-              )
-            : null,
-        title: Text('Notifikasi', style: context.teks.title),
-      ),
+      appBar: const DetailAppBar(title: 'Notifikasi'),
       body: AsyncBody(
         value: notif,
         judulGalat: 'Gagal memuat notifikasi',
@@ -60,7 +45,7 @@ class _NotifikasiPageState extends ConsumerState<NotifikasiPage> {
             onRefresh: () => ref.refresh(notifikasiProvider.future),
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s5, AppSpacing.s4, AppSpacing.s6),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s6),
               children: [
                 Wrap(
                   spacing: AppSpacing.s2,
@@ -88,7 +73,7 @@ class _NotifikasiPageState extends ConsumerState<NotifikasiPage> {
                 else
                   for (final n in tampil)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: AppSpacing.s2),
+                      padding: const EdgeInsets.only(bottom: AppSpacing.s3),
                       child: _BarisNotif(notif: n, belumDibaca: belumDibaca(n), onTap: () => _buka(n)),
                     ),
               ],
@@ -114,22 +99,13 @@ class _RingkasanBelumDibaca extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final warna = context.warna;
-    return Container(
+    return SurfaceCard(
+      tone: CardTone.info,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s2),
-      decoration: BoxDecoration(
-        color: warna.brandSoft,
-        border: Border.all(color: warna.brandPastel),
-        borderRadius: const BorderRadius.all(AppRadius.lg),
-      ),
       child: Row(
         children: [
-          Container(
-            width: AppSpacing.s8,
-            height: AppSpacing.s8,
-            decoration: BoxDecoration(color: warna.surfaceRaised, borderRadius: const BorderRadius.all(AppRadius.md)),
-            child: Icon(Icons.notifications_active_outlined, color: warna.brand, size: AppSize.iconSm),
-          ),
-          const SizedBox(width: AppSpacing.s2),
+          IconTile(icon: Icons.notifications_active_outlined, color: warna.brand, background: warna.surfaceRaised),
+          const SizedBox(width: AppSpacing.s3),
           Expanded(
             child: Text(
               jumlah == 0 ? 'Semua sudah dibaca' : '$jumlah notifikasi belum dibaca',
@@ -146,7 +122,10 @@ class _RingkasanBelumDibaca extends StatelessWidget {
               padding: EdgeInsets.zero,
             )
           else
-            Icon(Icons.check_circle_outline_rounded, color: warna.success, size: AppSize.icon),
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.s2),
+              child: Icon(Icons.check_circle_outline_rounded, color: warna.success, size: AppSize.icon),
+            ),
         ],
       ),
     );
@@ -163,6 +142,7 @@ class _BarisNotif extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = notif;
+    final warna = context.warna;
     final (ikon, tone) = switch (n.tone) {
       NotifikasiTone.danger => (Icons.warning_amber_rounded, ChipTone.danger),
       NotifikasiTone.warn => (Icons.warning_amber_rounded, ChipTone.warn),
@@ -173,75 +153,42 @@ class _BarisNotif extends StatelessWidget {
       NotifikasiTone.neutral => (Icons.schedule, ChipTone.neutral),
     };
 
-    return Material(
-      color: belumDibaca ? context.warna.brandSoft : context.warna.surfaceRaised,
-      elevation: belumDibaca ? 2 : 1,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(AppRadius.lg),
-        side: BorderSide(color: belumDibaca ? context.warna.brandPastel : context.warna.line),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.s4),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: AppSpacing.s8 + AppSpacing.s1,
-                height: AppSpacing.s8 + AppSpacing.s1,
-                decoration: BoxDecoration(
-                  color: tone == ChipTone.info ? context.warna.surfaceRaised : tone.background(context.warna),
-                  borderRadius: const BorderRadius.all(AppRadius.md),
-                ),
-                child: Icon(ikon, color: tone.foreground(context.warna), size: AppSize.icon - AppSpacing.s1),
-              ),
-              const SizedBox(width: AppSpacing.s3),
-              Expanded(
-                child: Column(
+    return SurfaceCard(
+      tone: belumDibaca ? CardTone.info : CardTone.plain,
+      onTap: onTap,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          IconTile(
+            icon: ikon,
+            color: tone.foreground(warna),
+            background: tone == ChipTone.info ? warna.surfaceRaised : tone.background(warna),
+          ),
+          const SizedBox(width: AppSpacing.s3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(n.judul, style: belumDibaca ? context.teks.bodyStrong : context.teks.body),
-                        ),
-                        const SizedBox(width: AppSpacing.s2),
-                        Text(n.jam, style: context.teks.small),
-                      ],
-                    ),
-                    Text(n.isi, style: context.teks.caption),
+                    Expanded(child: Text(n.judul, style: belumDibaca ? context.teks.bodyStrong : context.teks.body)),
+                    const SizedBox(width: AppSpacing.s2),
+                    Text(n.jam, style: context.teks.small),
                   ],
                 ),
-              ),
-              const SizedBox(width: AppSpacing.s2),
-              if (belumDibaca)
-                Semantics(
-                  label: 'Belum dibaca',
-                  child: ExcludeSemantics(
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s1),
-                      decoration: BoxDecoration(
-                        color: context.warna.dangerFill,
-                        borderRadius: const BorderRadius.all(AppRadius.pill),
-                      ),
-                      child: Text(
-                        'BARU',
-                        style: context.teks.small.copyWith(
-                          color: context.warna.onDanger,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            ],
+                Text(n.isi, style: context.teks.caption),
+              ],
+            ),
           ),
-        ),
+          if (belumDibaca) ...[
+            const SizedBox(width: AppSpacing.s2),
+            Semantics(
+              label: 'Belum dibaca',
+              child: const ExcludeSemantics(child: StatusChip('BARU', tone: ChipTone.danger, filled: true)),
+            ),
+          ],
+        ],
       ),
     );
   }

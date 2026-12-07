@@ -2,11 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:pdfx/pdfx.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/providers.dart';
@@ -25,16 +23,10 @@ class PdfHasilPage extends ConsumerWidget {
     final pdf = ref.watch(pdfHasilLabProvider(arg));
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        titleSpacing: context.canPop() ? 0 : AppSpacing.s4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('PDF hasil lab', style: context.teks.title),
-            Text(noTrx, style: context.teks.data.copyWith(color: context.warna.inkMuted)),
-          ],
-        ),
+      backgroundColor: context.warna.canvas,
+      appBar: DetailAppBar(
+        title: 'PDF hasil lab',
+        subtitle: Text(noTrx, style: context.teks.data.copyWith(color: context.warna.inkMuted)),
       ),
       body: AsyncBody(
         value: pdf,

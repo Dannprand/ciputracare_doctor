@@ -1,9 +1,8 @@
-﻿import 'dart:math' as math;
+import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -40,16 +39,12 @@ class _TrenPageState extends ConsumerState<TrenPage> {
     if (!pilihan.contains(_item)) pilihan.insert(0, _item);
 
     return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        titleSpacing: context.canPop() ? 0 : AppSpacing.s4,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Tren hasil lab', style: context.teks.title),
-            if (nama != null) Text(nama, style: context.teks.caption),
-          ],
-        ),
+      backgroundColor: context.warna.canvas,
+      appBar: DetailAppBar(
+        title: 'Tren hasil lab',
+        subtitle: nama == null
+            ? null
+            : Text(nama, style: context.teks.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
       ),
       body: RefreshIndicator(
         onRefresh: () {
@@ -117,9 +112,9 @@ class _Isi extends StatelessWidget {
     final terakhir = t.titik.last;
     final arah = t.rujukan.length == 2
         ? (terakhir.nilai > t.rujukan[1]
-              ? ' â–²'
+              ? ' ▲'
               : terakhir.nilai < t.rujukan[0]
-              ? ' â–¼'
+              ? ' ▼'
               : '')
         : '';
 
@@ -131,20 +126,30 @@ class _Isi extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
+              // Turun baris bila tidak muat (huruf besar / layar sempit).
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: AppSpacing.s2,
                 children: [
-                  Expanded(child: Text('${t.item} (${t.satuan})', style: context.teks.section)),
-                  Text('Terakhir ', style: context.teks.caption),
-                  Text(
-                    '${_angka(terakhir.nilai)}$arah',
-                    style: context.teks.bodyStrong.copyWith(
-                      color: _luar(terakhir.nilai) ? context.warna.danger : context.warna.ink,
+                  Text('${t.item} (${t.satuan})', style: context.teks.section),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: 'Terakhir ', style: context.teks.caption),
+                        TextSpan(
+                          text: '${_angka(terakhir.nilai)}$arah',
+                          style: context.teks.bodyStrong.copyWith(
+                            color: _luar(terakhir.nilai) ? context.warna.danger : context.warna.ink,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
               if (t.rujukan.length == 2)
-                Text('Rujukan ${_angka(t.rujukan[0])}â€“${_angka(t.rujukan[1])}', style: context.teks.small),
+                Text('Rujukan ${_angka(t.rujukan[0])}–${_angka(t.rujukan[1])}', style: context.teks.small),
               const SizedBox(height: AppSpacing.s4),
               AspectRatio(
                 aspectRatio: 1.6,
@@ -277,7 +282,7 @@ class _Grafik extends StatelessWidget {
   }
 }
 
-/// 452.0 â†’ "452", 3.1 â†’ "3,1".
+/// 452.0 → "452", 3.1 → "3,1".
 String _angka(num v) {
   if (v == v.roundToDouble()) return v.round().toString();
   return v.toString().replaceAll('.', ',');

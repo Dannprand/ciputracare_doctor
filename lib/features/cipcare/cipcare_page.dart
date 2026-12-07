@@ -10,11 +10,9 @@ class CipCarePage extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     body: Column(
       children: [
-        const TabPageHeader(title: 'CipCare'),
+        const TabPageHeader(title: 'CipCare', label: 'CiputraCare Doctor'),
         Expanded(
-          child: Center(
-            child: Text('Fitur CipCare akan segera hadir', style: context.teks.body.copyWith(fontSize: 13.4)),
-          ),
+          child: Center(child: Text('Fitur CipCare akan segera hadir', style: context.teks.body)),
         ),
       ],
     ),
