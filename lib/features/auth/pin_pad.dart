@@ -53,7 +53,7 @@ class PinKeypad extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget baris(List<Widget> tombol) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s2),
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.s1),
       child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: tombol),
     );
     Widget digit(String d) => _Tombol(label: d, onTap: enabled ? () => onDigit(d) : null);
@@ -90,8 +90,8 @@ class _Tombol extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: context.warna.brandSoft,
-      shape: const StadiumBorder(),
+      color: context.warna.surfaceSunken,
+      shape: const CircleBorder(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -99,7 +99,7 @@ class _Tombol extends StatelessWidget {
           width: AppSize.pinKeyWidth,
           height: AppSize.pinKeyHeight,
           child: Center(
-            child: Text(label, style: context.teks.titleLg.copyWith(fontWeight: FontWeight.w600)),
+            child: Text(label, style: context.teks.display.copyWith(fontWeight: FontWeight.w600)),
           ),
         ),
       ),

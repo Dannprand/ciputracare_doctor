@@ -66,7 +66,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Masuk', style: context.teks.titleLg, textAlign: TextAlign.center),
+              Text('Masuk', style: context.teks.display),
               if (auth.pesan != null) ...[const SizedBox(height: AppSpacing.s4), _Pemberitahuan(auth.pesan!)],
               const SizedBox(height: AppSpacing.s3),
               TextFormField(
@@ -82,8 +82,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   prefixIcon: const Icon(Icons.person_outline),
                   labelText: 'Kode dokter atau email',
                   filled: true,
-                  fillColor: context.warna.surfaceRaised,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
+                  fillColor: context.warna.surfaceSunken,
+                  border: _tanpaGaris,
+                  enabledBorder: _tanpaGaris,
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.all(AppRadius.lg),
+                    borderSide: BorderSide(color: context.warna.brand, width: AppSize.stroke),
+                  ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 ),
                 validator: (v) => (v ?? '').trim().isEmpty ? 'Isi kode dokter atau email.' : null,
@@ -105,8 +110,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   prefixIcon: const Icon(Icons.lock_outline),
                   labelText: 'Kata sandi',
                   filled: true,
-                  fillColor: context.warna.surfaceRaised,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
+                  fillColor: context.warna.surfaceSunken,
+                  border: _tanpaGaris,
+                  enabledBorder: _tanpaGaris,
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: const BorderRadius.all(AppRadius.lg),
+                    borderSide: BorderSide(color: context.warna.brand, width: AppSize.stroke),
+                  ),
                   suffixIcon: IconButton(
                     tooltip: _sandiTerlihat ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi',
                     onPressed: () => setState(() => _sandiTerlihat = !_sandiTerlihat),
@@ -137,8 +147,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               FilledButton(
                 onPressed: _sibuk ? null : _masuk,
                 style: FilledButton.styleFrom(
-                  backgroundColor: context.warna.chromeStrong,
-                  foregroundColor: context.warna.onChrome,
+                  backgroundColor: context.warna.brand,
+                  foregroundColor: context.warna.onBrand,
                   shape: const StadiumBorder(),
                 ),
                 child: _sibuk
@@ -245,3 +255,6 @@ class _LupaSandiSheet extends StatelessWidget {
     );
   }
 }
+
+/// Kolom isian berlatar abu lembut tanpa garis; garis navy hanya muncul saat fokus.
+const _tanpaGaris = OutlineInputBorder(borderRadius: BorderRadius.all(AppRadius.lg), borderSide: BorderSide.none);

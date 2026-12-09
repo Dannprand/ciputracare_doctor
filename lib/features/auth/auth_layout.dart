@@ -3,7 +3,7 @@ import 'package:lottie/lottie.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
-import '../../core/widgets/app_background.dart';
+import '../../core/theme/app_spacing.dart';
 
 class IlustrasiDokter extends StatelessWidget {
   const IlustrasiDokter({super.key, this.ukuran = 190, this.controller, this.onLoaded, this.onError});
@@ -39,51 +39,62 @@ class IlustrasiDokter extends StatelessWidget {
   );
 }
 
-/// Layar masuk dengan ilustrasi dan formulir yang dapat digulir.
+/// Layar masuk dan PIN: latar rata, logo, ilustrasi, lalu formulir dalam satu kartu besar.
+/// Kartu putih bersudut besar di atas latar halaman, garis tipis sebagai pemisah (tanpa bayangan).
 class LoginLayout extends StatelessWidget {
-  const LoginLayout({super.key, required this.header, required this.child});
+  const LoginLayout({super.key, required this.header, required this.child, this.denganLogo = true});
 
   final Widget header;
+
+  /// Logo rumah sakit di atas. Layar PIN menyembunyikannya agar papan angka muat tanpa menggulir.
+  final bool denganLogo;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.warna;
     return Scaffold(
-      backgroundColor: colors.surfaceRaised,
-      body: AppBackground(
-        child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) => SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: (constraints.maxHeight - 24).clamp(0, double.infinity)),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 440),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
+      backgroundColor: colors.canvas,
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: (constraints.maxHeight - AppSpacing.s3 * 2).clamp(0, double.infinity),
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 440),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (denganLogo) ...[
                         Center(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: Image.asset(
-                              'assets/images/logo_lengkap_transparan.png',
-                              height: 52,
-                              fit: BoxFit.contain,
-                              semanticLabel: 'Ciputra Hospital Surabaya',
-                            ),
+                          child: Image.asset(
+                            'assets/images/logo_lengkap_transparan.png',
+                            height: 48,
+                            fit: BoxFit.contain,
+                            semanticLabel: 'Ciputra Hospital Surabaya',
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Center(
-                          child: Hero(tag: 'doctor-lottie', child: header),
-                        ),
-                        const SizedBox(height: 8),
-                        child,
+                        const SizedBox(height: AppSpacing.s3),
                       ],
-                    ),
+                      Center(
+                        child: Hero(tag: 'doctor-lottie', child: header),
+                      ),
+                      const SizedBox(height: AppSpacing.s3),
+                      Container(
+                        padding: const EdgeInsets.all(AppSpacing.s5),
+                        decoration: BoxDecoration(
+                          color: colors.surfaceRaised,
+                          borderRadius: const BorderRadius.all(AppRadius.xl),
+                          border: Border.all(color: colors.line),
+                        ),
+                        child: child,
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -191,15 +202,7 @@ class AuthLayout extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: colors.surfaceRaised,
                       borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-                      boxShadow: latarTerang
-                          ? [
-                              BoxShadow(
-                                color: colors.chromeStrong.withValues(alpha: 0.08),
-                                blurRadius: 20,
-                                offset: const Offset(0, -4),
-                              ),
-                            ]
-                          : null,
+                      border: latarTerang ? Border(top: BorderSide(color: colors.line)) : null,
                     ),
                     child: SafeArea(
                       top: false,

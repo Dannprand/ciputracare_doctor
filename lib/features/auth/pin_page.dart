@@ -116,11 +116,12 @@ class _PinPageState extends ConsumerState<PinPage> {
         : [?auth.dokter?.nama, '$_panjang digit'].join(' · ');
 
     return LoginLayout(
-      header: const IlustrasiDokter(ukuran: 120),
+      denganLogo: false,
+      header: const IlustrasiDokter(ukuran: 96),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(header: true, child: Text(judul, style: context.teks.titleLg)),
+          Semantics(header: true, child: Text(judul, style: context.teks.display)),
           const SizedBox(height: AppSpacing.s2),
           Text(subjudul, style: context.teks.caption, textAlign: TextAlign.center),
           const SizedBox(height: AppSpacing.s5),

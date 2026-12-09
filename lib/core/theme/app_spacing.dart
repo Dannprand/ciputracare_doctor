@@ -30,8 +30,8 @@ class AppSize {
   static const logoLogin = 140.0; // tinggi logo lengkap di layar masuk
   static const accentShort = 40.0; // garis emas pendek di bawah logo
   static const pinDot = 14.0;
-  static const pinKeyWidth = 72.0;
-  static const pinKeyHeight = 56.0;
+  static const pinKeyWidth = 64.0;
+  static const pinKeyHeight = 64.0; // tombol angka bulat
   static const tabBar = 64.0; // tinggi tab bar bawah
   static const tabBubble = 36.0; // lingkaran ikon tab aktif
   static const tabIcon = 22.0; // ikon di tab bar
@@ -50,5 +50,6 @@ class AppRadius {
   static const sm = Radius.circular(6); // tag, badge
   static const md = Radius.circular(10); // input, tombol, tile vital
   static const lg = Radius.circular(16); // kartu
+  static const xl = Radius.circular(28); // kartu besar (formulir masuk, kartu hero)
   static const pill = Radius.circular(999);
 }

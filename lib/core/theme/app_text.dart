@@ -6,8 +6,8 @@ import 'app_colors.dart';
 /// Di widget: `context.teks.caption` (warna mengikuti mode terang/gelap).
 class AppText {
   /// Keluarga huruf bawaan aplikasi (dibundel di assets/fonts, tanpa unduhan saat jalan).
-  static const keluargaSans = 'KumbhSans';
-  static const keluargaMono = 'IBMPlexMono';
+  static const keluargaSans = 'HostGrotesk';
+  static const keluargaMono = 'AtkinsonHyperlegibleMono';
 
   AppText._(AppColors c)
     : display = _sans(24, 30, FontWeight.w700, c.ink, ls: -0.48),
@@ -24,6 +24,7 @@ class AppText {
         fontSize: 12.6,
         height: 16 / 12,
         fontWeight: FontWeight.w500,
+        fontVariations: [FontVariation.weight(500)],
         color: c.ink,
       );
 
@@ -38,7 +39,7 @@ class AppText {
     fontSize: size,
     height: height / size,
     fontWeight: w,
-    // KumbhSans variabel: sumbu bobot diatur eksplisit agar w400/w600/w700 benar-benar berbeda.
+    // HostGrotesk variabel: sumbu bobot diatur eksplisit agar w400/w600/w700 benar-benar berbeda.
     fontVariations: [FontVariation.weight(w.value.toDouble())],
     color: color,
     letterSpacing: ls,

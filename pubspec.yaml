@@ -123,10 +123,9 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
   fonts:
-    - family: KumbhSans
+    - family: HostGrotesk
       fonts:
-        - asset: assets/fonts/KumbhSans.ttf
-    - family: IBMPlexMono
+        - asset: assets/fonts/HostGrotesk.ttf
+    - family: AtkinsonHyperlegibleMono
       fonts:
-        - asset: assets/fonts/IBMPlexMono-Medium.ttf
-          weight: 500
+        - asset: assets/fonts/AtkinsonHyperlegibleMono.ttf

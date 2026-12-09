@@ -37,7 +37,9 @@ migrate_working_dir/
 .agent/
 .agents/
 .claude/
+docs/
 CLAUDE.MD
+DESIGN.md
 skills-lock.json
 
 # Symbolication related

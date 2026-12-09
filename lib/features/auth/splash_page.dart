@@ -8,13 +8,12 @@ import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
 import '../../core/motion/app_motion.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text.dart';
 import 'auth_controller.dart';
 
 /// Splash saat aplikasi dibuka dari awal (±1,3 detik).
 ///
 /// Bingkai pertama sama persis dengan layar peluncuran native (latar polos + logo di tengah, lebar [lebarLogo]),
-/// jadi tidak ada lompatan dari native ke Flutter. Lalu: kilau menyapu goresan logo → nama aplikasi muncul →
+/// jadi tidak ada lompatan dari native ke Flutter. Lalu: kilau menyapu goresan logo → logo mengembang sedikit →
 /// pindah ke tujuan sesuai status sesi (login, PIN, buat PIN, atau Beranda). Sesi sudah dibaca di `main()`,
 /// jadi splash tidak menunggu apa pun selain animasinya.
 class SplashPage extends ConsumerStatefulWidget {
@@ -63,9 +62,9 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
   bool _sudahBerpindah = false;
   bool _mulai = false;
 
-  /// Tahapan di dalam [SplashPage.durasi]: diam sebentar (cocok dengan layar native) → kilau → nama aplikasi.
+  /// Tahapan di dalam [SplashPage.durasi]: diam sebentar (cocok dengan layar native) → kilau → logo mengembang.
   static const _kilau = Interval(0.12, 0.62, curve: Curves.easeInOutCubic);
-  static const _nama = Interval(0.42, 0.78, curve: Curves.easeOutCubic);
+  static const _mengembang = Interval(0.45, 1.0, curve: Curves.easeOutCubic);
 
   @override
   void didChangeDependencies() {
@@ -124,21 +123,14 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
         animation: _kontrol,
         builder: (context, _) {
           final kilau = kurangi ? 1.0 : _kilau.transform(_kontrol.value);
-          final nama = kurangi ? 1.0 : _nama.transform(_kontrol.value);
-          return Stack(
-            children: [
-              // Logo tepat di tengah layar, seperti layar native.
-              Center(child: _Kilau(posisi: kilau, child: logo)),
-              Center(
-                child: Transform.translate(
-                  offset: Offset(0, tinggiLogo / 2 + 36 + (1 - nama) * 8),
-                  child: Opacity(
-                    opacity: nama,
-                    child: Text('CiputraCare Doctor', style: context.teks.titleLg, textAlign: TextAlign.center),
-                  ),
-                ),
-              ),
-            ],
+          final mengembang = kurangi ? 0.0 : _mengembang.transform(_kontrol.value);
+          // Logo tepat di tengah layar, seperti layar native. Setelah kilau ia mengembang sedikit
+          // lalu layar berganti: satu gerakan yang berhenti, bukan teks tambahan.
+          return Center(
+            child: Transform.scale(
+              scale: 1 + 0.06 * mengembang,
+              child: _Kilau(posisi: kilau, child: logo),
+            ),
           );
         },
       ),

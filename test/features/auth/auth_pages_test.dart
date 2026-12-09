@@ -15,6 +15,7 @@ import '../../helpers.dart';
 
 Future<void> _ketikPin(WidgetTester tester, String pin) async {
   for (final d in pin.split('')) {
+    await tester.ensureVisible(find.text(d).last);
     await tester.tap(find.text(d).last); // keypad di atas layar terakhir
     await tester.pump();
   }
@@ -34,14 +35,10 @@ void main() {
     expect(find.byType(IlustrasiDokter), findsNothing);
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
 
-    // Nama aplikasi belum terlihat di awal (muncul setelah kilau), lalu seluruh animasi selesai → login.
-    expect(tester.widget<Opacity>(find.ancestor(of: find.text('CiputraCare Doctor'), matching: find.byType(Opacity))).opacity, 0);
+    // Splash hanya logo: tidak ada teks nama aplikasi. Seluruh animasi selesai → login.
+    expect(find.text('CiputraCare Doctor'), findsNothing);
     await tester.pump(const Duration(milliseconds: 1000));
-    expect(
-      tester.widget<Opacity>(find.ancestor(of: find.text('CiputraCare Doctor'), matching: find.byType(Opacity))).opacity,
-      greaterThan(0.95),
-    );
-
+    expect(find.bySemanticsLabel('Ciputra Hospital Surabaya'), findsOneWidget);
     await settle(tester);
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
     expect(find.byType(IlustrasiDokter), findsOneWidget); // Lottie tetap ada di halaman login
@@ -59,7 +56,8 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     await pumpApp(tester, initial: Routes.splash, settleApp: false);
-    expect(tester.widget<Opacity>(find.ancestor(of: find.text('CiputraCare Doctor'), matching: find.byType(Opacity))).opacity, 1);
+    expect(find.text('CiputraCare Doctor'), findsNothing);
+    expect(find.bySemanticsLabel('Ciputra Hospital Surabaya'), findsOneWidget);
     await tester.pump(SplashPage.durasiKurangiGerak + const Duration(milliseconds: 50));
     await tester.pump();
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
