@@ -33,10 +33,11 @@ class AppSize {
   static const pinKeyWidth = 64.0;
   static const pinKeyHeight = 64.0; // tombol angka bulat
   static const tabBar = 64.0; // tinggi tab bar bawah
-  static const tabBubble = 36.0; // lingkaran ikon tab aktif
   static const tabIcon = 22.0; // ikon di tab bar
-  static const iconTile = 32.0; // kotak ikon di kartu ringkasan / baris perhatian
-  static const iconTileGlyph = 18.0; // ikon di dalam iconTile
+  static const tabIndicator = 3.0; // tebal garis penanda tab aktif
+  static const tabIndicatorWidth = 24.0; // lebar garis penanda tab aktif
+  static const iconTile = 36.0; // kotak ikon di kartu ringkasan / baris perhatian
+  static const iconTileGlyph = 20.0; // ikon di dalam iconTile
   static const avatar = 40.0; // inisial di daftar
   static const avatarLg = 88.0; // inisial dokter di kartu profil
   static const progress = 4.0; // tinggi garis progres / tahap
@@ -49,7 +50,7 @@ class AppRadius {
   AppRadius._();
   static const sm = Radius.circular(6); // tag, badge
   static const md = Radius.circular(10); // input, tombol, tile vital
-  static const lg = Radius.circular(16); // kartu
+  static const lg = Radius.circular(20); // kartu, kolom isian
   static const xl = Radius.circular(28); // kartu besar (formulir masuk, kartu hero)
   static const pill = Radius.circular(999);
 }

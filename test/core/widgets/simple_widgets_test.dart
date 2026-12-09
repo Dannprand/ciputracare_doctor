@@ -14,7 +14,7 @@ void main() {
   group('SectionTitle', () {
     testWidgets('judul tebal 15 + keterangan kanan', (tester) async {
       await pumpThemed(tester, const SectionTitle('Order hari ini', trailing: '4 order'));
-      expect(tester.widget<Text>(find.text('Order hari ini')).style?.fontSize, AppText.terang.section.fontSize);
+      expect(tester.widget<Text>(find.text('Order hari ini')).style?.fontSize, AppText.terang.title.fontSize);
       expect(find.text('4 order'), findsOneWidget);
     });
   });

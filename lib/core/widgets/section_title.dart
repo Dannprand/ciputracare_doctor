@@ -18,7 +18,7 @@ class SectionTitle extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
         children: [
-          Expanded(flex: 3, child: Text(title, style: context.teks.section)),
+          Expanded(flex: 3, child: Text(title, style: context.teks.title)),
           if (trailing != null) ...[
             const SizedBox(width: AppSpacing.s2),
             // Keterangan panjang dibungkus, tidak meluber.

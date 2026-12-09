@@ -83,47 +83,43 @@ class _Isi extends StatelessWidget {
     final totalLab = r.labSelesai + r.labDiproses;
     final warna = context.warna;
 
-    final kartu = [
-      _KartuRingkasan(
-        ikon: Icons.people_alt_outlined,
-        label: 'Pasien saya',
-        angka: '${r.pasienSaya}',
-        keterangan: 'dari ${r.pasienIgd} pasien IGD',
-        aksen: warna.brand,
-        latar: warna.brandSoft,
-        progres: _proporsi(r.pasienSaya, r.pasienIgd),
-        onTap: () => context.go(Routes.igd),
-      ),
-      _KartuRingkasan(
-        ikon: Icons.science_outlined,
-        label: 'Lab selesai',
-        angka: '${r.labSelesai}',
-        keterangan: totalLab == 0 ? 'Belum ada order lab' : 'dari $totalLab order lab',
-        aksen: warna.success,
-        latar: warna.successSoft,
-        progres: _proporsi(r.labSelesai, totalLab),
-        onTap: () => context.go(Routes.lab),
-      ),
-      _KartuRingkasan(
-        ikon: Icons.hourglass_top_rounded,
-        label: 'Lab diproses',
-        angka: '${r.labDiproses}',
-        keterangan: r.labDiproses == 0 ? 'Tidak ada yang menunggu' : 'menunggu hasil',
-        aksen: warna.amber,
-        latar: warna.amberSoft,
-        progres: _proporsi(r.labDiproses, totalLab),
-        onTap: () => context.go(Routes.lab),
-      ),
-      _KartuRingkasan(
-        ikon: Icons.notification_important_outlined,
-        label: 'Tindak lanjut',
-        angka: '${r.perhatian.length}',
-        keterangan: r.perhatian.isEmpty ? 'Tidak ada item baru' : 'perlu ditinjau',
-        aksen: r.perhatian.isEmpty ? warna.success : warna.danger,
-        latar: r.perhatian.isEmpty ? warna.successSoft : warna.dangerSoft,
-        onTap: () => context.go(Routes.igd),
-      ),
-    ];
+    final saya = _KartuHero(
+      ikon: Icons.people_alt_outlined,
+      label: 'Pasien saya',
+      angka: '${r.pasienSaya}',
+      keterangan: 'dari ${r.pasienIgd} pasien IGD',
+      progres: _proporsi(r.pasienSaya, r.pasienIgd),
+      onTap: () => context.go(Routes.igd),
+    );
+    final labSelesai = _KartuRingkasan(
+      ikon: Icons.science_outlined,
+      label: 'Lab selesai',
+      angka: '${r.labSelesai}',
+      keterangan: totalLab == 0 ? 'Belum ada order lab' : 'dari $totalLab order lab',
+      aksen: warna.success,
+      latar: warna.successSoft,
+      progres: _proporsi(r.labSelesai, totalLab),
+      onTap: () => context.go(Routes.lab),
+    );
+    final labDiproses = _KartuRingkasan(
+      ikon: Icons.hourglass_top_rounded,
+      label: 'Lab diproses',
+      angka: '${r.labDiproses}',
+      keterangan: r.labDiproses == 0 ? 'Tidak ada yang menunggu' : 'menunggu hasil',
+      aksen: warna.amber,
+      latar: warna.amberSoft,
+      progres: _proporsi(r.labDiproses, totalLab),
+      onTap: () => context.go(Routes.lab),
+    );
+    final tindakLanjut = _KartuRingkasan(
+      ikon: Icons.notification_important_outlined,
+      label: 'Tindak lanjut',
+      angka: '${r.perhatian.length}',
+      keterangan: r.perhatian.isEmpty ? 'Tidak ada item baru' : 'perlu ditinjau',
+      aksen: r.perhatian.isEmpty ? warna.success : warna.danger,
+      latar: r.perhatian.isEmpty ? warna.successSoft : warna.dangerSoft,
+      onTap: () => context.go(Routes.igd),
+    );
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
@@ -131,39 +127,49 @@ class _Isi extends StatelessWidget {
       children: [
         const SectionTitle('Ringkasan hari ini'),
         const SizedBox(height: AppSpacing.s3),
-        // Dua kolom; tinggi mengikuti isi sehingga tetap utuh saat huruf diperbesar.
-        for (var i = 0; i < kartu.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.s3),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: kartu[i]),
-                const SizedBox(width: AppSpacing.s3),
-                Expanded(child: kartu[i + 1]),
-              ],
-            ),
+        // Satu kartu hero untuk angka utama, lalu kotak statistik. Tinggi mengikuti isi agar utuh saat huruf diperbesar.
+        saya,
+        const SizedBox(height: AppSpacing.s3),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: labSelesai),
+              const SizedBox(width: AppSpacing.s3),
+              Expanded(child: labDiproses),
+            ],
           ),
-        ],
+        ),
+        const SizedBox(height: AppSpacing.s3),
+        IntrinsicHeight(child: tindakLanjut),
         const SizedBox(height: AppSpacing.s6),
         const SectionTitle('Akses cepat'),
         const SizedBox(height: AppSpacing.s3),
-        Wrap(
-          spacing: AppSpacing.s2,
-          runSpacing: AppSpacing.s2,
-          children: [
-            _AksesCepat(
-              ikon: Icons.medical_services_outlined,
-              label: 'Pasien IGD',
-              onTap: () => context.go(Routes.igd),
-            ),
-            _AksesCepat(ikon: Icons.science_outlined, label: 'Hasil lab', onTap: () => context.go(Routes.lab)),
-            _AksesCepat(
-              ikon: Icons.notifications_none_rounded,
-              label: 'Notifikasi',
-              onTap: () => context.push(Routes.notifikasi),
-            ),
-          ],
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _AksesCepat(
+                  ikon: Icons.medical_services_outlined,
+                  label: 'Pasien IGD',
+                  onTap: () => context.go(Routes.igd),
+                ),
+              ),
+              const SizedBox(width: AppSpacing.s3),
+              Expanded(
+                child: _AksesCepat(ikon: Icons.science_outlined, label: 'Hasil lab', onTap: () => context.go(Routes.lab)),
+              ),
+              const SizedBox(width: AppSpacing.s3),
+              Expanded(
+                child: _AksesCepat(
+                  ikon: Icons.notifications_none_rounded,
+                  label: 'Notifikasi',
+                  onTap: () => context.push(Routes.notifikasi),
+                ),
+              ),
+            ],
+          ),
         ),
         if (r.serahTerima case final serahTerima?) ...[
           const SizedBox(height: AppSpacing.s6),
@@ -201,7 +207,7 @@ class _Isi extends StatelessWidget {
 
 double _proporsi(int angka, int total) => total > 0 ? (angka / total).clamp(0.0, 1.0).toDouble() : 0;
 
-/// Pintasan ke halaman lain: pil dengan target sentuh penuh.
+/// Pintasan ke halaman lain: kartu kecil dengan ikon di atas, target sentuh penuh.
 class _AksesCepat extends StatelessWidget {
   const _AksesCepat({required this.ikon, required this.label, required this.onTap});
 
@@ -212,16 +218,88 @@ class _AksesCepat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final warna = context.warna;
-    return ActionChip(
-      avatar: Icon(ikon, size: AppSize.iconSm, color: warna.brand),
-      label: Text(label),
-      onPressed: onTap,
-      materialTapTargetSize: MaterialTapTargetSize.padded,
-      backgroundColor: warna.surfaceRaised,
-      side: BorderSide(color: warna.line),
+    return SurfaceCard(
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s3),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          IconTile(icon: ikon, color: warna.brand, background: warna.brandSoft),
+          const SizedBox(height: AppSpacing.s2),
+          Text(label, style: context.teks.bodyStrong, textAlign: TextAlign.center, maxLines: 2),
+        ],
+      ),
     );
   }
 }
+
+/// Kartu hero: satu angka utama berwarna merek, paling besar di layar.
+class _KartuHero extends StatelessWidget {
+  const _KartuHero({
+    required this.ikon,
+    required this.label,
+    required this.angka,
+    required this.keterangan,
+    required this.onTap,
+    required this.progres,
+  });
+
+  final IconData ikon;
+  final String label;
+  final String angka;
+  final String keterangan;
+  final VoidCallback onTap;
+  final double progres;
+
+  @override
+  Widget build(BuildContext context) {
+    final warna = context.warna;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: warna.brand,
+        clipBehavior: Clip.antiAlias,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.xl)),
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.s5),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(ikon, color: warna.onBrand, size: AppSize.icon),
+                    const SizedBox(width: AppSpacing.s2),
+                    Expanded(
+                      child: Text(label, style: context.teks.bodyStrong.copyWith(color: warna.onBrand)),
+                    ),
+                    Icon(Icons.chevron_right_rounded, color: warna.onBrand, size: AppSize.icon),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.s3),
+                Text(angka, style: context.teks.hero.copyWith(color: warna.onBrand)),
+                Text(keterangan, style: context.teks.caption.copyWith(color: warna.onBrand)),
+                const SizedBox(height: AppSpacing.s4),
+                ExcludeSemantics(
+                  child: LinearProgressIndicator(
+                    value: progres,
+                    minHeight: AppSize.progress,
+                    color: warna.onBrand,
+                    backgroundColor: warna.onBrand.withValues(alpha: 0.25),
+                    borderRadius: const BorderRadius.all(AppRadius.pill),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
 
 class _KartuRingkasan extends StatelessWidget {
   const _KartuRingkasan({

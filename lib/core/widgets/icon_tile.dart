@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_spacing.dart';
 
-/// Kotak kecil berisi ikon berwarna di depan kartu/baris (ringkasan, perhatian, pengaturan).
+/// Lingkaran kecil berisi ikon berwarna di depan kartu/baris (ringkasan, perhatian, pengaturan).
 /// Dekoratif: arti sudah ada di teks sebelahnya, jadi dikeluarkan dari semantik.
 class IconTile extends StatelessWidget {
   const IconTile({super.key, required this.icon, required this.color, required this.background});
@@ -21,7 +21,7 @@ class IconTile extends StatelessWidget {
       child: Container(
         width: AppSize.iconTile,
         height: AppSize.iconTile,
-        decoration: BoxDecoration(color: background, borderRadius: const BorderRadius.all(AppRadius.md)),
+        decoration: BoxDecoration(color: background, shape: BoxShape.circle),
         child: Icon(icon, color: color, size: AppSize.iconTileGlyph),
       ),
     );

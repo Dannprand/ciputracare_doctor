@@ -11,6 +11,7 @@ class AppText {
 
   AppText._(AppColors c)
     : display = _sans(24, 30, FontWeight.w700, c.ink, ls: -0.48),
+      hero = _sans(40, 44, FontWeight.w700, c.ink, ls: -0.8),
       titleLg = _sans(22, 28, FontWeight.w700, c.ink, ls: -0.22),
       title = _sans(15, 21, FontWeight.w700, c.ink),
       section = _sans(13, 18, FontWeight.w700, c.ink),
@@ -47,6 +48,9 @@ class AppText {
 
   /// Sapaan beranda.
   final TextStyle display;
+
+  /// Angka utama di kartu hero (satu per layar).
+  final TextStyle hero;
 
   /// Judul halaman di header biru.
   final TextStyle titleLg;

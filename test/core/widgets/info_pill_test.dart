@@ -24,7 +24,7 @@ void main() {
     expect(find.byType(Icon), findsNothing);
   });
 
-  testWidgets('PageHeader menampilkan info sebagai pil', (tester) async {
+  testWidgets('PageHeader menampilkan info sebagai teks berikon (bukan pil)', (tester) async {
     await pumpThemed(
       tester,
       const PageHeader(
@@ -32,7 +32,9 @@ void main() {
         info: [(icon: Icons.calendar_today_outlined, teks: 'Rabu, 28 Okt'), (icon: Icons.schedule, teks: 'Shift pagi')],
       ),
     );
-    expect(find.byType(InfoPill), findsNWidgets(2));
+    expect(find.byType(InfoPill), findsNothing);
+    expect(find.text('Shift pagi'), findsOneWidget);
+    expect(find.byIcon(Icons.schedule), findsOneWidget);
     expect(find.text('Rabu, 28 Okt'), findsOneWidget);
   });
 }

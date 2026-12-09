@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text.dart';
-import 'info_pill.dart';
 
 /// Satu keterangan berikon di bawah judul header, mis. tanggal atau shift.
 typedef HeaderInfo = ({IconData icon, String teks});
@@ -78,7 +77,7 @@ class PageHeader extends StatelessWidget {
               const SizedBox(height: AppSpacing.s3),
               Semantics(
                 header: true,
-                child: Text(title, style: context.teks.titleLg, maxLines: 2, overflow: TextOverflow.ellipsis),
+                child: Text(title, style: context.teks.display, maxLines: 2, overflow: TextOverflow.ellipsis),
               ),
               if (subtitle != null) ...[
                 const SizedBox(height: AppSpacing.s05),
@@ -87,9 +86,9 @@ class PageHeader extends StatelessWidget {
               if (info.isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.s3),
                 Wrap(
-                  spacing: AppSpacing.s2,
-                  runSpacing: AppSpacing.s2,
-                  children: [for (final i in info) InfoPill(icon: i.icon, teks: i.teks)],
+                  spacing: AppSpacing.s4,
+                  runSpacing: AppSpacing.s1,
+                  children: [for (final i in info) _Keterangan(icon: i.icon, teks: i.teks)],
                 ),
               ],
             ],
@@ -123,8 +122,12 @@ class _BellButton extends StatelessWidget {
               child: IconButton(
                 onPressed: onPressed,
                 tooltip: label,
-                style: IconButton.styleFrom(backgroundColor: c.brandSoft, foregroundColor: c.brand),
-                icon: Icon(Icons.notifications_none, color: c.brand, size: AppSize.icon),
+                style: IconButton.styleFrom(
+                  backgroundColor: c.surfaceRaised,
+                  foregroundColor: c.ink,
+                  side: BorderSide(color: c.line),
+                ),
+                icon: Icon(Icons.notifications_none, color: c.ink, size: AppSize.icon),
               ),
             ),
             if (count > 0)
@@ -150,6 +153,27 @@ class _BellButton extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Keterangan di bawah judul: ikon kecil + teks redup, tanpa latar. Dibaca sekilas, bukan tombol.
+class _Keterangan extends StatelessWidget {
+  const _Keterangan({required this.icon, required this.teks});
+
+  final IconData icon;
+  final String teks;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.warna;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: AppSize.iconSm, color: c.inkMuted),
+        const SizedBox(width: AppSpacing.s1 + AppSpacing.s05),
+        Flexible(child: Text(teks, style: context.teks.caption, maxLines: 1, overflow: TextOverflow.ellipsis)),
+      ],
     );
   }
 }
