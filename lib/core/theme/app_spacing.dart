@@ -34,8 +34,7 @@ class AppSize {
   static const pinKeyHeight = 64.0; // tombol angka bulat
   static const tabBar = 64.0; // tinggi tab bar bawah
   static const tabIcon = 22.0; // ikon di tab bar
-  static const tabIndicator = 3.0; // tebal garis penanda tab aktif
-  static const tabIndicatorWidth = 24.0; // lebar garis penanda tab aktif
+  static const tabBubble = 36.0; // lingkaran ikon tab aktif
   static const iconTile = 36.0; // kotak ikon di kartu ringkasan / baris perhatian
   static const iconTileGlyph = 20.0; // ikon di dalam iconTile
   static const avatar = 40.0; // inisial di daftar

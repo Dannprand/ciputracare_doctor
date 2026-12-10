@@ -55,8 +55,9 @@ class PasienPage extends ConsumerWidget {
           Expanded(
             child: NestedScrollView(
               headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                SliverToBoxAdapter(child: _RingkasanPasien(h)),
-                SliverToBoxAdapter(child: PatientHeader(header: h)),
+                SliverToBoxAdapter(
+                  child: PatientHeader(header: h, identitas: _Identitas(h)),
+                ),
               ],
               body: TabBarView(
                 children: [
@@ -94,72 +95,49 @@ String jenisKelaminLengkap(String jk) => switch (jk.trim().toUpperCase()) {
   _ => jk,
 };
 
-/// Nama + "Bed 2 · 36 tahun · Laki-laki" + badge No. RM (huruf mono).
-class _RingkasanPasien extends StatelessWidget {
-  const _RingkasanPasien(this.h);
+/// Nama lengkap (tidak dipotong) + bed, umur, jenis kelamin, No. RM.
+class _Identitas extends StatelessWidget {
+  const _Identitas(this.h);
 
   final HeaderPasien h;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s3),
-      child: SurfaceCard(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    final warna = context.warna.onBrand;
+    final teks = context.teks.body.copyWith(color: warna);
+    final kuat = context.teks.bodyStrong.copyWith(color: warna);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(h.nama, style: context.teks.display.copyWith(color: warna)),
+        const SizedBox(height: AppSpacing.s1),
+        Wrap(
+          spacing: AppSpacing.s3,
+          runSpacing: AppSpacing.s1,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text('Nama pasien', style: context.teks.small),
-            const SizedBox(height: AppSpacing.s05),
-            Text(h.nama, style: context.teks.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-            const SizedBox(height: AppSpacing.s3),
-            Wrap(
-              spacing: AppSpacing.s2,
-              runSpacing: AppSpacing.s2,
-              children: [
-                InfoPill(icon: Icons.bed_outlined, teks: h.bed, netral: true),
-                InfoPill(icon: Icons.cake_outlined, teks: umurLengkap(h.umur), netral: true),
-                InfoPill(icon: Icons.person_outline_rounded, teks: jenisKelaminLengkap(h.jk), netral: true),
-                _BadgeRm(h.noRm),
-              ],
+            Text(h.bed, style: kuat),
+            Text(umurLengkap(h.umur), style: teks),
+            Text(jenisKelaminLengkap(h.jk), style: teks),
+            Semantics(
+              label: 'Nomor rekam medis ${h.noRm}',
+              excludeSemantics: true,
+              child: Text.rich(
+                TextSpan(
+                  style: teks,
+                  children: [
+                    const TextSpan(text: 'RM '),
+                    TextSpan(
+                      text: h.noRm,
+                      style: context.teks.data.copyWith(color: warna),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// "RM 00-03-17-42" di kotak abu; nomor dengan huruf mono sekecil teks `small`.
-class _BadgeRm extends StatelessWidget {
-  const _BadgeRm(this.noRm);
-
-  final String noRm;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: 'Nomor rekam medis $noRm',
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1 + AppSpacing.s05, vertical: AppSpacing.s05),
-        decoration: BoxDecoration(color: context.warna.surfaceSunken, borderRadius: BorderRadius.all(AppRadius.sm)),
-        child: Text.rich(
-          TextSpan(
-            style: context.teks.small,
-            children: [
-              const TextSpan(text: 'RM '),
-              TextSpan(
-                text: noRm,
-                style: context.teks.small.copyWith(
-                  fontFamily: context.teks.data.fontFamily,
-                  color: context.warna.ink,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      ],
     );
   }
 }

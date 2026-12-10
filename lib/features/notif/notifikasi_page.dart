@@ -47,6 +47,11 @@ class _NotifikasiPageState extends ConsumerState<NotifikasiPage> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s6),
               children: [
+                _RingkasanBelumDibaca(
+                  jumlah: belum,
+                  onTandaiSemua: () => ref.read(notifDibacaProvider.notifier).tandai(semua.map((n) => n.id)),
+                ),
+                const SizedBox(height: AppSpacing.s3),
                 Wrap(
                   spacing: AppSpacing.s2,
                   children: [
@@ -62,12 +67,9 @@ class _NotifikasiPageState extends ConsumerState<NotifikasiPage> {
                       ),
                   ],
                 ),
+                const SizedBox(height: AppSpacing.s6),
+                const SectionTitle('Terbaru'),
                 const SizedBox(height: AppSpacing.s3),
-                _RingkasanBelumDibaca(
-                  jumlah: belum,
-                  onTandaiSemua: () => ref.read(notifDibacaProvider.notifier).tandai(semua.map((n) => n.id)),
-                ),
-                const SizedBox(height: AppSpacing.s4),
                 if (tampil.isEmpty)
                   const EmptyState(icon: Icons.notifications_none, title: 'Tidak ada notifikasi')
                 else
@@ -99,17 +101,15 @@ class _RingkasanBelumDibaca extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final warna = context.warna;
-    return SurfaceCard(
-      tone: CardTone.info,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s2),
+    return HeroSurface(
       child: Row(
         children: [
-          IconTile(icon: Icons.notifications_active_outlined, color: warna.brand, background: warna.surfaceRaised),
+          Icon(Icons.notifications_active_outlined, color: warna.onBrand, size: AppSize.icon),
           const SizedBox(width: AppSpacing.s3),
           Expanded(
             child: Text(
               jumlah == 0 ? 'Semua sudah dibaca' : '$jumlah notifikasi belum dibaca',
-              style: context.teks.bodyStrong,
+              style: context.teks.titleLg.copyWith(color: warna.onBrand),
             ),
           ),
           if (jumlah > 0)
@@ -117,15 +117,12 @@ class _RingkasanBelumDibaca extends StatelessWidget {
               tooltip: 'Tandai semua dibaca',
               onPressed: onTandaiSemua,
               icon: const Icon(Icons.done_all_rounded),
-              color: warna.brand,
+              color: warna.onBrand,
               constraints: const BoxConstraints.tightFor(width: AppSpacing.minTouch, height: AppSpacing.minTouch),
               padding: EdgeInsets.zero,
             )
           else
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.s2),
-              child: Icon(Icons.check_circle_outline_rounded, color: warna.success, size: AppSize.icon),
-            ),
+            Icon(Icons.check_circle_outline_rounded, color: warna.onBrand, size: AppSize.icon),
         ],
       ),
     );
@@ -156,6 +153,7 @@ class _BarisNotif extends StatelessWidget {
     return SurfaceCard(
       tone: belumDibaca ? CardTone.info : CardTone.plain,
       onTap: onTap,
+      padding: const EdgeInsets.all(AppSpacing.s3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -178,16 +176,17 @@ class _BarisNotif extends StatelessWidget {
                   ],
                 ),
                 Text(n.isi, style: context.teks.caption),
+                // Di bawah isi agar judul mendapat lebar penuh.
+                if (belumDibaca) ...[
+                  const SizedBox(height: AppSpacing.s2),
+                  Semantics(
+                    label: 'Belum dibaca',
+                    child: const ExcludeSemantics(child: StatusChip('Baru', tone: ChipTone.danger, filled: true)),
+                  ),
+                ],
               ],
             ),
           ),
-          if (belumDibaca) ...[
-            const SizedBox(width: AppSpacing.s2),
-            Semantics(
-              label: 'Belum dibaca',
-              child: const ExcludeSemantics(child: StatusChip('BARU', tone: ChipTone.danger, filled: true)),
-            ),
-          ],
         ],
       ),
     );

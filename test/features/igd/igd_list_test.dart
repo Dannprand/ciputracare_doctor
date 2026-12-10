@@ -73,8 +73,6 @@ void main() {
     expect(find.text('Kevin Hartono'), findsNothing);
     final urutan = tester.widgetList<PasienCard>(find.byType(PasienCard)).map((c) => c.pasien.nama).toList();
     expect(urutan, ['Siti Rahmawati', 'Hendra Kusuma', 'Agus Pratama']);
-
-    await tester.tap(find.byTooltip('Filter aktif: Pasien saya'));
     await settle(tester);
     await tester.tap(find.text('Semua IGD'));
     await settle(tester);

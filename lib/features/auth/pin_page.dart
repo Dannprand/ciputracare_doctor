@@ -117,14 +117,12 @@ class _PinPageState extends ConsumerState<PinPage> {
 
     return LoginLayout(
       denganLogo: false,
-      header: const IlustrasiDokter(ukuran: 96),
+      judul: judul,
+      keterangan: subjudul,
+      header: const IlustrasiDokter(ukuran: 72),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Semantics(header: true, child: Text(judul, style: context.teks.display)),
-          const SizedBox(height: AppSpacing.s2),
-          Text(subjudul, style: context.teks.caption, textAlign: TextAlign.center),
-          const SizedBox(height: AppSpacing.s5),
           PinDots(panjang: _panjang, terisi: _pin.length, galat: _galat != null),
           const SizedBox(height: AppSpacing.s3),
           SizedBox(

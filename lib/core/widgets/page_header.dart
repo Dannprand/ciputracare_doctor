@@ -75,10 +75,7 @@ class PageHeader extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.s3),
-              Semantics(
-                header: true,
-                child: Text(title, style: context.teks.display, maxLines: 2, overflow: TextOverflow.ellipsis),
-              ),
+              Semantics(header: true, child: Text(title, style: context.teks.display)),
               if (subtitle != null) ...[
                 const SizedBox(height: AppSpacing.s05),
                 Text(subtitle!, style: context.teks.caption),
@@ -172,7 +169,7 @@ class _Keterangan extends StatelessWidget {
       children: [
         Icon(icon, size: AppSize.iconSm, color: c.inkMuted),
         const SizedBox(width: AppSpacing.s1 + AppSpacing.s05),
-        Flexible(child: Text(teks, style: context.teks.caption, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        Flexible(child: Text(teks, style: context.teks.caption)),
       ],
     );
   }

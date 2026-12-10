@@ -90,7 +90,7 @@ class _Tombol extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: context.warna.surfaceSunken,
+      color: context.warna.brandSoft,
       shape: const CircleBorder(),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -99,7 +99,7 @@ class _Tombol extends StatelessWidget {
           width: AppSize.pinKeyWidth,
           height: AppSize.pinKeyHeight,
           child: Center(
-            child: Text(label, style: context.teks.display.copyWith(fontWeight: FontWeight.w600)),
+            child: Text(label, style: context.teks.display.copyWith(color: context.warna.brand)),
           ),
         ),
       ),

@@ -48,12 +48,8 @@ class _KajianDetailPageState extends ConsumerState<KajianDetailPage> {
       backgroundColor: context.warna.canvas,
       appBar: DetailAppBar(
         title: _bagian.judul,
-        subtitle: Text(
-          ['Kajian awal ${_bagian.nomor}/$total', ?nama].join(' · '),
-          style: context.teks.caption,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
+        tambahan: DetailAppBar.duaBaris(context),
+        subtitle: Text(['Kajian awal ${_bagian.nomor}/$total', ?nama].join(' · '), style: context.teks.caption),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(AppSpacing.s3),
           child: _Progres(aktif: _bagian.index, total: total),

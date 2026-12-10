@@ -63,7 +63,7 @@ class _Item extends StatelessWidget {
                   child: Text(
                     segmen.label,
                     style: context.teks.bodyStrong.copyWith(color: fg),
-                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
                   ),
                 ),
                 if (count != null) ...[

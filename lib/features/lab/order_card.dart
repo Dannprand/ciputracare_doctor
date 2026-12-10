@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
+import '../../core/widgets/icon_tile.dart';
 import '../../core/widgets/status_chip.dart';
 import '../../core/widgets/surface_card.dart';
 import '../../data/models/lab.dart';
@@ -26,22 +27,36 @@ class OrderCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: Text(o.judul, style: context.teks.bodyStrong)),
-              const SizedBox(width: AppSpacing.s2),
-              Text(
-                o.status,
-                style: context.teks.caption.copyWith(
-                  color: warnaStatusOrder(o, context.warna),
-                  fontWeight: FontWeight.w700,
+              IconTile(
+                icon: Icons.science_outlined,
+                color: o.selesai ? context.warna.success : context.warna.brand,
+                background: o.selesai ? context.warna.successSoft : context.warna.brandSoft,
+              ),
+              const SizedBox(width: AppSpacing.s3),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(o.judul, style: context.teks.bodyStrong),
+                    Text(
+                      o.status,
+                      style: context.teks.caption.copyWith(
+                        color: warnaStatusOrder(o, context.warna),
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.s1),
+                    Wrap(
+                      spacing: AppSpacing.s2,
+                      runSpacing: AppSpacing.s1,
+                      children: [
+                        Text(o.noTrx, style: context.teks.data.copyWith(color: context.warna.inkMuted)),
+                        if (o.cito) const StatusChip('CITO', tone: ChipTone.danger),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.s1),
-          Row(
-            children: [
-              Text(o.noTrx, style: context.teks.data.copyWith(color: context.warna.inkMuted)),
-              if (o.cito) ...[const SizedBox(width: AppSpacing.s2), const StatusChip('CITO', tone: ChipTone.danger)],
             ],
           ),
           const SizedBox(height: AppSpacing.s3),

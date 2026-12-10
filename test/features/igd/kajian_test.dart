@@ -73,14 +73,16 @@ void main() {
       find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'Triage level 3, Urgen'),
       findsOneWidget,
     );
+    // Kelima level terlihat utuh sekaligus, tanpa geser.
     expect(
-      find.byWidgetPredicate((w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal),
-      findsOneWidget,
+      find.ancestor(
+        of: find.text('3 Urgen'),
+        matching: find.byWidgetPredicate((w) => w is SingleChildScrollView && w.scrollDirection == Axis.horizontal),
+      ),
+      findsNothing,
     );
-    for (final label in ['Resusitasi', 'Emergensi', 'Urgen', 'Semi-urgen', 'Tidak urgen']) {
-      final text = tester.widget<Text>(find.text(label));
-      expect(text.maxLines, 1, reason: label);
-      expect(text.softWrap, isFalse, reason: label);
+    for (final label in ['1 Resusitasi', '2 Emergensi', '3 Urgen', '4 Semi-urgen', '5 Tidak urgen']) {
+      expect(find.text(label), findsOneWidget, reason: label);
     }
     expect(find.text('6 dari 6 bagian'), findsOneWidget);
     for (final b in BagianKajian.values) {

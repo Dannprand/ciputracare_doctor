@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -38,10 +38,7 @@ class _LabPageState extends ConsumerState<LabPage> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TabPageHeader(
-            title: 'Hasil lab masuk',
-            subtitle: 'Pasien IGD Anda · diperbarui ${formatJam(_diperbarui)}',
-          ),
+          TabPageHeader(title: 'Hasil lab masuk', subtitle: 'Pasien IGD Anda · diperbarui ${formatJam(_diperbarui)}'),
           Expanded(
             child: AsyncBody(
               value: masuk,
@@ -67,8 +64,16 @@ class _LabPageState extends ConsumerState<LabPage> {
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s6),
       children: [
+        HeroCard(
+          ikon: Icons.science_outlined,
+          label: 'Perlu ditinjau',
+          angka: '${semua.where((m) => m.perluPerhatian).length}',
+          keterangan: 'dari ${semua.length} hasil lab masuk',
+          progres: semua.isEmpty ? 0 : semua.where((m) => m.perluPerhatian).length / semua.length,
+        ),
+        const SizedBox(height: AppSpacing.s3),
         Wrap(
           spacing: AppSpacing.s2,
           runSpacing: AppSpacing.s2,
@@ -82,7 +87,9 @@ class _LabPageState extends ConsumerState<LabPage> {
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.s4),
+        const SizedBox(height: AppSpacing.s6),
+        const SectionTitle('Hasil terbaru'),
+        const SizedBox(height: AppSpacing.s3),
         if (tampil.isEmpty)
           const EmptyState(icon: Icons.science_outlined, title: 'Tidak ada hasil lab')
         else
@@ -121,6 +128,7 @@ class _KartuMasuk extends StatelessWidget {
       onTap: onTap,
       tone: kritisBaru ? CardTone.danger : CardTone.plain,
       tegas: kritisBaru,
+      padding: const EdgeInsets.all(AppSpacing.s3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -156,6 +164,8 @@ class _KartuMasuk extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(width: AppSpacing.s2),
+          Icon(Icons.chevron_right_rounded, color: warna.inkMuted, size: AppSize.iconSm),
         ],
       ),
     );

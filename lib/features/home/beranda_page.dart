@@ -83,7 +83,7 @@ class _Isi extends StatelessWidget {
     final totalLab = r.labSelesai + r.labDiproses;
     final warna = context.warna;
 
-    final saya = _KartuHero(
+    final saya = HeroCard(
       ikon: Icons.people_alt_outlined,
       label: 'Pasien saya',
       angka: '${r.pasienSaya}',
@@ -158,7 +158,11 @@ class _Isi extends StatelessWidget {
               ),
               const SizedBox(width: AppSpacing.s3),
               Expanded(
-                child: _AksesCepat(ikon: Icons.science_outlined, label: 'Hasil lab', onTap: () => context.go(Routes.lab)),
+                child: _AksesCepat(
+                  ikon: Icons.science_outlined,
+                  label: 'Hasil lab',
+                  onTap: () => context.go(Routes.lab),
+                ),
               ),
               const SizedBox(width: AppSpacing.s3),
               Expanded(
@@ -233,74 +237,6 @@ class _AksesCepat extends StatelessWidget {
   }
 }
 
-/// Kartu hero: satu angka utama berwarna merek, paling besar di layar.
-class _KartuHero extends StatelessWidget {
-  const _KartuHero({
-    required this.ikon,
-    required this.label,
-    required this.angka,
-    required this.keterangan,
-    required this.onTap,
-    required this.progres,
-  });
-
-  final IconData ikon;
-  final String label;
-  final String angka;
-  final String keterangan;
-  final VoidCallback onTap;
-  final double progres;
-
-  @override
-  Widget build(BuildContext context) {
-    final warna = context.warna;
-    return Semantics(
-      button: true,
-      child: Material(
-        color: warna.brand,
-        clipBehavior: Clip.antiAlias,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.xl)),
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.s5),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(ikon, color: warna.onBrand, size: AppSize.icon),
-                    const SizedBox(width: AppSpacing.s2),
-                    Expanded(
-                      child: Text(label, style: context.teks.bodyStrong.copyWith(color: warna.onBrand)),
-                    ),
-                    Icon(Icons.chevron_right_rounded, color: warna.onBrand, size: AppSize.icon),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.s3),
-                Text(angka, style: context.teks.hero.copyWith(color: warna.onBrand)),
-                Text(keterangan, style: context.teks.caption.copyWith(color: warna.onBrand)),
-                const SizedBox(height: AppSpacing.s4),
-                ExcludeSemantics(
-                  child: LinearProgressIndicator(
-                    value: progres,
-                    minHeight: AppSize.progress,
-                    color: warna.onBrand,
-                    backgroundColor: warna.onBrand.withValues(alpha: 0.25),
-                    borderRadius: const BorderRadius.all(AppRadius.pill),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-
-
 class _KartuRingkasan extends StatelessWidget {
   const _KartuRingkasan({
     required this.ikon,
@@ -335,15 +271,13 @@ class _KartuRingkasan extends StatelessWidget {
             children: [
               IconTile(icon: ikon, color: aksen, background: latar),
               const SizedBox(width: AppSpacing.s2),
-              Expanded(
-                child: Text(label, style: context.teks.bodyStrong, maxLines: 1, overflow: TextOverflow.ellipsis),
-              ),
+              Expanded(child: Text(label, style: context.teks.bodyStrong)),
               Icon(Icons.chevron_right_rounded, color: warna.inkMuted, size: AppSize.iconSm),
             ],
           ),
           const SizedBox(height: AppSpacing.s2),
           Text(angka, style: context.teks.titleLg),
-          Text(keterangan, style: context.teks.small, maxLines: 2, overflow: TextOverflow.ellipsis),
+          Text(keterangan, style: context.teks.small),
           const Spacer(),
           const SizedBox(height: AppSpacing.s2),
           if (progres != null)

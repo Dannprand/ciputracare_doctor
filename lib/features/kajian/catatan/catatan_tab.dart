@@ -74,13 +74,13 @@ class _CatatanTabState extends ConsumerState<CatatanTab> {
                       FilterPill(label: j.label, count: jumlah[j]!, selected: _filter == j, onTap: () => _pilih(j)),
                 ],
               ),
-              const SizedBox(height: AppSpacing.s3),
-              Text(
-                [
+              const SizedBox(height: AppSpacing.s5),
+              SectionTitle(
+                'Catatan perkembangan',
+                trailing: [
                   '${semua.length} catatan',
                   belum == 0 ? 'semua terverifikasi' : '$belum belum diverifikasi',
                 ].join(' · '),
-                style: context.teks.caption,
               ),
               const SizedBox(height: AppSpacing.s3),
               if (tampil.isEmpty)
@@ -122,19 +122,33 @@ class KartuCppt extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              IconTile(
+                icon: switch (JenisPpa.dari(c)) {
+                  JenisPpa.dokter => Icons.medical_services_outlined,
+                  JenisPpa.perawat => Icons.health_and_safety_outlined,
+                  JenisPpa.lainnya => Icons.person_outline_rounded,
+                },
+                color: context.warna.brand,
+                background: context.warna.brandSoft,
+              ),
+              const SizedBox(width: AppSpacing.s3),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(c.ppa, style: context.teks.bodyStrong),
                     Text(c.waktu, style: context.teks.small),
+                    const SizedBox(height: AppSpacing.s2),
+                    c.terverifikasi
+                        ? const StatusChip('Terverifikasi', tone: ChipTone.success, icon: Icons.check)
+                        : const StatusChip(
+                            'Belum diverifikasi',
+                            tone: ChipTone.warn,
+                            icon: Icons.warning_amber_rounded,
+                          ),
                   ],
                 ),
               ),
-              const SizedBox(width: AppSpacing.s2),
-              c.terverifikasi
-                  ? const StatusChip('Terverifikasi', tone: ChipTone.success, icon: Icons.check)
-                  : const StatusChip('Belum diverifikasi', tone: ChipTone.warn, icon: Icons.warning_amber_rounded),
             ],
           ),
           const Padding(
@@ -151,13 +165,10 @@ class KartuCppt extends StatelessWidget {
                     width: AppSize.iconTileGlyph + AppSpacing.s1,
                     height: AppSize.iconTileGlyph + AppSpacing.s1,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: context.warna.surfaceSunken,
-                      borderRadius: const BorderRadius.all(AppRadius.sm),
-                    ),
+                    decoration: BoxDecoration(color: context.warna.brandSoft, shape: BoxShape.circle),
                     child: Text(
                       huruf,
-                      style: context.teks.small.copyWith(fontWeight: FontWeight.w700, color: context.warna.ink),
+                      style: context.teks.small.copyWith(fontWeight: FontWeight.w700, color: context.warna.brand),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.s3),

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -62,21 +62,32 @@ class _IgdListPageState extends ConsumerState<IgdListPage> {
     final kueri = _cari.text.trim();
     final tampil = saringPasien(semua, hanyaSaya: _hanyaSaya, kueri: kueri);
 
+    final saya = saringPasien(semua, hanyaSaya: true, kueri: '').length;
+    final jumlah = _hanyaSaya ? saya : semua.length;
+
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s6),
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: _KolomCari(controller: _cari, onChanged: () => setState(() {})),
-            ),
-            const SizedBox(width: AppSpacing.s2),
-            _FilterPasienButton(hanyaSaya: _hanyaSaya, onSelected: (nilai) => setState(() => _hanyaSaya = nilai)),
-          ],
+        SegmentedTabs(
+          segmen: const [(label: 'Pasien saya', count: null), (label: 'Semua IGD', count: null)],
+          selected: _hanyaSaya ? 0 : 1,
+          onChanged: (i) => setState(() => _hanyaSaya = i == 0),
         ),
-        const SizedBox(height: AppSpacing.s4),
+        const SizedBox(height: AppSpacing.s3),
+        HeroCard(
+          ikon: Icons.people_alt_outlined,
+          label: _hanyaSaya ? 'Ditangani Anda' : 'Seluruh IGD',
+          angka: '$jumlah',
+          keterangan: 'dari ${semua.length} pasien IGD',
+          progres: semua.isEmpty ? 0 : jumlah / semua.length,
+        ),
+        const SizedBox(height: AppSpacing.s3),
+        _KolomCari(controller: _cari, onChanged: () => setState(() {})),
+        const SizedBox(height: AppSpacing.s6),
+        const SectionTitle('Daftar pasien', trailing: 'urut triage'),
+        const SizedBox(height: AppSpacing.s3),
         if (tampil.isEmpty)
           EmptyState(
             icon: kueri.isEmpty ? Icons.bed_outlined : Icons.search_off,
@@ -94,74 +105,6 @@ class _IgdListPageState extends ConsumerState<IgdListPage> {
   }
 }
 
-class _FilterPasienButton extends StatelessWidget {
-  const _FilterPasienButton({required this.hanyaSaya, required this.onSelected});
-
-  final bool hanyaSaya;
-  final ValueChanged<bool> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final warna = context.warna;
-    return Container(
-      decoration: BoxDecoration(
-        color: hanyaSaya ? warna.brandSoft : warna.surfaceRaised,
-        border: Border.all(color: hanyaSaya ? warna.brandPastel : warna.line),
-        borderRadius: const BorderRadius.all(AppRadius.pill),
-      ),
-      child: SizedBox.square(
-        dimension: AppSpacing.minTouch + AppSpacing.s2,
-        child: PopupMenuButton<bool>(
-          tooltip: hanyaSaya ? 'Filter aktif: Pasien saya' : 'Filter pasien',
-          initialValue: hanyaSaya,
-          onSelected: onSelected,
-          color: warna.surfaceRaised,
-          surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: const BorderRadius.all(AppRadius.md),
-            side: BorderSide(color: warna.line),
-          ),
-          padding: EdgeInsets.zero,
-          icon: Badge(
-            isLabelVisible: hanyaSaya,
-            smallSize: AppSize.dot,
-            backgroundColor: warna.brand,
-            child: Icon(Icons.filter_list_rounded, color: hanyaSaya ? warna.brandStrong : warna.inkMuted),
-          ),
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              value: true,
-              child: _PilihanFilter(ikon: Icons.person_outline_rounded, label: 'Pasien saya', selected: hanyaSaya),
-            ),
-            PopupMenuItem(
-              value: false,
-              child: _PilihanFilter(ikon: Icons.groups_2_outlined, label: 'Semua IGD', selected: !hanyaSaya),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PilihanFilter extends StatelessWidget {
-  const _PilihanFilter({required this.ikon, required this.label, required this.selected});
-
-  final IconData ikon;
-  final String label;
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Icon(ikon, size: AppSize.iconSm, color: context.warna.inkMuted),
-      const SizedBox(width: AppSpacing.s2),
-      Expanded(child: Text(label, style: context.teks.body)),
-      if (selected) Icon(Icons.check_rounded, size: AppSize.iconSm, color: context.warna.brand),
-    ],
-  );
-}
-
 class _KolomCari extends StatelessWidget {
   const _KolomCari({required this.controller, required this.onChanged});
 
@@ -170,10 +113,7 @@ class _KolomCari extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = OutlineInputBorder(
-      borderRadius: const BorderRadius.all(AppRadius.pill),
-      borderSide: BorderSide(color: context.warna.line),
-    );
+    const border = OutlineInputBorder(borderRadius: BorderRadius.all(AppRadius.pill), borderSide: BorderSide.none);
     return TextField(
       controller: controller,
       onChanged: (_) => onChanged(),
@@ -181,8 +121,9 @@ class _KolomCari extends StatelessWidget {
       style: context.teks.body,
       decoration: InputDecoration(
         filled: true,
-        fillColor: context.warna.surfaceRaised,
+        fillColor: context.warna.surfaceSunken,
         hintText: 'Cari nama, No. RM, atau No. registrasi',
+        hintMaxLines: 2,
         prefixIcon: const Icon(Icons.search),
         suffixIcon: controller.text.isEmpty
             ? null

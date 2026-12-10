@@ -20,7 +20,7 @@ class AppShell extends StatelessWidget {
   );
 }
 
-/// Tab bar bawah: Beranda · IGD · CipCare · Lab · Profil. Tab aktif = garis navy di atas, ikon dan label navy.
+/// Tab bar bawah: Beranda · IGD · CipCare · Lab · Profil. Tab aktif = lingkaran navy + label tebal.
 class AppTabBar extends StatelessWidget {
   const AppTabBar({super.key, required this.selectedIndex, required this.onSelected});
   final int selectedIndex;
@@ -88,22 +88,21 @@ class _TabItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Penanda tab aktif: garis navy pendek di atas ikon (bukan lingkaran di belakangnya).
             AnimatedContainer(
               duration: AppMotion.kurangiGerak(context) ? Duration.zero : AppMotion.cepat,
               curve: AppMotion.masuk,
-              width: selected ? AppSize.tabIndicatorWidth : 0,
-              height: AppSize.tabIndicator,
-              decoration: BoxDecoration(color: c.brand, borderRadius: const BorderRadius.all(AppRadius.pill)),
+              width: AppSize.tabBubble,
+              height: AppSize.tabBubble,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: selected ? c.chromeStrong : Colors.transparent),
+              alignment: Alignment.center,
+              child: ikon,
             ),
-            const SizedBox(height: AppSpacing.s1),
-            SizedBox(height: AppSize.tabIcon + AppSpacing.s1, child: Center(child: ikon)),
             const SizedBox(height: AppSpacing.s05),
             Text(
               label,
               maxLines: 1,
               style: context.teks.small.copyWith(
-                color: selected ? c.brand : c.inkMuted,
+                color: selected ? c.ink : c.inkMuted,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),
@@ -123,11 +122,11 @@ class _IkonTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.warna;
-    return Icon(selected ? tab.$2 : tab.$1, size: AppSize.tabIcon, color: selected ? c.brand : c.inkMuted);
+    return Icon(selected ? tab.$2 : tab.$1, size: AppSize.tabIcon, color: selected ? c.onChrome : c.inkMuted);
   }
 }
 
-/// Logo CipCare: abu-abu saat tidak aktif, navy saat aktif (sama dengan ikon tab lain).
+/// Logo CipCare: berwarna samar saat tidak aktif, putih (negatif) di atas lingkaran navy saat aktif.
 class _LogoCipCare extends StatelessWidget {
   const _LogoCipCare({required this.selected});
 
@@ -138,12 +137,26 @@ class _LogoCipCare extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.warna;
-    return Image.asset(
-      'assets/images/logo_cipcare_outer.png',
-      width: _ukuran,
-      height: _ukuran,
-      fit: BoxFit.contain,
-      color: selected ? c.brand : c.inkMuted,
+    if (!selected) {
+      return Image.asset(
+        'assets/images/logo_cipcare_outer.png',
+        width: _ukuran,
+        height: _ukuran,
+        fit: BoxFit.contain,
+        color: c.inkMuted,
+      );
+    }
+    return ColorFiltered(
+      colorFilter: ColorFilter.mode(c.onChrome, BlendMode.srcIn),
+      child: ColorFiltered(
+        colorFilter: const ColorFilter.matrix(<double>[
+          0, 0, 0, 0, 255, //
+          0, 0, 0, 0, 255,
+          0, 0, 0, 0, 255,
+          0.5, 0.5, 0.5, 0, -80,
+        ]),
+        child: Image.asset('assets/images/logo_cipcare_bnw.png', width: _ukuran, height: _ukuran, fit: BoxFit.contain),
+      ),
     );
   }
 }

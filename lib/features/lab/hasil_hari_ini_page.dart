@@ -34,11 +34,10 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
       backgroundColor: context.warna.canvas,
       appBar: DetailAppBar(
         title: 'Hasil lab hari ini',
+        tambahan: DetailAppBar.duaBaris(context),
         subtitle: Text(
           [?h?.nama, ?h?.bed, if (selesai != null) '$selesai order selesai'].join(' · '),
           style: context.teks.caption,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
         ),
       ),
       body: AsyncBody(
@@ -73,8 +72,16 @@ class _HasilHariIniPageState extends ConsumerState<HasilHariIniPage> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
       children: [
+        HeroCard(
+          ikon: Icons.fact_check_outlined,
+          label: 'Di luar rujukan',
+          angka: '$luar',
+          keterangan: 'dari ${l.hasil.length} nilai hari ini',
+          progres: l.hasil.isEmpty ? 0 : luar / l.hasil.length,
+        ),
+        const SizedBox(height: AppSpacing.s3),
         SegmentedTabs(
-          segmen: [(label: 'Di luar rujukan', count: luar), (label: 'Semua', count: l.hasil.length)],
+          segmen: const [(label: 'Di luar rujukan', count: null), (label: 'Semua', count: null)],
           selected: _hanyaLuar ? 0 : 1,
           onChanged: (i) => setState(() => _hanyaLuar = i == 0),
         ),

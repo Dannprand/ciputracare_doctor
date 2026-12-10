@@ -8,6 +8,9 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/widgets/chat_bubble.dart';
+import '../../core/widgets/hero_card.dart';
+import '../../core/widgets/icon_tile.dart';
+import '../../core/widgets/section_title.dart';
 import '../../core/widgets/surface_card.dart';
 import 'chat_controller.dart';
 import 'widgets/cipcare_avatar.dart';
@@ -35,14 +38,16 @@ class CipCarePage extends ConsumerWidget {
                   AnimatedContainer(
                     duration: durasi,
                     curve: AppMotion.masuk,
-                    height: mulai ? _tinggiAvatarKecil : box.maxHeight * 0.5,
+                    height: mulai ? _tinggiAvatarKecil : box.maxHeight * 0.4,
                     width: double.infinity,
-                    child: CipCareAvatar(interaktif: !mulai),
+                    child: ref.watch(cipcareModelProvider)(!mulai),
                   ),
                   Expanded(
                     child: AnimatedSwitcher(
                       duration: AppMotion.cepat,
-                      child: mulai ? const _RuangObrolan(key: ValueKey('obrolan')) : const _PanelMulai(key: ValueKey('mulai')),
+                      child: mulai
+                          ? const _RuangObrolan(key: ValueKey('obrolan'))
+                          : const _PanelMulai(key: ValueKey('mulai')),
                     ),
                   ),
                 ],
@@ -58,26 +63,52 @@ class CipCarePage extends ConsumerWidget {
 class _PanelMulai extends ConsumerWidget {
   const _PanelMulai({super.key});
 
+  /// Urutan sama dengan [pilihanMulai].
+  static const _ikon = [
+    Icons.people_alt_outlined,
+    Icons.science_outlined,
+    Icons.menu_book_outlined,
+    Icons.chat_bubble_outline_rounded,
+  ];
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final c = context.warna;
     final t = context.teks;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s4),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s6),
       children: [
-        Text('Halo, Dok. Saya CipCare.', style: t.title, textAlign: TextAlign.center),
-        const SizedBox(height: AppSpacing.s05),
-        Text('Pilih salah satu untuk mulai.', style: t.caption, textAlign: TextAlign.center),
-        const SizedBox(height: AppSpacing.s4),
-        for (final p in pilihanMulai) ...[
+        HeroSurface(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Halo, Dok. Saya CipCare.', style: t.display.copyWith(color: c.onBrand)),
+              const SizedBox(height: AppSpacing.s1),
+              Text(
+                'Jawaban hanya untuk dibaca, tidak mengubah data Medinfras.',
+                style: t.caption.copyWith(color: c.onBrand),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.s6),
+        const SectionTitle('Mulai dari sini'),
+        const SizedBox(height: AppSpacing.s3),
+        for (final (i, p) in pilihanMulai.indexed) ...[
           SurfaceCard(
             onTap: () => ref.read(chatProvider.notifier).kirim(p.teks),
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: AppSpacing.minTouch - AppSpacing.s3 * 2 + AppSpacing.s3),
-              child: Align(alignment: Alignment.centerLeft, child: Text(p.label, style: t.bodyStrong)),
+            padding: const EdgeInsets.all(AppSpacing.s3),
+            child: Row(
+              children: [
+                IconTile(icon: _ikon[i % _ikon.length], color: c.brand, background: c.brandSoft),
+                const SizedBox(width: AppSpacing.s3),
+                Expanded(child: Text(p.label, style: t.bodyStrong)),
+                const SizedBox(width: AppSpacing.s2),
+                Icon(Icons.chevron_right_rounded, color: c.inkMuted, size: AppSize.iconSm),
+              ],
             ),
           ),
-          const SizedBox(height: AppSpacing.s2),
+          const SizedBox(height: AppSpacing.s3),
         ],
       ],
     );
@@ -141,7 +172,9 @@ class _RuangObrolanState extends ConsumerState<_RuangObrolan> {
         DecoratedBox(
           decoration: BoxDecoration(
             color: c.surfaceRaised,
-            border: Border(top: BorderSide(color: c.line, width: AppSize.strokeThin)),
+            border: Border(
+              top: BorderSide(color: c.line, width: AppSize.strokeThin),
+            ),
           ),
           child: SafeArea(
             top: false,
@@ -171,11 +204,18 @@ class _RuangObrolanState extends ConsumerState<_RuangObrolan> {
                       ),
                     ),
                   ),
-                  IconButton(
+                  const SizedBox(width: AppSpacing.s2),
+                  IconButton.filled(
                     onPressed: s.mengetik ? null : _kirim,
                     tooltip: 'Kirim pertanyaan',
                     constraints: const BoxConstraints(minWidth: AppSpacing.minTouch, minHeight: AppSpacing.minTouch),
-                    icon: Icon(Icons.arrow_upward_rounded, color: s.mengetik ? c.lineStrong : c.brand),
+                    style: IconButton.styleFrom(
+                      backgroundColor: c.brand,
+                      foregroundColor: c.onBrand,
+                      disabledBackgroundColor: c.surfaceSunken,
+                      disabledForegroundColor: c.lineStrong,
+                    ),
+                    icon: const Icon(Icons.arrow_upward_rounded),
                   ),
                 ],
               ),

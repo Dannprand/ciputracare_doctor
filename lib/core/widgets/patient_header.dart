@@ -6,17 +6,22 @@ import '../motion/app_motion.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text.dart';
+import 'hero_card.dart';
+import 'icon_tile.dart';
 import 'status_chip.dart';
 import 'surface_card.dart';
 import 'triage_tile.dart';
 import 'value_text.dart';
 
-/// Header pasien di semua tab halaman pasien: alergi, triage, EWS, ringkasan vital.
+/// Header pasien di semua tab halaman pasien, alergi (kartu merah), identitas + triage + EWS (kartu hero), ringkasan vital.
 /// Ringkas secara default; "Detail" membuka semua vital + jam datang + penjamin.
 class PatientHeader extends StatefulWidget {
-  const PatientHeader({super.key, required this.header, this.terbuka = false});
+  const PatientHeader({super.key, required this.header, this.identitas, this.terbuka = false});
 
   final HeaderPasien header;
+
+  /// Nama dan identitas pasien, tampil di kartu hero.
+  final Widget? identitas;
 
   /// Kondisi awal (untuk pratinjau/test).
   final bool terbuka;
@@ -37,34 +42,38 @@ class _PatientHeaderState extends State<PatientHeader> {
         if (vital.nilai[label] != null) (label, vital.nilai[label]!),
     ];
 
+    final alergi = h.alergi?.trim() ?? '';
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.s4, 0, AppSpacing.s4, AppSpacing.s3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SurfaceCard(
-            padding: const EdgeInsets.all(AppSpacing.s3),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text('Informasi tambahan', style: context.teks.bodyStrong),
-                const SizedBox(height: AppSpacing.s2),
-                _alergi(h.alergi),
-                if (h.triage != null || h.ews != null) ...[
-                  const SizedBox(height: AppSpacing.s2),
-                  Wrap(
-                    spacing: AppSpacing.s2,
-                    runSpacing: AppSpacing.s2,
-                    children: [
-                      if (h.triage case final triage?) StatusChip(triage, tone: triageTone(_angka(triage) ?? 5)),
-                      if (h.ews case final ews?) StatusChip('EWS $ews', tone: _toneEws(ews)),
-                    ],
-                  ),
+          if (alergi.isNotEmpty) ...[_alergi(alergi), const SizedBox(height: AppSpacing.s3)],
+          if (widget.identitas != null || h.triage != null || h.ews != null || alergi.isEmpty) ...[
+            HeroSurface(
+              padding: const EdgeInsets.all(AppSpacing.s4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ?widget.identitas,
+                  if (h.triage != null || h.ews != null || alergi.isEmpty) ...[
+                    if (widget.identitas != null) const SizedBox(height: AppSpacing.s3),
+                    Wrap(
+                      spacing: AppSpacing.s2,
+                      runSpacing: AppSpacing.s2,
+                      children: [
+                        if (h.triage case final triage?) StatusChip(triage, tone: triageTone(_angka(triage) ?? 5)),
+                        if (h.ews case final ews?) StatusChip('EWS $ews', tone: _toneEws(ews)),
+                        if (alergi.isEmpty) const StatusChip('Alergi tidak tercatat'),
+                      ],
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.s3),
+            const SizedBox(height: AppSpacing.s3),
+          ],
           SurfaceCard(
             padding: EdgeInsets.zero,
             child: Column(
@@ -84,22 +93,16 @@ class _PatientHeaderState extends State<PatientHeader> {
     );
   }
 
-  /// Alergi selalu di baris sendiri selebar kartu: teks panjang turun baris utuh, tidak dipotong.
-  Widget _alergi(String? alergi) {
-    final ada = alergi != null && alergi.trim().isNotEmpty;
-    if (!ada) return const Align(alignment: Alignment.centerLeft, child: StatusChip('Alergi tidak tercatat'));
+  /// Alergi di kartu paling atas: teks panjang turun baris utuh, tidak dipotong.
+  Widget _alergi(String alergi) {
     final c = context.warna;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s3, vertical: AppSpacing.s2),
-      decoration: BoxDecoration(color: c.dangerSoft, borderRadius: const BorderRadius.all(AppRadius.md)),
+    return SurfaceCard(
+      tone: CardTone.danger,
+      padding: const EdgeInsets.all(AppSpacing.s3),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.s05),
-            child: Icon(Icons.warning_amber_rounded, size: AppSize.iconSm, color: c.danger),
-          ),
-          const SizedBox(width: AppSpacing.s2),
+          IconTile(icon: Icons.warning_amber_rounded, color: c.danger, background: c.surfaceRaised),
+          const SizedBox(width: AppSpacing.s3),
           Expanded(
             child: Text(alergi, style: context.teks.bodyStrong.copyWith(color: c.danger)),
           ),
@@ -110,7 +113,7 @@ class _PatientHeaderState extends State<PatientHeader> {
 
   Widget _barisRingkas(String jam, List<(String, String)> abnormal) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s3, AppSpacing.s1, AppSpacing.s2, AppSpacing.s3),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s3, AppSpacing.s4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -170,7 +173,8 @@ class _PatientHeaderState extends State<PatientHeader> {
 
   Widget _detail(HeaderPasien h) {
     final entri = h.vital.nilai.entries.toList();
-    const kolom = 2;
+    // Huruf diperbesar: 2 kolom agar angka tidak terpecah.
+    final kolom = MediaQuery.textScalerOf(context).scale(1) > 1.15 ? 2 : 4;
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.s2, 0, AppSpacing.s2, AppSpacing.s3),
       child: Column(

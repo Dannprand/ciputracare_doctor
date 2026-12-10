@@ -22,7 +22,7 @@ class SectionTitle extends StatelessWidget {
           if (trailing != null) ...[
             const SizedBox(width: AppSpacing.s2),
             // Keterangan panjang dibungkus, tidak meluber.
-            Flexible(
+            Expanded(
               flex: 2,
               child: Text(trailing!, style: context.teks.caption, textAlign: TextAlign.end),
             ),

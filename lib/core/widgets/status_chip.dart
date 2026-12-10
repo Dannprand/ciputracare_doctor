@@ -55,7 +55,6 @@ class StatusChip extends StatelessWidget {
             child: Text(
               label,
               style: context.teks.small.copyWith(color: fg, fontWeight: FontWeight.w600),
-              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],

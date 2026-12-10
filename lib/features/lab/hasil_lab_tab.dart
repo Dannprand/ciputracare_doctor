@@ -72,7 +72,11 @@ class _HasilLabTabState extends ConsumerState<HasilLabTab> {
         ListCard(
           children: [
             ListCardItem(
-              leading: Icon(Icons.fact_check_outlined, color: context.warna.brand),
+              leading: IconTile(
+                icon: Icons.fact_check_outlined,
+                color: context.warna.brand,
+                background: context.warna.brandSoft,
+              ),
               title: 'Semua nilai hari ini',
               subtitle: '${l.hasil.length} nilai · $luar di luar rujukan',
               subtitleColor: luar > 0 ? context.warna.danger : null,
@@ -107,14 +111,11 @@ class _HasilLabTabState extends ConsumerState<HasilLabTab> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      Expanded(child: Text(p.pemeriksaan, style: context.teks.bodyStrong)),
-                      StatusChip(
-                        p.status,
-                        tone: p.status.toLowerCase().startsWith('selesai') ? ChipTone.success : ChipTone.warn,
-                      ),
-                    ],
+                  Text(p.pemeriksaan, style: context.teks.bodyStrong),
+                  const SizedBox(height: AppSpacing.s1),
+                  StatusChip(
+                    p.status,
+                    tone: p.status.toLowerCase().startsWith('selesai') ? ChipTone.success : ChipTone.warn,
                   ),
                   if (p.dipesan != null) Text('Dipesan ${p.dipesan}', style: context.teks.small),
                   if (p.hasil != null) ...[

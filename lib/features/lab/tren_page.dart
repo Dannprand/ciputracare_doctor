@@ -42,9 +42,8 @@ class _TrenPageState extends ConsumerState<TrenPage> {
       backgroundColor: context.warna.canvas,
       appBar: DetailAppBar(
         title: 'Tren hasil lab',
-        subtitle: nama == null
-            ? null
-            : Text(nama, style: context.teks.caption, maxLines: 1, overflow: TextOverflow.ellipsis),
+        tambahan: DetailAppBar.duaBaris(context),
+        subtitle: nama == null ? null : Text(nama, style: context.teks.caption),
       ),
       body: RefreshIndicator(
         onRefresh: () {
@@ -110,46 +109,43 @@ class _Isi extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = tren;
     final terakhir = t.titik.last;
-    final arah = t.rujukan.length == 2
-        ? (terakhir.nilai > t.rujukan[1]
-              ? ' ▲'
-              : terakhir.nilai < t.rujukan[0]
-              ? ' ▼'
-              : '')
-        : '';
+    final atas = t.rujukan.length == 2 && terakhir.nilai > t.rujukan[1];
+    final bawah = t.rujukan.length == 2 && terakhir.nilai < t.rujukan[0];
+    final diHero = context.warna.onBrand;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        HeroSurface(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${t.item} (${t.satuan})', style: context.teks.bodyStrong.copyWith(color: diHero)),
+              const SizedBox(height: AppSpacing.s2),
+              Text(
+                '${_angka(terakhir.nilai)}${atas ? ' ▲' : (bawah ? ' ▼' : '')}',
+                style: context.teks.hero.copyWith(color: diHero),
+              ),
+              Text(
+                [
+                  'Terakhir ${terakhir.waktu}',
+                  if (t.rujukan.length == 2) 'rujukan ${_angka(t.rujukan[0])}–${_angka(t.rujukan[1])}',
+                ].join(' · '),
+                style: context.teks.caption.copyWith(color: diHero),
+              ),
+              if (atas || bawah) ...[
+                const SizedBox(height: AppSpacing.s2),
+                StatusChip(atas ? 'Di atas rujukan' : 'Di bawah rujukan', tone: ChipTone.danger),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.s3),
         SurfaceCard(
-          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s3),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s3),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Turun baris bila tidak muat (huruf besar / layar sempit).
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: AppSpacing.s2,
-                children: [
-                  Text('${t.item} (${t.satuan})', style: context.teks.section),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: 'Terakhir ', style: context.teks.caption),
-                        TextSpan(
-                          text: '${_angka(terakhir.nilai)}$arah',
-                          style: context.teks.bodyStrong.copyWith(
-                            color: _luar(terakhir.nilai) ? context.warna.danger : context.warna.ink,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              if (t.rujukan.length == 2)
-                Text('Rujukan ${_angka(t.rujukan[0])}–${_angka(t.rujukan[1])}', style: context.teks.small),
               const SizedBox(height: AppSpacing.s4),
               AspectRatio(
                 aspectRatio: 1.6,

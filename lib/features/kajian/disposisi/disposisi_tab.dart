@@ -68,13 +68,15 @@ class _KartuStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final belum = d.status.toLowerCase().startsWith('belum');
+    final warna = context.warna;
     return SurfaceCard(
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            belum ? Icons.pending_actions_outlined : Icons.task_alt,
-            color: belum ? context.warna.amber : context.warna.success,
-            size: AppSize.icon,
+          IconTile(
+            icon: belum ? Icons.pending_actions_outlined : Icons.task_alt,
+            color: belum ? warna.amber : warna.success,
+            background: belum ? warna.amberSoft : warna.successSoft,
           ),
           const SizedBox(width: AppSpacing.s3),
           Expanded(
@@ -83,11 +85,11 @@ class _KartuStatus extends StatelessWidget {
               children: [
                 Text('Status disposisi', style: context.teks.section),
                 Text('Diproses di Medinfras', style: context.teks.small),
+                const SizedBox(height: AppSpacing.s2),
+                StatusChip(d.status, tone: belum ? ChipTone.warn : ChipTone.success),
               ],
             ),
           ),
-          const SizedBox(width: AppSpacing.s2),
-          Flexible(child: StatusChip(d.status, tone: belum ? ChipTone.warn : ChipTone.success)),
         ],
       ),
     );
@@ -155,14 +157,7 @@ class _Diagnosa extends StatelessWidget {
     return ListCard(
       children: d.isEmpty
           ? [const ListCardItem(title: 'Belum ada diagnosis')]
-          : [
-              for (final x in d)
-                ListCardItem(
-                  leading: CodeBadge(x.kode),
-                  title: x.nama,
-                  trailing: Text(x.tipe, style: context.teks.caption),
-                ),
-            ],
+          : [for (final x in d) ListCardItem(leading: CodeBadge(x.kode), title: x.nama, subtitle: x.tipe)],
     );
   }
 }

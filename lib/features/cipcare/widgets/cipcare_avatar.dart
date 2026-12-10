@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 
 import '../../../core/theme/app_colors.dart';
+
+/// Pembuat model 3D. Diganti di test karena WebView tidak ada di sana.
+final cipcareModelProvider = Provider<Widget Function(bool interaktif)>(
+  (ref) =>
+      (interaktif) => CipCareAvatar(interaktif: interaktif),
+);
 
 /// Model 3D CipCare (animasi idle). Tinggi diatur pemanggil; model mengisi ruangnya.
 /// [interaktif] = bisa diputar dengan jari (hanya di layar awal, agar obrolan tetap bisa digulir).

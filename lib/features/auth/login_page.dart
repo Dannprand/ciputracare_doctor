@@ -58,7 +58,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   Widget build(BuildContext context) {
     final auth = ref.watch(authControllerProvider);
     return LoginLayout(
-      header: const IlustrasiDokter(),
+      judul: 'Masuk',
+      keterangan: 'Pakai akun MEDINFRAS Anda',
+      header: const IlustrasiDokter(ukuran: 96),
       child: AutofillGroup(
         child: Form(
           key: _formKey,
@@ -66,9 +68,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Masuk', style: context.teks.display),
-              if (auth.pesan != null) ...[const SizedBox(height: AppSpacing.s4), _Pemberitahuan(auth.pesan!)],
-              const SizedBox(height: AppSpacing.s3),
+              if (auth.pesan != null) ...[_Pemberitahuan(auth.pesan!), const SizedBox(height: AppSpacing.s3)],
               TextFormField(
                 controller: _kode,
                 enabled: !_sibuk,

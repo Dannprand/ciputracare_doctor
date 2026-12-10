@@ -105,12 +105,27 @@ class BagianView extends StatelessWidget {
     ListCard(
       children: [
         for (final e in p.abcde.entries)
-          ListCardItem(
-            leading: _Huruf(_hurufAbcde[e.key] ?? e.key[0]),
-            title: e.key == 'Disability' ? 'Disability (AVPU)' : e.key,
-            trailing: p.isAbnormal(e.key)
-                ? StatusChip(e.value, tone: ChipTone.warn, icon: Icons.warning_amber_rounded)
-                : Text(e.value, style: context.teks.body),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _Huruf(_hurufAbcde[e.key] ?? e.key[0]),
+                const SizedBox(width: AppSpacing.s3),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(e.key == 'Disability' ? 'Disability (AVPU)' : e.key, style: context.teks.bodyStrong),
+                      const SizedBox(height: AppSpacing.s05),
+                      p.isAbnormal(e.key)
+                          ? StatusChip(e.value, tone: ChipTone.warn, icon: Icons.warning_amber_rounded)
+                          : Text(e.value, style: context.teks.body),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
       ],
     ),
@@ -144,8 +159,7 @@ class BagianView extends StatelessWidget {
               for (final o in r.obat)
                 ListCardItem(
                   title: o.nama,
-                  subtitle: o.aturan,
-                  trailing: o.terakhir == null ? null : Text('terakhir ${o.terakhir}', style: context.teks.caption),
+                  subtitle: [o.aturan, if (o.terakhir != null) 'terakhir ${o.terakhir}'].join(' · '),
                 ),
             ],
     ),
@@ -300,7 +314,7 @@ class _GridVital extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final entri = vital.entries.toList();
-    const kolom = 4;
+    final kolom = MediaQuery.textScalerOf(context).scale(1) > 1.15 ? 2 : 4;
     return Column(
       children: [
         for (var i = 0; i < entri.length; i += kolom)
@@ -333,13 +347,13 @@ class _SelVital extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.s2),
       decoration: BoxDecoration(
         color: status.isAbnormal ? context.warna.dangerSoft : context.warna.surfaceRaised,
-        borderRadius: const BorderRadius.all(AppRadius.md),
+        borderRadius: const BorderRadius.all(AppRadius.lg),
         border: Border.all(color: status.isAbnormal ? context.warna.dangerSoft : context.warna.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: context.teks.small, maxLines: 1, overflow: TextOverflow.ellipsis),
+          Text(label, style: context.teks.small),
           ValueText(nilai, status: status),
         ],
       ),
@@ -439,10 +453,10 @@ class _Huruf extends StatelessWidget {
       width: AppSize.icon,
       height: AppSize.icon,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: context.warna.surfaceSunken, borderRadius: BorderRadius.all(AppRadius.sm)),
+      decoration: BoxDecoration(color: context.warna.brandSoft, shape: BoxShape.circle),
       child: Text(
         teks,
-        style: context.teks.small.copyWith(color: context.warna.ink, fontWeight: FontWeight.w700),
+        style: context.teks.small.copyWith(color: context.warna.brand, fontWeight: FontWeight.w700),
       ),
     );
   }

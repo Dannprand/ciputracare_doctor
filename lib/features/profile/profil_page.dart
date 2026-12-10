@@ -37,7 +37,7 @@ class ProfilPage extends ConsumerWidget {
                 if (dokter != null) _KartuDokter(dokter),
                 const SizedBox(height: AppSpacing.s6),
                 const SectionTitle('Keamanan'),
-                const SizedBox(height: AppSpacing.s2),
+                const SizedBox(height: AppSpacing.s3),
                 ListCard(
                   children: [
                     _Saklar(
@@ -77,7 +77,7 @@ class ProfilPage extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.s6),
                 const SectionTitle('Pemberitahuan'),
-                const SizedBox(height: AppSpacing.s2),
+                const SizedBox(height: AppSpacing.s3),
                 ListCard(
                   children: [
                     _Saklar(
@@ -100,12 +100,26 @@ class ProfilPage extends ConsumerWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: AppSpacing.s6),
+                const SectionTitle('Tampilan'),
                 const SizedBox(height: AppSpacing.s3),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: _TemaProfil(mode: ref.watch(temaProvider), onChanged: ref.read(temaProvider.notifier).atur),
+                ListCard(
+                  children: [
+                    ListCardItem(
+                      leading: IconTile(
+                        icon: Icons.palette_outlined,
+                        color: context.warna.brand,
+                        background: context.warna.brandSoft,
+                      ),
+                      title: 'Tema',
+                      trailing: _TemaProfil(
+                        mode: ref.watch(temaProvider),
+                        onChanged: ref.read(temaProvider.notifier).atur,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: AppSpacing.s4),
+                const SizedBox(height: AppSpacing.s6),
                 SizedBox(
                   height: AppSize.button,
                   child: FilledButton.tonal(
@@ -114,6 +128,7 @@ class ProfilPage extends ConsumerWidget {
                       backgroundColor: context.warna.surfaceRaised,
                       foregroundColor: context.warna.danger,
                       side: BorderSide(color: context.warna.line),
+                      shape: const StadiumBorder(),
                     ),
                     child: const Text('Keluar'),
                   ),
@@ -158,41 +173,43 @@ class _KartuDokter extends StatelessWidget {
     final kata = dokter.nama.split(' ').where((k) => k.isNotEmpty && !k.endsWith('.')).toList();
     final inisial = kata.take(2).map((k) => k[0].toUpperCase()).join();
     final shift = dokter.shift;
-    return SurfaceCard(
-      tone: CardTone.info,
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s5),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+    final warna = context.warna;
+    final teks = context.teks.caption.copyWith(color: warna.onBrand);
+    return HeroSurface(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ExcludeSemantics(
             child: CircleAvatar(
-              radius: AppSize.avatarLg / 2,
-              backgroundColor: context.warna.chromeStrong,
-              child: Text(inisial, style: context.teks.display.copyWith(color: context.warna.onChrome)),
+              radius: AppSize.button / 2,
+              backgroundColor: warna.onBrand,
+              child: Text(inisial, style: context.teks.title.copyWith(color: warna.brand)),
             ),
           ),
-          const SizedBox(height: AppSpacing.s3),
-          Text(dokter.nama, style: context.teks.titleLg, textAlign: TextAlign.center),
-          const SizedBox(height: AppSpacing.s05),
-          Text.rich(
-            TextSpan(
-              style: context.teks.caption,
+          const SizedBox(width: AppSpacing.s3),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextSpan(text: 'Dokter ${dokter.unit} · kode '),
-                TextSpan(
-                  text: dokter.kode,
-                  style: context.teks.data.copyWith(color: context.warna.inkMuted),
+                Text(dokter.nama, style: context.teks.display.copyWith(color: warna.onBrand)),
+                const SizedBox(height: AppSpacing.s1),
+                Text.rich(
+                  TextSpan(
+                    style: teks,
+                    children: [
+                      TextSpan(text: 'Dokter ${dokter.unit} · kode '),
+                      TextSpan(
+                        text: dokter.kode,
+                        style: context.teks.data.copyWith(color: warna.onBrand),
+                      ),
+                    ],
+                  ),
                 ),
+                if (shift != null && shift.isNotEmpty)
+                  Text('Shift ${shift[0].toLowerCase()}${shift.substring(1)}', style: teks),
               ],
             ),
-            textAlign: TextAlign.center,
           ),
-          if (shift != null && shift.isNotEmpty)
-            Text(
-              'Shift ${shift[0].toLowerCase()}${shift.substring(1)}',
-              style: context.teks.caption.copyWith(fontWeight: FontWeight.w600),
-              textAlign: TextAlign.center,
-            ),
         ],
       ),
     );
@@ -209,15 +226,10 @@ class _TemaProfil extends StatelessWidget {
   Widget build(BuildContext context) {
     final warna = context.warna;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s1),
-      decoration: BoxDecoration(color: warna.surfaceRaised, borderRadius: const BorderRadius.all(AppRadius.pill)),
+      decoration: BoxDecoration(color: warna.surfaceSunken, borderRadius: const BorderRadius.all(AppRadius.pill)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.palette_outlined, size: AppSize.iconSm, color: warna.inkMuted),
-          const SizedBox(width: AppSpacing.s1),
-          Text('', style: context.teks.small.copyWith(fontWeight: FontWeight.w600)),
-          const SizedBox(width: AppSpacing.s1),
           _TombolTema(
             ikon: Icons.light_mode_outlined,
             label: 'Tema terang',

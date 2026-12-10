@@ -29,6 +29,7 @@ class OrderDetailPage extends ConsumerWidget {
       backgroundColor: context.warna.canvas,
       appBar: DetailAppBar(
         title: order?.judul ?? 'Order lab',
+        tambahan: DetailAppBar.duaBaris(context),
         subtitle: Text.rich(
           TextSpan(
             style: context.teks.caption,
@@ -40,8 +41,6 @@ class OrderDetailPage extends ConsumerWidget {
               if (nama != null) TextSpan(text: ' · $nama'),
             ],
           ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
         ),
       ),
       body: AsyncBody(
@@ -158,27 +157,33 @@ class _Tahapan extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           TahapBar(order: order),
-          const SizedBox(height: AppSpacing.s3),
-          Row(
-            children: [
-              for (var i = 0; i < OrderLab.jumlahTahap; i++)
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
+          const SizedBox(height: AppSpacing.s2),
+          // Menurun, satu tahap per baris: nama dan jam tidak berdesakan di layar sempit.
+          for (var i = 0; i < OrderLab.jumlahTahap; i++)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.s2),
+              child: MergeSemantics(
+                child: Row(
+                  children: [
+                    Icon(
+                      i < order.tahap ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                      size: AppSize.iconTileGlyph,
+                      color: i < order.tahap ? context.warna.success : context.warna.inkMuted,
+                    ),
+                    const SizedBox(width: AppSpacing.s3),
+                    Expanded(
+                      child: Text(
                         OrderLab.namaTahap[i],
-                        style: context.teks.small.copyWith(
-                          color: i < order.tahap ? context.warna.ink : context.warna.inkMuted,
-                          fontWeight: i < order.tahap ? FontWeight.w700 : FontWeight.w500,
-                        ),
+                        style: i < order.tahap
+                            ? context.teks.bodyStrong
+                            : context.teks.body.copyWith(color: context.warna.inkMuted),
                       ),
-                      Text((i < order.waktu.length ? order.waktu[i] : null) ?? '–', style: context.teks.small),
-                    ],
-                  ),
+                    ),
+                    Text((i < order.waktu.length ? order.waktu[i] : null) ?? '–', style: context.teks.small),
+                  ],
                 ),
-            ],
-          ),
+              ),
+            ),
         ],
       ),
     );

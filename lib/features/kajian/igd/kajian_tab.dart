@@ -28,10 +28,10 @@ class KajianTab extends ConsumerWidget {
         onRefresh: () => ref.refresh(kajianAwalProvider(noReg).future),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
+          padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s3, AppSpacing.s4, AppSpacing.s6),
           children: [
             _KartuTriage(k.triage),
-            const SizedBox(height: AppSpacing.s5),
+            const SizedBox(height: AppSpacing.s6),
             _Kelengkapan(k),
             const SizedBox(height: AppSpacing.s3),
             ListCard(
@@ -56,39 +56,27 @@ class _KartuTriage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SurfaceCard(
-      padding: const EdgeInsets.all(AppSpacing.s3),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: AppSpacing.s2,
             children: [
-              Expanded(child: Text('Triage · ${triage.skala}', style: context.teks.bodyStrong)),
-              const SizedBox(width: AppSpacing.s2),
-              Flexible(
-                child: Text(
-                  'Perawat: ${triage.olehPerawat}',
-                  style: context.teks.small,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.end,
-                ),
-              ),
+              Text('Triage · ${triage.skala}', style: context.teks.bodyStrong),
+              Text('Perawat: ${triage.olehPerawat}', style: context.teks.small),
             ],
           ),
-          const SizedBox(height: AppSpacing.s3),
+          const SizedBox(height: AppSpacing.s2),
           Semantics(
             label: 'Triage level ${triage.level}, ${namaTriage(triage.level)}',
             excludeSemantics: true,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (var level = 1; level <= 5; level++) ...[
-                    if (level > 1) const SizedBox(width: AppSpacing.s2),
-                    _SelTriage(level: level, aktif: level == triage.level),
-                  ],
-                ],
-              ),
+            child: Wrap(
+              spacing: AppSpacing.s1,
+              runSpacing: AppSpacing.s1,
+              children: [
+                for (var level = 1; level <= 5; level++) _SelTriage(level: level, aktif: level == triage.level),
+              ],
             ),
           ),
         ],
@@ -97,6 +85,7 @@ class _KartuTriage extends StatelessWidget {
   }
 }
 
+/// Satu level skala: nomor + nama utuh. Level pasien terisi warna.
 class _SelTriage extends StatelessWidget {
   const _SelTriage({required this.level, required this.aktif});
 
@@ -105,38 +94,20 @@ class _SelTriage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tone = triageTone(level);
+    final warna = triageTone(level).foreground(context.warna);
     return Container(
-      constraints: const BoxConstraints(minWidth: AppSize.triageTile, minHeight: AppSpacing.minTouch),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s2),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s2, vertical: AppSpacing.s1),
       decoration: BoxDecoration(
-        color: aktif ? tone.foreground(context.warna) : context.warna.surfaceRaised,
-        borderRadius: const BorderRadius.all(AppRadius.md),
-        border: Border.all(
-          color: aktif ? tone.foreground(context.warna) : context.warna.line,
-          width: aktif ? AppSize.strokeEmphasis : AppSize.strokeThin,
-        ),
+        color: aktif ? warna : context.warna.surfaceRaised,
+        borderRadius: const BorderRadius.all(AppRadius.sm),
+        border: Border.all(color: aktif ? warna : context.warna.line),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            '$level',
-            style: context.teks.section.copyWith(color: aktif ? context.warna.onBrand : context.warna.inkMuted),
-          ),
-          Text(
-            namaTriage(level),
-            style: context.teks.small.copyWith(
-              color: aktif ? context.warna.onBrand : context.warna.inkMuted,
-              fontWeight: aktif ? FontWeight.w700 : FontWeight.w500,
-            ),
-            textAlign: TextAlign.center,
-            maxLines: 1,
-            softWrap: false,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ],
+      child: Text(
+        '$level ${namaTriage(level)}',
+        style: context.teks.small.copyWith(
+          color: aktif ? context.warna.onBrand : context.warna.inkMuted,
+          fontWeight: aktif ? FontWeight.w700 : FontWeight.w500,
+        ),
       ),
     );
   }
@@ -151,38 +122,29 @@ class _Kelengkapan extends StatelessWidget {
   Widget build(BuildContext context) {
     final total = BagianKajian.values.length;
     final lengkap = BagianKajian.values.where((b) => b.lengkap(k)).length;
-    return SurfaceCard(
-      padding: const EdgeInsets.all(AppSpacing.s3),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(child: Text('Kelengkapan kajian', style: context.teks.bodyStrong)),
-              const SizedBox(width: AppSpacing.s2),
-              Text('$lengkap dari $total bagian', style: context.teks.small.copyWith(fontWeight: FontWeight.w600)),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.s3),
-          // Satu ruas per bagian: terlihat bagian mana yang sudah lengkap.
-          Row(
-            children: [
-              for (final (i, b) in BagianKajian.values.indexed) ...[
-                if (i > 0) const SizedBox(width: AppSpacing.s1),
-                Expanded(
-                  child: Container(
-                    height: AppSize.progress,
-                    decoration: BoxDecoration(
-                      color: b.lengkap(k) ? context.warna.success : context.warna.surfaceSunken,
-                      borderRadius: const BorderRadius.all(AppRadius.pill),
-                    ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle('Kelengkapan kajian', trailing: '$lengkap dari $total bagian'),
+        const SizedBox(height: AppSpacing.s3),
+        // Satu ruas per bagian: terlihat bagian mana yang sudah lengkap.
+        Row(
+          children: [
+            for (final (i, b) in BagianKajian.values.indexed) ...[
+              if (i > 0) const SizedBox(width: AppSpacing.s1),
+              Expanded(
+                child: Container(
+                  height: AppSize.progress,
+                  decoration: BoxDecoration(
+                    color: b.lengkap(k) ? context.warna.success : context.warna.surfaceSunken,
+                    borderRadius: const BorderRadius.all(AppRadius.pill),
                   ),
                 ),
-              ],
+              ),
             ],
-          ),
-        ],
-      ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -6,7 +6,7 @@ import '../../core/theme/app_text.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/models/pasien_igd.dart';
 
-/// Kartu satu pasien di daftar IGD.
+/// Kartu satu pasien di daftar IGD. Semua teks turun baris, tidak ada yang dipotong.
 class PasienCard extends StatelessWidget {
   const PasienCard({super.key, required this.pasien, required this.onTap});
 
@@ -18,6 +18,7 @@ class PasienCard extends StatelessWidget {
     final p = pasien;
     return SurfaceCard(
       onTap: onTap,
+      padding: const EdgeInsets.all(AppSpacing.s3),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -28,23 +29,25 @@ class PasienCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Text(p.nama, style: context.teks.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                    ),
+                    Expanded(child: Text(p.nama, style: context.teks.title)),
                     const SizedBox(width: AppSpacing.s2),
-                    InfoPill(teks: p.bed, netral: true),
+                    Text(p.bed, style: context.teks.title),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.s05),
                 Text('${p.umur} · ${p.jk} · datang ${p.datang}', style: context.teks.small),
+                const SizedBox(height: AppSpacing.s1),
+                Text(p.keluhan, style: context.teks.body),
                 const SizedBox(height: AppSpacing.s2),
-                Text(p.keluhan, style: context.teks.body, maxLines: 2, overflow: TextOverflow.ellipsis),
-                const SizedBox(height: AppSpacing.s3),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Flexible(child: StatusChip(p.status, tone: _nada(p.statusTone))),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: StatusChip(p.status, tone: _nada(p.statusTone)),
+                      ),
+                    ),
                     Icon(Icons.chevron_right_rounded, color: context.warna.inkMuted, size: AppSize.icon),
                   ],
                 ),
