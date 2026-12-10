@@ -4,7 +4,8 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text.dart';
 
-/// Kartu hero: isian warna merek, radius `xl`, satu per layar. Dipakai Beranda, daftar IGD, dan header pasien.
+/// Panel bacaan utama (Console): permukaan putih bergaris tipis, tanpa isian warna.
+/// Yang membuatnya menonjol adalah angka besar berhuruf data, bukan blok warna. Satu per layar.
 class HeroSurface extends StatelessWidget {
   const HeroSurface({super.key, required this.child, this.onTap, this.padding = const EdgeInsets.all(AppSpacing.s5)});
 
@@ -14,17 +15,21 @@ class HeroSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final w = context.warna;
     final isi = Padding(padding: padding, child: child);
     return Material(
-      color: context.warna.brand,
+      color: w.surfaceRaised,
       clipBehavior: Clip.antiAlias,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.xl)),
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(AppRadius.xl),
+        side: BorderSide(color: w.line, width: AppSize.strokeThin),
+      ),
       child: onTap == null ? isi : InkWell(onTap: onTap, child: isi),
     );
   }
 }
 
-/// Hero berisi satu angka utama, keterangan, dan garis proporsi. Chevron hanya bila bisa diketuk.
+/// Bacaan: label, satu angka besar, keterangan, dan garis proporsi tipis. Chevron hanya bila bisa diketuk.
 class HeroCard extends StatelessWidget {
   const HeroCard({
     super.key,
@@ -55,25 +60,23 @@ class HeroCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(ikon, color: warna.onBrand, size: AppSize.icon),
+                Icon(ikon, color: warna.inkMuted, size: AppSize.iconSm),
                 const SizedBox(width: AppSpacing.s2),
-                Expanded(
-                  child: Text(label, style: context.teks.bodyStrong.copyWith(color: warna.onBrand)),
-                ),
-                if (onTap != null) Icon(Icons.chevron_right_rounded, color: warna.onBrand, size: AppSize.icon),
+                Expanded(child: Text(label, style: context.teks.caption)),
+                if (onTap != null) Icon(Icons.chevron_right_rounded, color: warna.brand, size: AppSize.icon),
               ],
             ),
-            const SizedBox(height: AppSpacing.s3),
-            Text(angka, style: context.teks.hero.copyWith(color: warna.onBrand)),
-            Text(keterangan, style: context.teks.caption.copyWith(color: warna.onBrand)),
+            const SizedBox(height: AppSpacing.s2),
+            Text(angka, style: context.teks.hero),
+            Text(keterangan, style: context.teks.caption),
             const SizedBox(height: AppSpacing.s4),
             ExcludeSemantics(
               child: LinearProgressIndicator(
                 value: progres,
                 minHeight: AppSize.progress,
-                color: warna.onBrand,
-                backgroundColor: warna.onBrand.withValues(alpha: 0.25),
-                borderRadius: const BorderRadius.all(AppRadius.pill),
+                color: warna.brand,
+                backgroundColor: warna.surfaceSunken,
+                borderRadius: const BorderRadius.all(AppRadius.sm),
               ),
             ),
           ],

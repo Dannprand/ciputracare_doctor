@@ -2,7 +2,6 @@ import 'package:ciputracare_doctor/app/routes.dart';
 import 'package:ciputracare_doctor/app/router.dart';
 import 'package:ciputracare_doctor/data/local/key_value_store.dart';
 import 'package:ciputracare_doctor/features/auth/auth_controller.dart';
-import 'package:ciputracare_doctor/features/auth/auth_layout.dart';
 import 'package:ciputracare_doctor/features/auth/splash_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -28,11 +27,10 @@ void main() {
   setUpAll(() => initializeDateFormatting('id_ID'));
   setUp(rootBundle.clear);
 
-  testWidgets('splash menampilkan logo (bukan Lottie) lalu menuju login yang masih berilustrasi dokter', (tester) async {
+  testWidgets('splash menampilkan logo (bukan Lottie) lalu menuju layar masuk', (tester) async {
     await pumpApp(tester, initial: Routes.splash, settleApp: false);
     expect(find.byType(SplashPage), findsOneWidget);
     expect(find.bySemanticsLabel('Ciputra Hospital Surabaya'), findsOneWidget);
-    expect(find.byType(IlustrasiDokter), findsNothing);
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsNothing);
 
     // Splash hanya logo: tidak ada teks nama aplikasi. Seluruh animasi selesai → login.
@@ -41,7 +39,6 @@ void main() {
     expect(find.bySemanticsLabel('Ciputra Hospital Surabaya'), findsOneWidget);
     await settle(tester);
     expect(find.widgetWithText(FilledButton, 'Masuk'), findsOneWidget);
-    expect(find.byType(IlustrasiDokter), findsOneWidget); // Lottie tetap ada di halaman login
   });
 
   testWidgets('splash tidak menahan lebih dari ±1,3 detik', (tester) async {

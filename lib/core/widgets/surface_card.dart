@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../motion/app_motion.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -75,7 +74,8 @@ class _SurfaceCardState extends State<SurfaceCard> {
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.all(AppRadius.lg),
         side: BorderSide(
-          color: widget.tone.border(c),
+          // Console: tanpa efek mengecil/terangkat; saat ditekan garis tepi menggelap.
+          color: _ditekan && widget.tone == CardTone.plain ? c.lineStrong : widget.tone.border(c),
           width: widget.tegas ? AppSize.strokeEmphasis : AppSize.strokeThin,
         ),
       ),
@@ -83,12 +83,6 @@ class _SurfaceCardState extends State<SurfaceCard> {
           ? isi
           : InkWell(onTap: widget.onTap, onHighlightChanged: (v) => setState(() => _ditekan = v), child: isi),
     );
-    if (widget.onTap == null) return kartu;
-    return AnimatedScale(
-      scale: _ditekan && !AppMotion.kurangiGerak(context) ? AppSize.pressScale : 1,
-      duration: AppMotion.tekan,
-      curve: AppMotion.masuk,
-      child: kartu,
-    );
+    return kartu;
   }
 }

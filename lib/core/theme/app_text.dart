@@ -10,11 +10,30 @@ class AppText {
   static const keluargaMono = 'AtkinsonHyperlegibleMono';
 
   AppText._(AppColors c)
-    : display = _sans(24, 30, FontWeight.w700, c.ink, ls: -0.48),
-      hero = _sans(40, 44, FontWeight.w700, c.ink, ls: -0.8),
-      titleLg = _sans(22, 28, FontWeight.w700, c.ink, ls: -0.22),
-      title = _sans(15, 21, FontWeight.w700, c.ink),
-      section = _sans(13, 18, FontWeight.w700, c.ink),
+    // Console: judul Host Grotesk 500 yang tenang; angka utama memakai huruf data (yang diukur).
+    : display = _sans(24, 28, FontWeight.w500, c.ink, ls: -0.72),
+      hero = TextStyle(
+        fontFamily: keluargaMono,
+        fontSize: 40,
+        height: 44 / 40,
+        fontWeight: FontWeight.w400,
+        fontVariations: const [FontVariation.weight(400)],
+        fontFeatures: const [FontFeature.tabularFigures()],
+        color: c.ink,
+        letterSpacing: -1.6,
+      ),
+      titleLg = TextStyle(
+        fontFamily: keluargaMono,
+        fontSize: 22,
+        height: 28 / 22,
+        fontWeight: FontWeight.w500,
+        fontVariations: const [FontVariation.weight(500)],
+        fontFeatures: const [FontFeature.tabularFigures()],
+        color: c.ink,
+        letterSpacing: -0.66,
+      ),
+      title = _sans(15, 21, FontWeight.w600, c.ink),
+      section = _sans(13, 18, FontWeight.w600, c.ink),
       body = _sans(13, 18, FontWeight.w400, c.ink),
       bodyStrong = _sans(13, 18, FontWeight.w600, c.ink),
       caption = _sans(12, 16, FontWeight.w500, c.inkMuted),

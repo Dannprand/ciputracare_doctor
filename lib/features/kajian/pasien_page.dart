@@ -103,13 +103,12 @@ class _Identitas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final warna = context.warna.onBrand;
-    final teks = context.teks.body.copyWith(color: warna);
-    final kuat = context.teks.bodyStrong.copyWith(color: warna);
+    final teks = context.teks.body.copyWith(color: context.warna.inkMuted);
+    final kuat = context.teks.bodyStrong;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(h.nama, style: context.teks.display.copyWith(color: warna)),
+        Text(h.nama, style: context.teks.display),
         const SizedBox(height: AppSpacing.s1),
         Wrap(
           spacing: AppSpacing.s3,
@@ -129,7 +128,7 @@ class _Identitas extends StatelessWidget {
                     const TextSpan(text: 'RM '),
                     TextSpan(
                       text: h.noRm,
-                      style: context.teks.data.copyWith(color: warna),
+                      style: context.teks.data,
                     ),
                   ],
                 ),

@@ -111,7 +111,8 @@ class _Isi extends StatelessWidget {
     final terakhir = t.titik.last;
     final atas = t.rujukan.length == 2 && terakhir.nilai > t.rujukan[1];
     final bawah = t.rujukan.length == 2 && terakhir.nilai < t.rujukan[0];
-    final diHero = context.warna.onBrand;
+    // Console: bacaan besar di huruf data; nilai di luar rujukan memakai warna kritis + panah.
+    final nilaiWarna = atas || bawah ? context.warna.danger : context.warna.ink;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -120,18 +121,18 @@ class _Isi extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('${t.item} (${t.satuan})', style: context.teks.bodyStrong.copyWith(color: diHero)),
+              Text('${t.item} (${t.satuan})', style: context.teks.bodyStrong),
               const SizedBox(height: AppSpacing.s2),
               Text(
                 '${_angka(terakhir.nilai)}${atas ? ' ▲' : (bawah ? ' ▼' : '')}',
-                style: context.teks.hero.copyWith(color: diHero),
+                style: context.teks.hero.copyWith(color: nilaiWarna),
               ),
               Text(
                 [
                   'Terakhir ${terakhir.waktu}',
                   if (t.rujukan.length == 2) 'rujukan ${_angka(t.rujukan[0])}–${_angka(t.rujukan[1])}',
                 ].join(' · '),
-                style: context.teks.caption.copyWith(color: diHero),
+                style: context.teks.caption,
               ),
               if (atas || bawah) ...[
                 const SizedBox(height: AppSpacing.s2),

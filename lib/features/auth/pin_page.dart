@@ -119,7 +119,6 @@ class _PinPageState extends ConsumerState<PinPage> {
       denganLogo: false,
       judul: judul,
       keterangan: subjudul,
-      header: const IlustrasiDokter(ukuran: 72),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -104,25 +104,30 @@ class _RingkasanBelumDibaca extends StatelessWidget {
     return HeroSurface(
       child: Row(
         children: [
-          Icon(Icons.notifications_active_outlined, color: warna.onBrand, size: AppSize.icon),
-          const SizedBox(width: AppSpacing.s3),
+          // Console: angka sebagai bacaan berhuruf data, kalimatnya di huruf biasa.
           Expanded(
-            child: Text(
-              jumlah == 0 ? 'Semua sudah dibaca' : '$jumlah notifikasi belum dibaca',
-              style: context.teks.titleLg.copyWith(color: warna.onBrand),
-            ),
+            child: jumlah == 0
+                ? Text('Semua sudah dibaca', style: context.teks.title)
+                : Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '$jumlah', style: context.teks.hero),
+                        TextSpan(text: ' notifikasi belum dibaca', style: context.teks.caption),
+                      ],
+                    ),
+                  ),
           ),
           if (jumlah > 0)
             IconButton(
               tooltip: 'Tandai semua dibaca',
               onPressed: onTandaiSemua,
               icon: const Icon(Icons.done_all_rounded),
-              color: warna.onBrand,
+              color: warna.brand,
               constraints: const BoxConstraints.tightFor(width: AppSpacing.minTouch, height: AppSpacing.minTouch),
               padding: EdgeInsets.zero,
             )
           else
-            Icon(Icons.check_circle_outline_rounded, color: warna.onBrand, size: AppSize.icon),
+            Icon(Icons.check_circle_outline_rounded, color: warna.success, size: AppSize.icon),
         ],
       ),
     );
@@ -151,7 +156,8 @@ class _BarisNotif extends StatelessWidget {
     };
 
     return SurfaceCard(
-      tone: belumDibaca ? CardTone.info : CardTone.plain,
+      // Console: belum dibaca = judul tebal + chip "Baru" bertint merek; merah hanya untuk kritis.
+      tone: CardTone.plain,
       onTap: onTap,
       padding: const EdgeInsets.all(AppSpacing.s3),
       child: Row(
@@ -181,7 +187,7 @@ class _BarisNotif extends StatelessWidget {
                   const SizedBox(height: AppSpacing.s2),
                   Semantics(
                     label: 'Belum dibaca',
-                    child: const ExcludeSemantics(child: StatusChip('Baru', tone: ChipTone.danger, filled: true)),
+                    child: const ExcludeSemantics(child: StatusChip('Baru', tone: ChipTone.info)),
                   ),
                 ],
               ],

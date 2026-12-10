@@ -113,7 +113,11 @@ class _KolomCari extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const border = OutlineInputBorder(borderRadius: BorderRadius.all(AppRadius.pill), borderSide: BorderSide.none);
+    // Console: kolom isian di panel putih bergaris 1px, sudut 6; fokus = garis navy 2px.
+    final border = OutlineInputBorder(
+      borderRadius: const BorderRadius.all(AppRadius.md),
+      borderSide: BorderSide(color: context.warna.line, width: AppSize.strokeThin),
+    );
     return TextField(
       controller: controller,
       onChanged: (_) => onChanged(),
@@ -121,7 +125,7 @@ class _KolomCari extends StatelessWidget {
       style: context.teks.body,
       decoration: InputDecoration(
         filled: true,
-        fillColor: context.warna.surfaceSunken,
+        fillColor: context.warna.surfaceRaised,
         hintText: 'Cari nama, No. RM, atau No. registrasi',
         hintMaxLines: 2,
         prefixIcon: const Icon(Icons.search),

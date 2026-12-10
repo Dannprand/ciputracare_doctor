@@ -17,7 +17,12 @@ class PillTabBar extends StatelessWidget {
     final warna = context.warna;
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s1),
-      decoration: BoxDecoration(color: warna.surfaceSunken, borderRadius: const BorderRadius.all(AppRadius.pill)),
+      // Console: satu panel bergaris 1px; segmen terpilih di tint merek dengan garis navy, label navy.
+      decoration: BoxDecoration(
+        color: warna.surfaceRaised,
+        borderRadius: const BorderRadius.all(AppRadius.md),
+        border: Border.all(color: warna.line, width: AppSize.strokeThin),
+      ),
       child: LayoutBuilder(
         builder: (context, batas) {
           final longgar = !_muatRata(context, batas.maxWidth);
@@ -27,13 +32,13 @@ class PillTabBar extends StatelessWidget {
             dividerColor: Colors.transparent,
             indicatorSize: TabBarIndicatorSize.tab,
             indicator: BoxDecoration(
-              color: warna.surfaceRaised,
-              borderRadius: const BorderRadius.all(AppRadius.pill),
-              border: Border.all(color: warna.line),
+              color: warna.brandSoft,
+              borderRadius: const BorderRadius.all(AppRadius.sm),
+              border: Border.all(color: warna.brand, width: AppSize.strokeThin),
             ),
-            splashBorderRadius: const BorderRadius.all(AppRadius.pill),
-            overlayColor: WidgetStatePropertyAll(warna.brandSoft),
-            labelColor: warna.ink,
+            splashBorderRadius: const BorderRadius.all(AppRadius.sm),
+            overlayColor: WidgetStatePropertyAll(warna.surfaceSunken),
+            labelColor: warna.brand,
             unselectedLabelColor: warna.inkMuted,
             labelStyle: context.teks.bodyStrong,
             unselectedLabelStyle: context.teks.bodyStrong,

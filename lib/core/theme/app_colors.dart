@@ -138,7 +138,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// teks/ikon di atas fill brand
   final Color onBrand;
 
-  // Chrome: header biru & tab bar — tetap gelap di kedua mode
+  // Chrome: header biru & tab bar: tetap gelap di kedua mode
   /// latar PageHeader
   final Color chrome;
 

@@ -60,7 +60,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     return LoginLayout(
       judul: 'Masuk',
       keterangan: 'Pakai akun MEDINFRAS Anda',
-      header: const IlustrasiDokter(ukuran: 96),
       child: AutofillGroup(
         child: Form(
           key: _formKey,
@@ -81,14 +80,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 44),
                   prefixIcon: const Icon(Icons.person_outline),
                   labelText: 'Kode dokter atau email',
-                  filled: true,
-                  fillColor: context.warna.surfaceSunken,
-                  border: _tanpaGaris,
-                  enabledBorder: _tanpaGaris,
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: const BorderRadius.all(AppRadius.lg),
-                    borderSide: BorderSide(color: context.warna.brand, width: AppSize.stroke),
-                  ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 ),
                 validator: (v) => (v ?? '').trim().isEmpty ? 'Isi kode dokter atau email.' : null,
@@ -109,14 +100,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   prefixIcon: const Icon(Icons.lock_outline),
                   labelText: 'Kata sandi',
-                  filled: true,
-                  fillColor: context.warna.surfaceSunken,
-                  border: _tanpaGaris,
-                  enabledBorder: _tanpaGaris,
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: const BorderRadius.all(AppRadius.lg),
-                    borderSide: BorderSide(color: context.warna.brand, width: AppSize.stroke),
-                  ),
                   suffixIcon: IconButton(
                     tooltip: _sandiTerlihat ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi',
                     onPressed: () => setState(() => _sandiTerlihat = !_sandiTerlihat),
@@ -149,7 +132,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 style: FilledButton.styleFrom(
                   backgroundColor: context.warna.brand,
                   foregroundColor: context.warna.onBrand,
-                  shape: const StadiumBorder(),
                 ),
                 child: _sibuk
                     ? SizedBox.square(
@@ -162,10 +144,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 const SizedBox(height: AppSpacing.s3),
                 FilledButton.tonalIcon(
                   onPressed: _sibuk ? null : () => context.go(Routes.pin),
+                  // Console: tombol kedua = garis 1px di latar panel, bukan isian tint.
                   style: FilledButton.styleFrom(
-                    backgroundColor: context.warna.brandSoft,
+                    backgroundColor: context.warna.surfaceRaised,
                     foregroundColor: context.warna.brand,
-                    side: BorderSide(color: context.warna.brandPastel),
+                    side: BorderSide(color: context.warna.lineStrong),
                   ),
                   icon: const Icon(Icons.fingerprint),
                   label: const Text('Masuk dengan biometrik / PIN'),
@@ -255,6 +238,3 @@ class _LupaSandiSheet extends StatelessWidget {
     );
   }
 }
-
-/// Kolom isian berlatar abu lembut tanpa garis; garis navy hanya muncul saat fokus.
-const _tanpaGaris = OutlineInputBorder(borderRadius: BorderRadius.all(AppRadius.lg), borderSide: BorderSide.none);

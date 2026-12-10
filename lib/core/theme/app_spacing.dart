@@ -45,11 +45,12 @@ class AppSize {
   static const segmen = 40.0; // tinggi satu segmen di PillTabBar
 }
 
+/// Console: panel bergaris tipis bersudut 10, kontrol 6, chip 4. Tidak ada bentuk pil.
 class AppRadius {
   AppRadius._();
-  static const sm = Radius.circular(6); // tag, badge
-  static const md = Radius.circular(10); // input, tombol, tile vital
-  static const lg = Radius.circular(20); // kartu, kolom isian
-  static const xl = Radius.circular(28); // kartu besar (formulir masuk, kartu hero)
-  static const pill = Radius.circular(999);
+  static const sm = Radius.circular(4); // chip, tag, badge
+  static const md = Radius.circular(6); // input, tombol, segmen, tile vital
+  static const lg = Radius.circular(10); // panel dan kartu
+  static const xl = Radius.circular(10); // panel bacaan utama (sama dengan panel: satu permukaan)
+  static const pill = Radius.circular(6); // nama lama; kontrol kecil kini bersudut 6
 }

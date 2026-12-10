@@ -91,8 +91,8 @@ class ProfilPage extends ConsumerWidget {
                     ),
                     _Saklar(
                       ikon: Icons.person_add_alt_1_outlined,
-                      aksen: context.warna.teal,
-                      latar: context.warna.tealSoft,
+                      aksen: context.warna.brand,
+                      latar: context.warna.brandSoft,
                       judul: 'Pasien baru',
                       keterangan: 'Bunyi dan getar',
                       nilai: pref.notifPasienBaru,
@@ -128,7 +128,7 @@ class ProfilPage extends ConsumerWidget {
                       backgroundColor: context.warna.surfaceRaised,
                       foregroundColor: context.warna.danger,
                       side: BorderSide(color: context.warna.line),
-                      shape: const StadiumBorder(),
+                      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.md)),
                     ),
                     child: const Text('Keluar'),
                   ),
@@ -174,7 +174,7 @@ class _KartuDokter extends StatelessWidget {
     final inisial = kata.take(2).map((k) => k[0].toUpperCase()).join();
     final shift = dokter.shift;
     final warna = context.warna;
-    final teks = context.teks.caption.copyWith(color: warna.onBrand);
+    final teks = context.teks.caption;
     return HeroSurface(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,8 +182,8 @@ class _KartuDokter extends StatelessWidget {
           ExcludeSemantics(
             child: CircleAvatar(
               radius: AppSize.button / 2,
-              backgroundColor: warna.onBrand,
-              child: Text(inisial, style: context.teks.title.copyWith(color: warna.brand)),
+              backgroundColor: warna.surfaceSunken,
+              child: Text(inisial, style: context.teks.title),
             ),
           ),
           const SizedBox(width: AppSpacing.s3),
@@ -191,7 +191,7 @@ class _KartuDokter extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(dokter.nama, style: context.teks.display.copyWith(color: warna.onBrand)),
+                Text(dokter.nama, style: context.teks.display),
                 const SizedBox(height: AppSpacing.s1),
                 Text.rich(
                   TextSpan(
@@ -200,7 +200,7 @@ class _KartuDokter extends StatelessWidget {
                       TextSpan(text: 'Dokter ${dokter.unit} · kode '),
                       TextSpan(
                         text: dokter.kode,
-                        style: context.teks.data.copyWith(color: warna.onBrand),
+                        style: context.teks.data,
                       ),
                     ],
                   ),

@@ -89,9 +89,13 @@ class _Tombol extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Console: tombol bergaris 1px bersudut 6, bukan lingkaran tint.
     return Material(
-      color: context.warna.brandSoft,
-      shape: const CircleBorder(),
+      color: context.warna.surfaceRaised,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(AppRadius.md),
+        side: BorderSide(color: context.warna.line, width: AppSize.strokeThin),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -99,7 +103,7 @@ class _Tombol extends StatelessWidget {
           width: AppSize.pinKeyWidth,
           height: AppSize.pinKeyHeight,
           child: Center(
-            child: Text(label, style: context.teks.display.copyWith(color: context.warna.brand)),
+            child: Text(label, style: context.teks.display),
           ),
         ),
       ),

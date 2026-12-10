@@ -7,7 +7,7 @@ import '../theme/app_text.dart';
 /// Satu pilihan di [SegmentedTabs]; [count] tampil sebagai angka kecil.
 typedef Segmen = ({String label, int? count});
 
-/// Pilihan segmen berbentuk pil, mis. "Pasien saya 3 | Semua IGD 4" atau "Lab | Radiologi | Lainnya".
+/// Pilihan segmen (Console, sama dengan `PillTabBar`): panel bergaris 1px, segmen terpilih di tint merek bergaris navy, mis. "Pasien saya 3 | Semua IGD 4" atau "Lab | Radiologi | Lainnya".
 class SegmentedTabs extends StatelessWidget {
   const SegmentedTabs({super.key, required this.segmen, required this.selected, required this.onChanged});
 
@@ -19,7 +19,11 @@ class SegmentedTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.s1),
-      decoration: BoxDecoration(color: context.warna.brandSoft, borderRadius: BorderRadius.all(AppRadius.pill)),
+      decoration: BoxDecoration(
+        color: context.warna.surfaceRaised,
+        borderRadius: const BorderRadius.all(AppRadius.md),
+        border: Border.all(color: context.warna.line, width: AppSize.strokeThin),
+      ),
       child: Row(
         children: [
           for (var i = 0; i < segmen.length; i++)
@@ -41,7 +45,7 @@ class _Item extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fg = selected ? context.warna.onBrand : context.warna.brand;
+    final fg = selected ? context.warna.brand : context.warna.inkMuted;
     final count = segmen.count;
     return Semantics(
       button: true,
@@ -49,8 +53,11 @@ class _Item extends StatelessWidget {
       label: count == null ? segmen.label : '${segmen.label}, $count',
       excludeSemantics: true,
       child: Material(
-        color: selected ? context.warna.brand : Colors.transparent,
-        shape: const StadiumBorder(),
+        color: selected ? context.warna.brandSoft : Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.all(AppRadius.sm),
+          side: selected ? BorderSide(color: context.warna.brand, width: AppSize.strokeThin) : BorderSide.none,
+        ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -71,7 +78,7 @@ class _Item extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s1 + AppSpacing.s05),
                     decoration: BoxDecoration(
-                      color: selected ? context.warna.onBrand : context.warna.surfaceRaised,
+                      color: selected ? context.warna.surfaceRaised : context.warna.surfaceSunken,
                       borderRadius: const BorderRadius.all(AppRadius.pill),
                     ),
                     child: Text(

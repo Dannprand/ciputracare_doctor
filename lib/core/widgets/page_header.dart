@@ -119,18 +119,16 @@ class _BellButton extends StatelessWidget {
               child: IconButton(
                 onPressed: onPressed,
                 tooltip: label,
-                style: IconButton.styleFrom(
-                  backgroundColor: c.surfaceRaised,
-                  foregroundColor: c.ink,
-                  side: BorderSide(color: c.line),
-                ),
+                // Ikon saja, tanpa wadah; area sentuh tetap 44.
+                style: IconButton.styleFrom(foregroundColor: c.ink),
                 icon: Icon(Icons.notifications_none, color: c.ink, size: AppSize.icon),
               ),
             ),
             if (count > 0)
               Positioned(
-                top: -AppSpacing.s1,
-                right: -AppSpacing.s1,
+                // Menempel di sudut kanan atas lonceng, bukan di sudut area sentuh.
+                top: AppSpacing.s1,
+                right: AppSpacing.s1,
                 child: IgnorePointer(
                   child: Container(
                     constraints: const BoxConstraints(minWidth: AppSize.badge, minHeight: AppSize.badge),

@@ -2,28 +2,25 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_spacing.dart';
 
-/// Lingkaran kecil berisi ikon berwarna di depan kartu/baris (ringkasan, perhatian, pengaturan).
-/// Dekoratif: arti sudah ada di teks sebelahnya, jadi dikeluarkan dari semantik.
+/// Ikon kecil di depan baris (perhatian, pengaturan). Ikon saja, tanpa kotak atau latar: isinya hanya
+/// ikon, jadi wadah tidak menambah arti. Ruang [AppSize.iconTile] tetap dipakai agar teks di sebelahnya
+/// sejajar antarbaris. Dekoratif: arti sudah ada di teks sebelahnya, jadi dikeluarkan dari semantik.
 class IconTile extends StatelessWidget {
-  const IconTile({super.key, required this.icon, required this.color, required this.background});
+  const IconTile({super.key, required this.icon, required this.color, this.background});
 
   final IconData icon;
 
   /// Warna ikon (mis. `danger`, `amber`, `brand`).
   final Color color;
 
-  /// Latar kotak (mis. `dangerSoft`, `amberSoft`, `brandSoft`).
-  final Color background;
+  /// Tidak dipakai lagi (dulu latar kotak); dibiarkan agar pemanggil lama tetap jalan.
+  final Color? background;
 
   @override
-  Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Container(
-        width: AppSize.iconTile,
-        height: AppSize.iconTile,
-        decoration: BoxDecoration(color: background, shape: BoxShape.circle),
-        child: Icon(icon, color: color, size: AppSize.iconTileGlyph),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox.square(
+      dimension: AppSize.iconTile,
+      child: Icon(icon, color: color, size: AppSize.iconTileGlyph),
+    ),
+  );
 }

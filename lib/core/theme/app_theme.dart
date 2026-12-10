@@ -120,7 +120,7 @@ ThemeData buildAppTheme({bool gelap = false}) {
       selectedColor: c.brandSoft,
       side: BorderSide(color: c.line),
       labelStyle: t.caption.copyWith(color: c.ink),
-      shape: const StadiumBorder(),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(AppRadius.sm)),
     ),
   );
 }

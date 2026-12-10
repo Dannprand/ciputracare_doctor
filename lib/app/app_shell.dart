@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/motion/app_motion.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_spacing.dart';
 import '../core/theme/app_text.dart';
@@ -20,7 +19,8 @@ class AppShell extends StatelessWidget {
   );
 }
 
-/// Tab bar bawah: Beranda · IGD · CipCare · Lab · Profil. Tab aktif = lingkaran navy + label tebal.
+/// Tab bar bawah: Beranda · IGD · CipCare · Lab · Profil. Console: tab aktif = garis navy 2px di tepi atas,
+/// ikon navy, label tebal. Tanpa lingkaran berisi.
 class AppTabBar extends StatelessWidget {
   const AppTabBar({super.key, required this.selectedIndex, required this.onSelected});
   final int selectedIndex;
@@ -85,28 +85,32 @@ class _TabItem extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AnimatedContainer(
-              duration: AppMotion.kurangiGerak(context) ? Duration.zero : AppMotion.cepat,
-              curve: AppMotion.masuk,
-              width: AppSize.tabBubble,
-              height: AppSize.tabBubble,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: selected ? c.chromeStrong : Colors.transparent),
-              alignment: Alignment.center,
-              child: ikon,
+        child: DecoratedBox(
+          // Penanda aktif: satu garis di tepi atas, menyambung dengan garis atas tab bar.
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(color: selected ? c.brand : Colors.transparent, width: AppSize.stroke),
             ),
-            const SizedBox(height: AppSpacing.s05),
-            Text(
-              label,
-              maxLines: 1,
-              style: context.teks.small.copyWith(
-                color: selected ? c.ink : c.inkMuted,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                width: AppSize.tabBubble,
+                height: AppSize.tabBubble,
+                child: Center(child: ikon),
               ),
-            ),
-          ],
+              const SizedBox(height: AppSpacing.s05),
+              Text(
+                label,
+                maxLines: 1,
+                style: context.teks.small.copyWith(
+                  color: selected ? c.ink : c.inkMuted,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -122,11 +126,11 @@ class _IkonTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.warna;
-    return Icon(selected ? tab.$2 : tab.$1, size: AppSize.tabIcon, color: selected ? c.onChrome : c.inkMuted);
+    return Icon(selected ? tab.$2 : tab.$1, size: AppSize.tabIcon, color: selected ? c.brand : c.inkMuted);
   }
 }
 
-/// Logo CipCare: berwarna samar saat tidak aktif, putih (negatif) di atas lingkaran navy saat aktif.
+/// Logo CipCare: garis luar logo, samar saat tidak aktif dan navy saat aktif (sama dengan ikon tab lain).
 class _LogoCipCare extends StatelessWidget {
   const _LogoCipCare({required this.selected});
 
@@ -137,26 +141,12 @@ class _LogoCipCare extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.warna;
-    if (!selected) {
-      return Image.asset(
-        'assets/images/logo_cipcare_outer.png',
-        width: _ukuran,
-        height: _ukuran,
-        fit: BoxFit.contain,
-        color: c.inkMuted,
-      );
-    }
-    return ColorFiltered(
-      colorFilter: ColorFilter.mode(c.onChrome, BlendMode.srcIn),
-      child: ColorFiltered(
-        colorFilter: const ColorFilter.matrix(<double>[
-          0, 0, 0, 0, 255, //
-          0, 0, 0, 0, 255,
-          0, 0, 0, 0, 255,
-          0.5, 0.5, 0.5, 0, -80,
-        ]),
-        child: Image.asset('assets/images/logo_cipcare_bnw.png', width: _ukuran, height: _ukuran, fit: BoxFit.contain),
-      ),
+    return Image.asset(
+      'assets/images/logo_cipcare_outer.png',
+      width: _ukuran,
+      height: _ukuran,
+      fit: BoxFit.contain,
+      color: selected ? c.brand : c.inkMuted,
     );
   }
 }

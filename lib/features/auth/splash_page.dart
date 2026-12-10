@@ -13,7 +13,7 @@ import 'auth_controller.dart';
 /// Splash saat aplikasi dibuka dari awal (±1,3 detik).
 ///
 /// Bingkai pertama sama persis dengan layar peluncuran native (latar polos + logo di tengah, lebar [lebarLogo]),
-/// jadi tidak ada lompatan dari native ke Flutter. Lalu: kilau menyapu goresan logo → logo mengembang sedikit →
+/// jadi tidak ada lompatan dari native ke Flutter. Lalu logo mengembang sedikit dan
 /// pindah ke tujuan sesuai status sesi (login, PIN, buat PIN, atau Beranda). Sesi sudah dibaca di `main()`,
 /// jadi splash tidak menunggu apa pun selain animasinya.
 class SplashPage extends ConsumerStatefulWidget {
@@ -62,8 +62,7 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
   bool _sudahBerpindah = false;
   bool _mulai = false;
 
-  /// Tahapan di dalam [SplashPage.durasi]: diam sebentar (cocok dengan layar native) → kilau → logo mengembang.
-  static const _kilau = Interval(0.12, 0.62, curve: Curves.easeInOutCubic);
+  /// Tahapan di dalam [SplashPage.durasi]: diam sebentar (cocok dengan layar native) lalu logo mengembang.
   static const _mengembang = Interval(0.45, 1.0, curve: Curves.easeOutCubic);
 
   @override
@@ -122,46 +121,17 @@ class _SplashPageState extends ConsumerState<SplashPage> with SingleTickerProvid
       body: AnimatedBuilder(
         animation: _kontrol,
         builder: (context, _) {
-          final kilau = kurangi ? 1.0 : _kilau.transform(_kontrol.value);
           final mengembang = kurangi ? 0.0 : _mengembang.transform(_kontrol.value);
-          // Logo tepat di tengah layar, seperti layar native. Setelah kilau ia mengembang sedikit
+          // Logo tepat di tengah layar, seperti layar native. Logo mengembang sedikit
           // lalu layar berganti: satu gerakan yang berhenti, bukan teks tambahan.
           return Center(
             child: Transform.scale(
               scale: 1 + 0.06 * mengembang,
-              child: _Kilau(posisi: kilau, child: logo),
+              child: logo,
             ),
           );
         },
       ),
-    );
-  }
-}
-
-/// Pita cahaya yang menyapu [child] secara diagonal (kiri-bawah → kanan-atas, searah goresan logo).
-/// [posisi] 0 = belum mulai (tampilan sama persis dengan logo asli), 1 = sudah lewat.
-class _Kilau extends StatelessWidget {
-  const _Kilau({required this.posisi, required this.child});
-
-  final double posisi;
-  final Widget child;
-
-  static const _lebar = 0.18;
-
-  @override
-  Widget build(BuildContext context) {
-    if (posisi <= 0 || posisi >= 1) return child;
-    // Dari -lebar sampai 1+lebar agar pita masuk dan keluar sepenuhnya di luar logo.
-    final p = -_lebar + posisi * (1 + 2 * _lebar);
-    return ShaderMask(
-      blendMode: BlendMode.srcATop,
-      shaderCallback: (rect) => LinearGradient(
-        begin: Alignment.bottomLeft,
-        end: Alignment.topRight,
-        colors: const [Color(0x00FFFFFF), Color(0x8CFFFFFF), Color(0x00FFFFFF)],
-        stops: [(p - _lebar).clamp(0.0, 1.0), p.clamp(0.0, 1.0), (p + _lebar).clamp(0.0, 1.0)],
-      ).createShader(rect),
-      child: child,
     );
   }
 }

@@ -135,10 +135,10 @@ class _KartuMasuk extends StatelessWidget {
           ExcludeSemantics(
             child: CircleAvatar(
               radius: AppSize.avatar / 2,
-              backgroundColor: warna.brandSoft,
+              backgroundColor: warna.surfaceSunken,
               child: Text(
                 inisial,
-                style: context.teks.caption.copyWith(color: warna.brand, fontWeight: FontWeight.w700),
+                style: context.teks.caption.copyWith(color: warna.ink, fontWeight: FontWeight.w600),
               ),
             ),
           ),

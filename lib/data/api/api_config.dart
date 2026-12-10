@@ -10,7 +10,7 @@ abstract final class ApiConfig {
   static const timeout = Duration(seconds: 15);
 }
 
-/// Alamat endpoint server perantara. **Masih perkiraan** — sesuaikan setelah server perantara dibuat.
+/// Alamat endpoint server perantara. **Masih perkiraan**: sesuaikan setelah server perantara dibuat.
 /// Semua GET kecuali [masuk] (kredensial tidak boleh ada di URL).
 abstract final class ApiPath {
   static const masuk = '/auth/masuk';

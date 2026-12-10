@@ -82,12 +82,9 @@ class _PanelMulai extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Halo, Dok. Saya CipCare.', style: t.display.copyWith(color: c.onBrand)),
+              Text('Halo, Dok. Saya CipCare.', style: t.display),
               const SizedBox(height: AppSpacing.s1),
-              Text(
-                'Jawaban hanya untuk dibaca, tidak mengubah data Medinfras.',
-                style: t.caption.copyWith(color: c.onBrand),
-              ),
+              Text('Jawaban hanya untuk dibaca, tidak mengubah data Medinfras.', style: t.caption),
             ],
           ),
         ),

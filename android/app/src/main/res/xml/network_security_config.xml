@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RILIS: HTTPS wajib untuk semua alamat. Satu pengecualian: server lokal di dalam perangkat
+     (127.0.0.1) yang dipakai model_viewer_plus untuk memuat model 3D CipCare.
+     Build debug memakai berkas bernama sama di src/debug yang juga mengizinkan server pengembangan. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>
