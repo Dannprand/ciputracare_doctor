@@ -72,7 +72,8 @@ void main() {
   test('lab pasien dan tren terbaca', () async {
     final repo = container.read(labRepositoryProvider);
     final lab = await repo.getLabPasien(noRegHendra);
-    expect(lab.nilaiKritis?.statusKonfirmasi, 'Belum dikonfirmasi');
+    expect(lab.kritis.single.statusKonfirmasi, 'Belum dikonfirmasi');
+    expect(lab.kritis.single.flag, LabFlag.kritisTinggi);
     expect(lab.order, hasLength(4));
     expect(lab.order.first.waktu, ['08:50', null, null, null]);
     expect(lab.order.last.selesai, isTrue);

@@ -7,9 +7,11 @@ part of 'lab.dart';
 // **************************************************************************
 
 _LabPasien _$LabPasienFromJson(Map<String, dynamic> json) => _LabPasien(
-  nilaiKritis: json['nilaiKritis'] == null
-      ? null
-      : NilaiKritis.fromJson(json['nilaiKritis'] as Map<String, dynamic>),
+  kritis:
+      (json['kritis'] as List<dynamic>?)
+          ?.map((e) => NilaiKritis.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <NilaiKritis>[],
   order:
       (json['order'] as List<dynamic>?)
           ?.map((e) => OrderLab.fromJson(e as Map<String, dynamic>))
@@ -37,7 +39,7 @@ _LabPasien _$LabPasienFromJson(Map<String, dynamic> json) => _LabPasien(
 
 Map<String, dynamic> _$LabPasienToJson(_LabPasien instance) =>
     <String, dynamic>{
-      'nilaiKritis': instance.nilaiKritis?.toJson(),
+      'kritis': instance.kritis.map((e) => e.toJson()).toList(),
       'order': instance.order.map((e) => e.toJson()).toList(),
       'hasil': instance.hasil.map((e) => e.toJson()).toList(),
       'tren': instance.tren?.toJson(),
@@ -48,17 +50,30 @@ Map<String, dynamic> _$LabPasienToJson(_LabPasien instance) =>
 _NilaiKritis _$NilaiKritisFromJson(Map<String, dynamic> json) => _NilaiKritis(
   item: json['item'] as String,
   nilai: json['nilai'] as String,
-  dilaporkan: json['dilaporkan'] as String,
-  statusKonfirmasi: json['statusKonfirmasi'] as String,
+  waktu: json['waktu'] as String?,
+  flag: $enumDecodeNullable(_$LabFlagEnumMap, json['flag']),
+  noTrx: json['noTrx'] as String?,
+  statusKonfirmasi: json['statusKonfirmasi'] as String?,
 );
 
 Map<String, dynamic> _$NilaiKritisToJson(_NilaiKritis instance) =>
     <String, dynamic>{
       'item': instance.item,
       'nilai': instance.nilai,
-      'dilaporkan': instance.dilaporkan,
+      'waktu': instance.waktu,
+      'flag': _$LabFlagEnumMap[instance.flag],
+      'noTrx': instance.noTrx,
       'statusKonfirmasi': instance.statusKonfirmasi,
     };
+
+const _$LabFlagEnumMap = {
+  LabFlag.kritis: 'kritis',
+  LabFlag.kritisTinggi: 'kritisTinggi',
+  LabFlag.kritisRendah: 'kritisRendah',
+  LabFlag.tinggi: 'tinggi',
+  LabFlag.rendah: 'rendah',
+  LabFlag.abnormal: 'abnormal',
+};
 
 _OrderLab _$OrderLabFromJson(Map<String, dynamic> json) => _OrderLab(
   noTrx: json['noTrx'] as String,
@@ -104,15 +119,6 @@ Map<String, dynamic> _$HasilLabToJson(_HasilLab instance) => <String, dynamic>{
   'rujukan': instance.rujukan,
   'sebelumnya': instance.sebelumnya,
   'flag': _$LabFlagEnumMap[instance.flag],
-};
-
-const _$LabFlagEnumMap = {
-  LabFlag.kritis: 'kritis',
-  LabFlag.kritisTinggi: 'kritisTinggi',
-  LabFlag.kritisRendah: 'kritisRendah',
-  LabFlag.tinggi: 'tinggi',
-  LabFlag.rendah: 'rendah',
-  LabFlag.abnormal: 'abnormal',
 };
 
 _TrenLab _$TrenLabFromJson(Map<String, dynamic> json) => _TrenLab(

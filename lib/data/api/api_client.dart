@@ -15,7 +15,9 @@ class SesiKedaluwarsa implements Exception {
 }
 
 /// Klien HTTP ke server perantara. Hanya GET untuk data; satu-satunya POST adalah [masuk].
-/// Galat jaringan dibiarkan naik apa adanya → `AsyncBody` menampilkan data terakhir + banner offline.
+/// Galat dari server menjadi [SesiKedaluwarsa] (401), [AksesDitolak] (403), [DataTidakDitemukan] (404), atau
+/// [GalatServer] (400, 5xx) dengan pesan `{"pesan": ...}` dari server. Galat jaringan (tanpa respons) dibiarkan
+/// naik apa adanya → `AsyncBody` menampilkan data terakhir + banner offline.
 class ApiClient {
   ApiClient({required String baseUrl, required String? Function() token, Dio? dio})
     : _dio =
@@ -77,12 +79,21 @@ class ApiClient {
       final res = await panggil();
       return res.data as T;
     } on DioException catch (e) {
-      switch (e.response?.statusCode) {
+      final status = e.response?.statusCode;
+      switch (status) {
         case 401:
           throw const SesiKedaluwarsa();
+        case 403:
+          throw AksesDitolak(_pesan(e) ?? 'Anda tidak tercatat sebagai dokter penanggung jawab pasien ini.');
         case 404:
           throw DataTidakDitemukan(_pesan(e) ?? 'Data tidak ditemukan.');
+        case 400:
+          throw GalatServer(_pesan(e) ?? 'Permintaan tidak valid.');
       }
+      if (status != null && status >= 500) {
+        throw GalatServer(_pesan(e) ?? 'Server sedang bermasalah. Coba lagi nanti.');
+      }
+      // Tanpa respons (timeout, tidak ada jaringan): galat koneksi.
       rethrow;
     }
   }

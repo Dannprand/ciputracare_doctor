@@ -188,12 +188,16 @@
     "catatan": "2 pemeriksaan lab masih diproses"
   },
   "lab": {
-    "nilaiKritis": {
-      "item": "GDS",
-      "nilai": "452 mg/dL",
-      "dilaporkan": "08:32",
-      "statusKonfirmasi": "Belum dikonfirmasi"
-    },
+    "kritis": [
+      {
+        "item": "GDS",
+        "nilai": "452 mg/dL",
+        "waktu": "08:32",
+        "flag": "kritisTinggi",
+        "noTrx": "LAC/20261028/00023",
+        "statusKonfirmasi": "Belum dikonfirmasi"
+      }
+    ],
     "order": [
       {
         "noTrx": "LAC/20261028/00031",

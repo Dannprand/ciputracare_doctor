@@ -28,17 +28,13 @@ class PasienPage extends ConsumerWidget {
     final h = header.valueOrNull;
 
     final Widget body;
-    if (header.error is DataTidakDitemukan) {
-      body = const EmptyState(
-        icon: Icons.person_search_outlined,
-        title: 'Data pasien belum tersedia',
-        message: 'Rekam pasien ini tidak ada di data contoh.',
-      );
+    if (header.error case DataTidakDitemukan(:final pesan)) {
+      body = EmptyState(icon: Icons.person_search_outlined, title: 'Data pasien belum tersedia', message: pesan);
     } else if (header.hasError && h == null) {
-      body = EmptyState(
-        icon: Icons.cloud_off_outlined,
-        title: 'Gagal memuat pasien',
-        message: 'Periksa koneksi lalu coba lagi.',
+      // Bukan DPJP (403) → "Akses ditolak"; galat server atau koneksi → bisa dicoba lagi.
+      body = keadaanGalat(
+        header.error,
+        judul: 'Gagal memuat pasien',
         onRetry: () => ref.invalidate(headerPasienProvider(noReg)),
       );
     } else if (h == null) {

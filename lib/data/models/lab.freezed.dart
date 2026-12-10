@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LabPasien {
 
- NilaiKritis? get nilaiKritis; List<OrderLab> get order; List<HasilLab> get hasil; TrenLab? get tren; List<Penunjang> get radiologi; List<Penunjang> get lainnya;
+/// Semua nilai kritis kunjungan ini (backend: array `kritis`), terbaru dulu.
+ List<NilaiKritis> get kritis; List<OrderLab> get order; List<HasilLab> get hasil; TrenLab? get tren; List<Penunjang> get radiologi; List<Penunjang> get lainnya;
 /// Create a copy of LabPasien
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,16 @@ $LabPasienCopyWith<LabPasien> get copyWith => _$LabPasienCopyWithImpl<LabPasien>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LabPasien&&(identical(other.nilaiKritis, nilaiKritis) || other.nilaiKritis == nilaiKritis)&&const DeepCollectionEquality().equals(other.order, order)&&const DeepCollectionEquality().equals(other.hasil, hasil)&&(identical(other.tren, tren) || other.tren == tren)&&const DeepCollectionEquality().equals(other.radiologi, radiologi)&&const DeepCollectionEquality().equals(other.lainnya, lainnya));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LabPasien&&const DeepCollectionEquality().equals(other.kritis, kritis)&&const DeepCollectionEquality().equals(other.order, order)&&const DeepCollectionEquality().equals(other.hasil, hasil)&&(identical(other.tren, tren) || other.tren == tren)&&const DeepCollectionEquality().equals(other.radiologi, radiologi)&&const DeepCollectionEquality().equals(other.lainnya, lainnya));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nilaiKritis,const DeepCollectionEquality().hash(order),const DeepCollectionEquality().hash(hasil),tren,const DeepCollectionEquality().hash(radiologi),const DeepCollectionEquality().hash(lainnya));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(kritis),const DeepCollectionEquality().hash(order),const DeepCollectionEquality().hash(hasil),tren,const DeepCollectionEquality().hash(radiologi),const DeepCollectionEquality().hash(lainnya));
 
 @override
 String toString() {
-  return 'LabPasien(nilaiKritis: $nilaiKritis, order: $order, hasil: $hasil, tren: $tren, radiologi: $radiologi, lainnya: $lainnya)';
+  return 'LabPasien(kritis: $kritis, order: $order, hasil: $hasil, tren: $tren, radiologi: $radiologi, lainnya: $lainnya)';
 }
 
 
@@ -48,11 +49,11 @@ abstract mixin class $LabPasienCopyWith<$Res>  {
   factory $LabPasienCopyWith(LabPasien value, $Res Function(LabPasien) _then) = _$LabPasienCopyWithImpl;
 @useResult
 $Res call({
- NilaiKritis? nilaiKritis, List<OrderLab> order, List<HasilLab> hasil, TrenLab? tren, List<Penunjang> radiologi, List<Penunjang> lainnya
+ List<NilaiKritis> kritis, List<OrderLab> order, List<HasilLab> hasil, TrenLab? tren, List<Penunjang> radiologi, List<Penunjang> lainnya
 });
 
 
-$NilaiKritisCopyWith<$Res>? get nilaiKritis;$TrenLabCopyWith<$Res>? get tren;
+$TrenLabCopyWith<$Res>? get tren;
 
 }
 /// @nodoc
@@ -65,10 +66,10 @@ class _$LabPasienCopyWithImpl<$Res>
 
 /// Create a copy of LabPasien
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? nilaiKritis = freezed,Object? order = null,Object? hasil = null,Object? tren = freezed,Object? radiologi = null,Object? lainnya = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? kritis = null,Object? order = null,Object? hasil = null,Object? tren = freezed,Object? radiologi = null,Object? lainnya = null,}) {
   return _then(_self.copyWith(
-nilaiKritis: freezed == nilaiKritis ? _self.nilaiKritis : nilaiKritis // ignore: cast_nullable_to_non_nullable
-as NilaiKritis?,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+kritis: null == kritis ? _self.kritis : kritis // ignore: cast_nullable_to_non_nullable
+as List<NilaiKritis>,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
 as List<OrderLab>,hasil: null == hasil ? _self.hasil : hasil // ignore: cast_nullable_to_non_nullable
 as List<HasilLab>,tren: freezed == tren ? _self.tren : tren // ignore: cast_nullable_to_non_nullable
 as TrenLab?,radiologi: null == radiologi ? _self.radiologi : radiologi // ignore: cast_nullable_to_non_nullable
@@ -77,18 +78,6 @@ as List<Penunjang>,
   ));
 }
 /// Create a copy of LabPasien
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$NilaiKritisCopyWith<$Res>? get nilaiKritis {
-    if (_self.nilaiKritis == null) {
-    return null;
-  }
-
-  return $NilaiKritisCopyWith<$Res>(_self.nilaiKritis!, (value) {
-    return _then(_self.copyWith(nilaiKritis: value));
-  });
-}/// Create a copy of LabPasien
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -182,10 +171,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( NilaiKritis? nilaiKritis,  List<OrderLab> order,  List<HasilLab> hasil,  TrenLab? tren,  List<Penunjang> radiologi,  List<Penunjang> lainnya)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<NilaiKritis> kritis,  List<OrderLab> order,  List<HasilLab> hasil,  TrenLab? tren,  List<Penunjang> radiologi,  List<Penunjang> lainnya)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LabPasien() when $default != null:
-return $default(_that.nilaiKritis,_that.order,_that.hasil,_that.tren,_that.radiologi,_that.lainnya);case _:
+return $default(_that.kritis,_that.order,_that.hasil,_that.tren,_that.radiologi,_that.lainnya);case _:
   return orElse();
 
 }
@@ -203,10 +192,10 @@ return $default(_that.nilaiKritis,_that.order,_that.hasil,_that.tren,_that.radio
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( NilaiKritis? nilaiKritis,  List<OrderLab> order,  List<HasilLab> hasil,  TrenLab? tren,  List<Penunjang> radiologi,  List<Penunjang> lainnya)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<NilaiKritis> kritis,  List<OrderLab> order,  List<HasilLab> hasil,  TrenLab? tren,  List<Penunjang> radiologi,  List<Penunjang> lainnya)  $default,) {final _that = this;
 switch (_that) {
 case _LabPasien():
-return $default(_that.nilaiKritis,_that.order,_that.hasil,_that.tren,_that.radiologi,_that.lainnya);case _:
+return $default(_that.kritis,_that.order,_that.hasil,_that.tren,_that.radiologi,_that.lainnya);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -223,10 +212,10 @@ return $default(_that.nilaiKritis,_that.order,_that.hasil,_that.tren,_that.radio
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( NilaiKritis? nilaiKritis,  List<OrderLab> order,  List<HasilLab> hasil,  TrenLab? tren,  List<Penunjang> radiologi,  List<Penunjang> lainnya)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<NilaiKritis> kritis,  List<OrderLab> order,  List<HasilLab> hasil,  TrenLab? tren,  List<Penunjang> radiologi,  List<Penunjang> lainnya)?  $default,) {final _that = this;
 switch (_that) {
 case _LabPasien() when $default != null:
-return $default(_that.nilaiKritis,_that.order,_that.hasil,_that.tren,_that.radiologi,_that.lainnya);case _:
+return $default(_that.kritis,_that.order,_that.hasil,_that.tren,_that.radiologi,_that.lainnya);case _:
   return null;
 
 }
@@ -238,10 +227,18 @@ return $default(_that.nilaiKritis,_that.order,_that.hasil,_that.tren,_that.radio
 @JsonSerializable()
 
 class _LabPasien implements LabPasien {
-  const _LabPasien({this.nilaiKritis, final  List<OrderLab> order = const <OrderLab>[], final  List<HasilLab> hasil = const <HasilLab>[], this.tren, final  List<Penunjang> radiologi = const <Penunjang>[], final  List<Penunjang> lainnya = const <Penunjang>[]}): _order = order,_hasil = hasil,_radiologi = radiologi,_lainnya = lainnya;
+  const _LabPasien({final  List<NilaiKritis> kritis = const <NilaiKritis>[], final  List<OrderLab> order = const <OrderLab>[], final  List<HasilLab> hasil = const <HasilLab>[], this.tren, final  List<Penunjang> radiologi = const <Penunjang>[], final  List<Penunjang> lainnya = const <Penunjang>[]}): _kritis = kritis,_order = order,_hasil = hasil,_radiologi = radiologi,_lainnya = lainnya;
   factory _LabPasien.fromJson(Map<String, dynamic> json) => _$LabPasienFromJson(json);
 
-@override final  NilaiKritis? nilaiKritis;
+/// Semua nilai kritis kunjungan ini (backend: array `kritis`), terbaru dulu.
+ final  List<NilaiKritis> _kritis;
+/// Semua nilai kritis kunjungan ini (backend: array `kritis`), terbaru dulu.
+@override@JsonKey() List<NilaiKritis> get kritis {
+  if (_kritis is EqualUnmodifiableListView) return _kritis;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_kritis);
+}
+
  final  List<OrderLab> _order;
 @override@JsonKey() List<OrderLab> get order {
   if (_order is EqualUnmodifiableListView) return _order;
@@ -285,16 +282,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LabPasien&&(identical(other.nilaiKritis, nilaiKritis) || other.nilaiKritis == nilaiKritis)&&const DeepCollectionEquality().equals(other._order, _order)&&const DeepCollectionEquality().equals(other._hasil, _hasil)&&(identical(other.tren, tren) || other.tren == tren)&&const DeepCollectionEquality().equals(other._radiologi, _radiologi)&&const DeepCollectionEquality().equals(other._lainnya, _lainnya));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LabPasien&&const DeepCollectionEquality().equals(other._kritis, _kritis)&&const DeepCollectionEquality().equals(other._order, _order)&&const DeepCollectionEquality().equals(other._hasil, _hasil)&&(identical(other.tren, tren) || other.tren == tren)&&const DeepCollectionEquality().equals(other._radiologi, _radiologi)&&const DeepCollectionEquality().equals(other._lainnya, _lainnya));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,nilaiKritis,const DeepCollectionEquality().hash(_order),const DeepCollectionEquality().hash(_hasil),tren,const DeepCollectionEquality().hash(_radiologi),const DeepCollectionEquality().hash(_lainnya));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_kritis),const DeepCollectionEquality().hash(_order),const DeepCollectionEquality().hash(_hasil),tren,const DeepCollectionEquality().hash(_radiologi),const DeepCollectionEquality().hash(_lainnya));
 
 @override
 String toString() {
-  return 'LabPasien(nilaiKritis: $nilaiKritis, order: $order, hasil: $hasil, tren: $tren, radiologi: $radiologi, lainnya: $lainnya)';
+  return 'LabPasien(kritis: $kritis, order: $order, hasil: $hasil, tren: $tren, radiologi: $radiologi, lainnya: $lainnya)';
 }
 
 
@@ -305,11 +302,11 @@ abstract mixin class _$LabPasienCopyWith<$Res> implements $LabPasienCopyWith<$Re
   factory _$LabPasienCopyWith(_LabPasien value, $Res Function(_LabPasien) _then) = __$LabPasienCopyWithImpl;
 @override @useResult
 $Res call({
- NilaiKritis? nilaiKritis, List<OrderLab> order, List<HasilLab> hasil, TrenLab? tren, List<Penunjang> radiologi, List<Penunjang> lainnya
+ List<NilaiKritis> kritis, List<OrderLab> order, List<HasilLab> hasil, TrenLab? tren, List<Penunjang> radiologi, List<Penunjang> lainnya
 });
 
 
-@override $NilaiKritisCopyWith<$Res>? get nilaiKritis;@override $TrenLabCopyWith<$Res>? get tren;
+@override $TrenLabCopyWith<$Res>? get tren;
 
 }
 /// @nodoc
@@ -322,10 +319,10 @@ class __$LabPasienCopyWithImpl<$Res>
 
 /// Create a copy of LabPasien
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? nilaiKritis = freezed,Object? order = null,Object? hasil = null,Object? tren = freezed,Object? radiologi = null,Object? lainnya = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? kritis = null,Object? order = null,Object? hasil = null,Object? tren = freezed,Object? radiologi = null,Object? lainnya = null,}) {
   return _then(_LabPasien(
-nilaiKritis: freezed == nilaiKritis ? _self.nilaiKritis : nilaiKritis // ignore: cast_nullable_to_non_nullable
-as NilaiKritis?,order: null == order ? _self._order : order // ignore: cast_nullable_to_non_nullable
+kritis: null == kritis ? _self._kritis : kritis // ignore: cast_nullable_to_non_nullable
+as List<NilaiKritis>,order: null == order ? _self._order : order // ignore: cast_nullable_to_non_nullable
 as List<OrderLab>,hasil: null == hasil ? _self._hasil : hasil // ignore: cast_nullable_to_non_nullable
 as List<HasilLab>,tren: freezed == tren ? _self.tren : tren // ignore: cast_nullable_to_non_nullable
 as TrenLab?,radiologi: null == radiologi ? _self._radiologi : radiologi // ignore: cast_nullable_to_non_nullable
@@ -335,18 +332,6 @@ as List<Penunjang>,
 }
 
 /// Create a copy of LabPasien
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$NilaiKritisCopyWith<$Res>? get nilaiKritis {
-    if (_self.nilaiKritis == null) {
-    return null;
-  }
-
-  return $NilaiKritisCopyWith<$Res>(_self.nilaiKritis!, (value) {
-    return _then(_self.copyWith(nilaiKritis: value));
-  });
-}/// Create a copy of LabPasien
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
@@ -365,7 +350,7 @@ $TrenLabCopyWith<$Res>? get tren {
 /// @nodoc
 mixin _$NilaiKritis {
 
- String get item; String get nilai; String get dilaporkan; String get statusKonfirmasi;
+ String get item; String get nilai; String? get waktu; LabFlag? get flag; String? get noTrx; String? get statusKonfirmasi;
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -378,16 +363,16 @@ $NilaiKritisCopyWith<NilaiKritis> get copyWith => _$NilaiKritisCopyWithImpl<Nila
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.dilaporkan, dilaporkan) || other.dilaporkan == dilaporkan)&&(identical(other.statusKonfirmasi, statusKonfirmasi) || other.statusKonfirmasi == statusKonfirmasi));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.waktu, waktu) || other.waktu == waktu)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx)&&(identical(other.statusKonfirmasi, statusKonfirmasi) || other.statusKonfirmasi == statusKonfirmasi));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,item,nilai,dilaporkan,statusKonfirmasi);
+int get hashCode => Object.hash(runtimeType,item,nilai,waktu,flag,noTrx,statusKonfirmasi);
 
 @override
 String toString() {
-  return 'NilaiKritis(item: $item, nilai: $nilai, dilaporkan: $dilaporkan, statusKonfirmasi: $statusKonfirmasi)';
+  return 'NilaiKritis(item: $item, nilai: $nilai, waktu: $waktu, flag: $flag, noTrx: $noTrx, statusKonfirmasi: $statusKonfirmasi)';
 }
 
 
@@ -398,7 +383,7 @@ abstract mixin class $NilaiKritisCopyWith<$Res>  {
   factory $NilaiKritisCopyWith(NilaiKritis value, $Res Function(NilaiKritis) _then) = _$NilaiKritisCopyWithImpl;
 @useResult
 $Res call({
- String item, String nilai, String dilaporkan, String statusKonfirmasi
+ String item, String nilai, String? waktu, LabFlag? flag, String? noTrx, String? statusKonfirmasi
 });
 
 
@@ -415,13 +400,15 @@ class _$NilaiKritisCopyWithImpl<$Res>
 
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? item = null,Object? nilai = null,Object? dilaporkan = null,Object? statusKonfirmasi = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? item = null,Object? nilai = null,Object? waktu = freezed,Object? flag = freezed,Object? noTrx = freezed,Object? statusKonfirmasi = freezed,}) {
   return _then(_self.copyWith(
 item: null == item ? _self.item : item // ignore: cast_nullable_to_non_nullable
 as String,nilai: null == nilai ? _self.nilai : nilai // ignore: cast_nullable_to_non_nullable
-as String,dilaporkan: null == dilaporkan ? _self.dilaporkan : dilaporkan // ignore: cast_nullable_to_non_nullable
-as String,statusKonfirmasi: null == statusKonfirmasi ? _self.statusKonfirmasi : statusKonfirmasi // ignore: cast_nullable_to_non_nullable
-as String,
+as String,waktu: freezed == waktu ? _self.waktu : waktu // ignore: cast_nullable_to_non_nullable
+as String?,flag: freezed == flag ? _self.flag : flag // ignore: cast_nullable_to_non_nullable
+as LabFlag?,noTrx: freezed == noTrx ? _self.noTrx : noTrx // ignore: cast_nullable_to_non_nullable
+as String?,statusKonfirmasi: freezed == statusKonfirmasi ? _self.statusKonfirmasi : statusKonfirmasi // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -506,10 +493,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String item,  String nilai,  String dilaporkan,  String statusKonfirmasi)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx,  String? statusKonfirmasi)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NilaiKritis() when $default != null:
-return $default(_that.item,_that.nilai,_that.dilaporkan,_that.statusKonfirmasi);case _:
+return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.statusKonfirmasi);case _:
   return orElse();
 
 }
@@ -527,10 +514,10 @@ return $default(_that.item,_that.nilai,_that.dilaporkan,_that.statusKonfirmasi);
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String item,  String nilai,  String dilaporkan,  String statusKonfirmasi)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx,  String? statusKonfirmasi)  $default,) {final _that = this;
 switch (_that) {
 case _NilaiKritis():
-return $default(_that.item,_that.nilai,_that.dilaporkan,_that.statusKonfirmasi);case _:
+return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.statusKonfirmasi);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -547,10 +534,10 @@ return $default(_that.item,_that.nilai,_that.dilaporkan,_that.statusKonfirmasi);
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String item,  String nilai,  String dilaporkan,  String statusKonfirmasi)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx,  String? statusKonfirmasi)?  $default,) {final _that = this;
 switch (_that) {
 case _NilaiKritis() when $default != null:
-return $default(_that.item,_that.nilai,_that.dilaporkan,_that.statusKonfirmasi);case _:
+return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.statusKonfirmasi);case _:
   return null;
 
 }
@@ -562,13 +549,15 @@ return $default(_that.item,_that.nilai,_that.dilaporkan,_that.statusKonfirmasi);
 @JsonSerializable()
 
 class _NilaiKritis implements NilaiKritis {
-  const _NilaiKritis({required this.item, required this.nilai, required this.dilaporkan, required this.statusKonfirmasi});
+  const _NilaiKritis({required this.item, required this.nilai, this.waktu, this.flag, this.noTrx, this.statusKonfirmasi});
   factory _NilaiKritis.fromJson(Map<String, dynamic> json) => _$NilaiKritisFromJson(json);
 
 @override final  String item;
 @override final  String nilai;
-@override final  String dilaporkan;
-@override final  String statusKonfirmasi;
+@override final  String? waktu;
+@override final  LabFlag? flag;
+@override final  String? noTrx;
+@override final  String? statusKonfirmasi;
 
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
@@ -583,16 +572,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.dilaporkan, dilaporkan) || other.dilaporkan == dilaporkan)&&(identical(other.statusKonfirmasi, statusKonfirmasi) || other.statusKonfirmasi == statusKonfirmasi));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.waktu, waktu) || other.waktu == waktu)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx)&&(identical(other.statusKonfirmasi, statusKonfirmasi) || other.statusKonfirmasi == statusKonfirmasi));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,item,nilai,dilaporkan,statusKonfirmasi);
+int get hashCode => Object.hash(runtimeType,item,nilai,waktu,flag,noTrx,statusKonfirmasi);
 
 @override
 String toString() {
-  return 'NilaiKritis(item: $item, nilai: $nilai, dilaporkan: $dilaporkan, statusKonfirmasi: $statusKonfirmasi)';
+  return 'NilaiKritis(item: $item, nilai: $nilai, waktu: $waktu, flag: $flag, noTrx: $noTrx, statusKonfirmasi: $statusKonfirmasi)';
 }
 
 
@@ -603,7 +592,7 @@ abstract mixin class _$NilaiKritisCopyWith<$Res> implements $NilaiKritisCopyWith
   factory _$NilaiKritisCopyWith(_NilaiKritis value, $Res Function(_NilaiKritis) _then) = __$NilaiKritisCopyWithImpl;
 @override @useResult
 $Res call({
- String item, String nilai, String dilaporkan, String statusKonfirmasi
+ String item, String nilai, String? waktu, LabFlag? flag, String? noTrx, String? statusKonfirmasi
 });
 
 
@@ -620,13 +609,15 @@ class __$NilaiKritisCopyWithImpl<$Res>
 
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? item = null,Object? nilai = null,Object? dilaporkan = null,Object? statusKonfirmasi = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? item = null,Object? nilai = null,Object? waktu = freezed,Object? flag = freezed,Object? noTrx = freezed,Object? statusKonfirmasi = freezed,}) {
   return _then(_NilaiKritis(
 item: null == item ? _self.item : item // ignore: cast_nullable_to_non_nullable
 as String,nilai: null == nilai ? _self.nilai : nilai // ignore: cast_nullable_to_non_nullable
-as String,dilaporkan: null == dilaporkan ? _self.dilaporkan : dilaporkan // ignore: cast_nullable_to_non_nullable
-as String,statusKonfirmasi: null == statusKonfirmasi ? _self.statusKonfirmasi : statusKonfirmasi // ignore: cast_nullable_to_non_nullable
-as String,
+as String,waktu: freezed == waktu ? _self.waktu : waktu // ignore: cast_nullable_to_non_nullable
+as String?,flag: freezed == flag ? _self.flag : flag // ignore: cast_nullable_to_non_nullable
+as LabFlag?,noTrx: freezed == noTrx ? _self.noTrx : noTrx // ignore: cast_nullable_to_non_nullable
+as String?,statusKonfirmasi: freezed == statusKonfirmasi ? _self.statusKonfirmasi : statusKonfirmasi // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

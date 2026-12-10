@@ -77,9 +77,9 @@ class _TrenPageState extends ConsumerState<TrenPage> {
                   padding: EdgeInsets.all(AppSpacing.s8),
                   child: Center(child: CircularProgressIndicator()),
                 ),
-                error: (e, _) => EmptyState(
-                  icon: Icons.cloud_off_outlined,
-                  title: 'Gagal memuat tren',
+                error: (e, _) => keadaanGalat(
+                  e,
+                  judul: 'Gagal memuat tren',
                   onRetry: () => ref.invalidate(trenLabProvider((noReg: widget.noReg, item: _item))),
                 ),
                 data: (t) => t == null || t.titik.isEmpty

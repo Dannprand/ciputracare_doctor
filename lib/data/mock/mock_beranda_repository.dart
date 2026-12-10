@@ -35,8 +35,9 @@ class MockBerandaRepository implements BerandaRepository {
       final rekam = await _rekam(p);
       if (rekam == null) continue;
 
-      final kritis = rekam.lab.nilaiKritis;
-      if (kritis != null && kritis.statusKonfirmasi.startsWith('Belum')) {
+      // Status konfirmasi tidak diketahui dianggap belum dikonfirmasi.
+      final kritis = rekam.lab.kritis.where((k) => k.statusKonfirmasi?.startsWith('Belum') ?? true).firstOrNull;
+      if (kritis != null) {
         perhatian.add((
           ItemPerhatian(
             jenis: JenisPerhatian.nilaiKritis,

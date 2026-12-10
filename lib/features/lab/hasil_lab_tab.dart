@@ -61,13 +61,11 @@ class _HasilLabTabState extends ConsumerState<HasilLabTab> {
   List<Widget> _lab(LabPasien l) {
     final luar = l.hasil.where((h) => h.diLuarRujukan).length;
     return [
-      if (l.nilaiKritis != null) ...[
-        BannerKritis(
-          kritis: l.nilaiKritis!,
-          onTap: () => context.push(Routes.labTren(widget.noReg, l.nilaiKritis!.item)),
-        ),
-        const SizedBox(height: AppSpacing.s4),
+      for (final (i, k) in l.kritis.indexed) ...[
+        if (i > 0) const SizedBox(height: AppSpacing.s2),
+        BannerKritis(kritis: k, onTap: () => context.push(Routes.labTren(widget.noReg, k.item))),
       ],
+      if (l.kritis.isNotEmpty) const SizedBox(height: AppSpacing.s4),
       if (l.hasil.isNotEmpty) ...[
         ListCard(
           children: [
@@ -130,7 +128,9 @@ class _HasilLabTabState extends ConsumerState<HasilLabTab> {
   ];
 }
 
-/// Nilai kritis + status konfirmasi dari Medinfras. Konfirmasi tidak dilakukan di aplikasi.
+/// Nilai kritis + status konfirmasi dari Medinfras bila ada. Konfirmasi tidak dilakukan di aplikasi.
+/// Merah penuh bila belum dikonfirmasi **atau statusnya tidak diketahui** (backend tidak mengirim status):
+/// nilai kritis lebih aman terlalu menonjol daripada terlewat.
 class BannerKritis extends StatelessWidget {
   const BannerKritis({super.key, required this.kritis, this.onTap});
 
@@ -139,7 +139,9 @@ class BannerKritis extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final belum = kritis.statusKonfirmasi.toLowerCase().startsWith('belum');
+    final status = kritis.statusKonfirmasi;
+    final belum = status == null || status.toLowerCase().startsWith('belum');
+    final keterangan = [if (kritis.waktu != null) 'Lab ${kritis.waktu}', if (status != null) status.toLowerCase()].join(' · ');
     final fg = belum ? context.warna.onDanger : context.warna.dangerStrong;
     return SurfaceCard(
       tone: belum ? CardTone.dangerSolid : CardTone.danger,
@@ -153,10 +155,7 @@ class BannerKritis extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Kritis: ${kritis.item} ${kritis.nilai}', style: context.teks.section.copyWith(color: fg)),
-                Text(
-                  'Lab ${kritis.dilaporkan} · ${kritis.statusKonfirmasi.toLowerCase()}',
-                  style: context.teks.caption.copyWith(color: fg),
-                ),
+                if (keterangan.isNotEmpty) Text(keterangan, style: context.teks.caption.copyWith(color: fg)),
               ],
             ),
           ),

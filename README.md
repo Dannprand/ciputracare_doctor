@@ -28,7 +28,7 @@ Opsi build (`--dart-define`):
 | Opsi | Bawaan | Arti |
 |---|---|---|
 | `USE_MOCK=false` | `true` | Pakai `Api*Repository` (server perantara) alih-alih data contoh |
-| `API_BASE_URL=https://…` | kosong | Alamat server perantara; endpoint ada di `lib/data/api/api_config.dart` (masih perkiraan) |
+| `API_BASE_URL=https://…` | kosong | Alamat backend `ciputracare_backend_php`, tanpa `/api` kecuali backend dipasang di subfolder itu (lokal di emulator Android: `http://10.0.2.2:5081`); endpoint ada di `lib/data/api/api_config.dart` |
 | `LAYAR_AMAN=false` | `true` | **Hanya debug:** matikan `FLAG_SECURE` supaya bisa screenshot untuk mencocokkan desain. Diabaikan di build release |
 
 Ikon aplikasi: `dart run flutter_launcher_icons` (sumber `assets/launcher/app_icon.png`, sementara dari logo 256 px).
@@ -79,7 +79,8 @@ Untuk sumber data asli cukup menambah `Api*Repository` dan mengganti provider; t
 
 ## Belum dikerjakan
 
-- Server perantara. Kerangka `Api*Repository` sudah ada (`lib/data/api/`); path endpoint perlu disesuaikan.
+- Uji dengan data nyata: `Api*Repository` (`lib/data/api/`) sudah sesuai backend `ciputracare_backend_php`, tetapi belum
+  diuji ke database Medinfras uji (lihat `CHECKPOINT_BACKEND_PHP.md` di folder induk).
 - Notifikasi push (FCM/APNs). Sekarang: notifikasi lokal (lab kritis, pasien IGD baru) dengan teks umum tanpa
   nama pasien, hanya selama aplikasi berjalan (muat ulang tiap 2 menit).
 - Application ID resmi (masih `com.example.ciputracare_doctor`) dan ikon 1024×1024 resmi.

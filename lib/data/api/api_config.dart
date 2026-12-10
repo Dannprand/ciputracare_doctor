@@ -1,5 +1,7 @@
 /// Pilihan sumber data saat build:
-/// `flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://server-perantara.rs/api`
+/// `flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://server-perantara.rs`
+/// Rute backend tidak berawalan `/api`; tambahkan `/api` di akhir hanya bila backend dipasang di subfolder itu.
+/// Emulator Android ke backend lokal: `API_BASE_URL=http://10.0.2.2:5081`.
 abstract final class ApiConfig {
   /// `true` (bawaan) → data contoh di assets/mock; `false` → server perantara.
   static const useMock = bool.fromEnvironment('USE_MOCK', defaultValue: true);
@@ -10,7 +12,7 @@ abstract final class ApiConfig {
   static const timeout = Duration(seconds: 15);
 }
 
-/// Alamat endpoint server perantara. **Masih perkiraan**: sesuaikan setelah server perantara dibuat.
+/// Alamat endpoint backend `ciputracare_backend_php` (lihat `routes/api.php` dan README backend).
 /// Semua GET kecuali [masuk] (kredensial tidak boleh ada di URL).
 abstract final class ApiPath {
   static const masuk = '/auth/masuk';

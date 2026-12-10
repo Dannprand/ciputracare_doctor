@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:ciputracare_doctor/data/api/api_client.dart';
 import 'package:ciputracare_doctor/data/api/api_config.dart';
 import 'package:ciputracare_doctor/data/api/api_repositories.dart';
+import 'package:ciputracare_doctor/data/models/lab.dart';
 import 'package:ciputracare_doctor/data/repositories/auth_repository.dart';
 import 'package:ciputracare_doctor/data/repositories/repository_exception.dart';
 import 'package:dio/dio.dart';
@@ -32,6 +33,16 @@ class _ServerPalsu implements HttpClientAdapter {
       },
     );
   }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+/// Server tidak terjangkau: tidak ada respons HTTP sama sekali.
+class _Putus implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) =>
+      throw DioException.connectionError(requestOptions: options, reason: 'tidak ada jaringan');
 
   @override
   void close({bool force = false}) {}
@@ -74,6 +85,66 @@ void main() {
     expect(ApiIgdRepository(api).getKajianAwal(noReg), throwsA(isA<DataTidakDitemukan>()));
     expect(await ApiLabRepository(api).getTren(noReg, 'GDS'), isNull);
     expect(ApiIgdRepository(api).getHeader(noReg), throwsA(isA<SesiKedaluwarsa>()));
+  });
+
+  test('403 → AksesDitolak, 400/5xx → GalatServer, dengan pesan dari server', () async {
+    final api = klien({
+      ApiPath.header(noReg): (403, {'pesan': 'Anda tidak tercatat sebagai dokter penanggung jawab pasien ini.'}),
+      ApiPath.cppt(noReg): (400, {'pesan': 'Filter tidak dikenal.'}),
+      ApiPath.lab(noReg): (503, {'pesan': 'Server belum dapat mengakses database. Hubungi IT atau coba lagi nanti.'}),
+      ApiPath.disposisi(noReg): (500, null),
+    });
+    final igd = ApiIgdRepository(api);
+    await expectLater(
+      igd.getHeader(noReg),
+      throwsA(isA<AksesDitolak>().having((e) => e.pesan, 'pesan', contains('penanggung jawab'))),
+    );
+    await expectLater(igd.getCppt(noReg), throwsA(isA<GalatServer>().having((e) => e.pesan, 'pesan', 'Filter tidak dikenal.')));
+    await expectLater(
+      ApiLabRepository(api).getLabPasien(noReg),
+      throwsA(isA<GalatServer>().having((e) => e.pesan, 'pesan', startsWith('Server belum dapat mengakses database'))),
+    );
+    await expectLater(igd.getDisposisi(noReg), throwsA(isA<GalatServer>()));
+  });
+
+  test('lab pasien: array kritis dari backend terbaca (bentuk dari snapshot backend)', () async {
+    final api = klien({
+      ApiPath.lab(noReg): (
+        200,
+        {
+          'kritis': [
+            {
+              'item': 'Kalium',
+              'flag': 'kritisTinggi',
+              'noTrx': 'TRX/1',
+              'nilai': '6,8 mmol/L',
+              'waktu': '30 Okt 2026 · 07:30',
+              'kunci': 'TRX/1|Kalium',
+            },
+            {'item': 'Natrium', 'flag': 'kritisRendah', 'noTrx': 'TRX/1', 'nilai': '118 mmol/L', 'waktu': null, 'kunci': 'TRX/1|Natrium'},
+          ],
+          'order': <Object>[],
+          'hasil': <Object>[],
+          'radiologi': <Object>[],
+          'lainnya': <Object>[],
+          'tren': null,
+        },
+      ),
+    });
+    final lab = await ApiLabRepository(api).getLabPasien(noReg);
+    expect(lab.kritis, hasLength(2));
+    expect(lab.kritis.first.item, 'Kalium');
+    expect(lab.kritis.first.nilai, '6,8 mmol/L');
+    expect(lab.kritis.first.waktu, '30 Okt 2026 · 07:30');
+    expect(lab.kritis.first.flag, LabFlag.kritisTinggi);
+    expect(lab.kritis.first.statusKonfirmasi, isNull);
+    expect(lab.kritis.last.flag, LabFlag.kritisRendah);
+  });
+
+  test('tanpa respons (koneksi putus) tetap DioException', () async {
+    final dio = Dio(BaseOptions(baseUrl: 'https://perantara.test'))..httpClientAdapter = _Putus();
+    final api = ApiClient(baseUrl: '', token: () => token, dio: dio);
+    await expectLater(ApiProfilRepository(api).getDokter(), throwsA(isA<DioException>()));
   });
 
   test('masuk: satu-satunya POST; 401 → LoginGagal dengan pesan server', () async {

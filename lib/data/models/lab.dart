@@ -10,7 +10,8 @@ enum LabFlag { kritis, kritisTinggi, kritisRendah, tinggi, rendah, abnormal }
 @freezed
 abstract class LabPasien with _$LabPasien {
   const factory LabPasien({
-    NilaiKritis? nilaiKritis,
+    /// Semua nilai kritis kunjungan ini (backend: array `kritis`), terbaru dulu.
+    @Default(<NilaiKritis>[]) List<NilaiKritis> kritis,
     @Default(<OrderLab>[]) List<OrderLab> order,
     @Default(<HasilLab>[]) List<HasilLab> hasil,
     TrenLab? tren,
@@ -21,14 +22,19 @@ abstract class LabPasien with _$LabPasien {
   factory LabPasien.fromJson(Map<String, dynamic> json) => _$LabPasienFromJson(json);
 }
 
-/// Nilai kritis + status konfirmasinya dari Medinfras (tidak dikonfirmasi lewat aplikasi).
+/// Satu nilai kritis. Bentuk sama dengan item `kritis` dari `GET /pasien/{noReg}/lab`:
+/// `{item, nilai, waktu, flag, noTrx}` (mis. Kalium · "6,8 mmol/L" · "30 Okt 2026 · 07:30").
+/// [statusKonfirmasi] hanya ada bila sumber data mengirimnya; backend Medinfras saat ini tidak mengirim,
+/// jadi aplikasi tidak menampilkan status konfirmasi yang tidak diketahui (dan tidak mengonfirmasi apa pun).
 @freezed
 abstract class NilaiKritis with _$NilaiKritis {
   const factory NilaiKritis({
     required String item,
     required String nilai,
-    required String dilaporkan,
-    required String statusKonfirmasi,
+    String? waktu,
+    LabFlag? flag,
+    String? noTrx,
+    String? statusKonfirmasi,
   }) = _NilaiKritis;
 
   factory NilaiKritis.fromJson(Map<String, dynamic> json) => _$NilaiKritisFromJson(json);
