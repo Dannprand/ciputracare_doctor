@@ -21,9 +21,9 @@ void main() {
 
   group('InfoRow', () {
     testWidgets('label + isi; data memakai huruf mono', (tester) async {
-      await pumpThemed(tester, const InfoRow(label: 'No. RM', value: '00-03-17-42', data: true));
+      await pumpThemed(tester, const InfoRow(label: 'No. RM', value: '99-48-91-27', data: true));
       expect(find.text('No. RM'), findsOneWidget);
-      expect(tester.widget<Text>(find.text('00-03-17-42')).style, AppText.terang.data);
+      expect(tester.widget<Text>(find.text('99-48-91-27')).style, AppText.terang.data);
     });
 
     testWidgets('isi kosong ditulis –', (tester) async {

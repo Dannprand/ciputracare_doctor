@@ -22,8 +22,8 @@ void main() {
   }
 
   test('jenis PPA dari nama/peran', () {
-    expect(JenisPpa.dari(_c('dr. Andreas Wijaya · Dokter IGD')), JenisPpa.dokter);
-    expect(JenisPpa.dari(_c('Ns. Rudi Hartanto · Perawat')), JenisPpa.perawat);
+    expect(JenisPpa.dari(_c('Dokter Dummy IT · Dokter IGD')), JenisPpa.dokter);
+    expect(JenisPpa.dari(_c('Perawat Dummy 1 · Perawat')), JenisPpa.perawat);
     expect(JenisPpa.dari(_c('Sari · Ahli gizi')), JenisPpa.lainnya);
   });
 
@@ -57,12 +57,12 @@ void main() {
     await tester.tap(find.text('Perawat · 1'));
     await settle(tester);
     expect(find.byType(KartuCppt), findsOneWidget);
-    expect(find.text('Ns. Rudi Hartanto · Perawat'), findsOneWidget);
+    expect(find.text('Perawat Dummy 1 · Perawat'), findsOneWidget);
 
     await tester.tap(find.text('Dokter · 1'));
     await settle(tester);
-    expect(find.text('dr. Andreas Wijaya · Dokter IGD'), findsOneWidget);
-    expect(find.text('Ns. Rudi Hartanto · Perawat'), findsNothing);
+    expect(find.text('Dokter Dummy IT · Dokter IGD'), findsOneWidget);
+    expect(find.text('Perawat Dummy 1 · Perawat'), findsNothing);
 
     await tester.tap(find.text('Semua PPA · 2'));
     await settle(tester);

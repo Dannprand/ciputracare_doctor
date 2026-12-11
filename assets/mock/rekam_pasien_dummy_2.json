@@ -2,8 +2,8 @@
   "_catatan": "Data FIKTIF satu pasien IGD lengkap (dipakai di semua layar halaman pasien).",
   "header": {
     "noReg": "EMR/20261028/00002",
-    "noRm": "00-03-17-42",
-    "nama": "Hendra Kusuma",
+    "noRm": "99-48-91-27",
+    "nama": "Pasien Dummy 2",
     "umur": "36 th",
     "jk": "L",
     "bed": "Bed 2",
@@ -45,7 +45,7 @@
       "fastTrack": false
     },
     "pengkajianPerawat": {
-      "oleh": "Ns. Rudi Hartanto · 07:12",
+      "oleh": "Perawat Dummy 1 · 07:12",
       "caraDatang": "Berjalan",
       "rujukan": "Datang sendiri",
       "abcde": {
@@ -160,7 +160,7 @@
   },
   "cppt": [
     {
-      "ppa": "dr. Andreas Wijaya · Dokter IGD",
+      "ppa": "Dokter Dummy IT · Dokter IGD",
       "waktu": "Hari ini, 08:40",
       "status": "Terverifikasi",
       "S": "Masih BAB cair 2× sejak datang, mual berkurang.",
@@ -169,7 +169,7 @@
       "P": "RL 500 ml/jam × 2, KCl drip, ondansetron 4 mg IV, GDS ulang 10:00."
     },
     {
-      "ppa": "Ns. Rudi Hartanto · Perawat",
+      "ppa": "Perawat Dummy 1 · Perawat",
       "waktu": "Hari ini, 07:30",
       "status": "Belum diverifikasi",
       "S": "BAB cair 8× sejak pagi, mual.",
@@ -182,7 +182,7 @@
     "status": "Belum diproses",
     "rencana": "Pengantar rawat inap",
     "ruang": "6 West · kelas 1",
-    "dpjp": "dr. Lina Gunawan, Sp.PD",
+    "dpjp": "Dokter Dummy IT 2, Sp.PD",
     "penjamin": "Admedika · aktif",
     "indikasi": "Dehidrasi, hipokalemia, AKI",
     "catatan": "2 pemeriksaan lab masih diproses"
@@ -211,7 +211,7 @@
         ],
         "status": "Menunggu sampel",
         "item": [],
-        "pengirim": "dr. Andreas Wijaya · IGD",
+        "pengirim": "Dokter Dummy IT · IGD",
         "sampel": "Darah vena"
       },
       {
@@ -227,7 +227,7 @@
         ],
         "status": "Diproses · ±09:30",
         "item": [],
-        "pengirim": "dr. Andreas Wijaya · IGD",
+        "pengirim": "Dokter Dummy IT · IGD",
         "sampel": "Urin & feses"
       },
       {
@@ -246,8 +246,8 @@
           "GDS",
           "HbA1c"
         ],
-        "pengirim": "dr. Andreas Wijaya · IGD",
-        "pemeriksa": "dr. Maria Lestari, Sp.PK",
+        "pengirim": "Dokter Dummy IT · IGD",
+        "pemeriksa": "Dokter Dummy IT 3, Sp.PK",
         "sampel": "Darah vena · diambil 08:12"
       },
       {
@@ -273,8 +273,8 @@
           "CRP kuantitatif",
           "Kreatinin"
         ],
-        "pengirim": "dr. Andreas Wijaya · IGD",
-        "pemeriksa": "dr. Maria Lestari, Sp.PK",
+        "pengirim": "Dokter Dummy IT · IGD",
+        "pemeriksa": "Dokter Dummy IT 3, Sp.PK",
         "sampel": "Darah vena · diambil 07:35"
       }
     ],
@@ -412,7 +412,7 @@
         "jenis": "Masuk",
         "dari": null,
         "ke": "IGD · Bed 2",
-        "dokter": "dr. Andreas Wijaya",
+        "dokter": "Dokter Dummy IT",
         "keterangan": null
       }
     ],

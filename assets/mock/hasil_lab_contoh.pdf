@@ -12,22 +12,22 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 3478 >>
+<< /Length 3475 >>
 stream
 BT /F1 13.0 Tf 40.0 800.0 Td (CIPUTRA HOSPITAL SURABAYA - INSTALASI LABORATORIUM) Tj ET
 BT /F1 9.0 Tf 40.0 782.0 Td (DATA CONTOH FIKTIF - BUKAN HASIL PEMERIKSAAN SEBENARNYA) Tj ET
 BT /F1 10.0 Tf 40.0 756.0 Td (No. Transaksi) Tj ET
 BT /F1 10.0 Tf 150.0 756.0 Td (: LAC/20261028/00018) Tj ET
 BT /F1 10.0 Tf 40.0 741.0 Td (Nama) Tj ET
-BT /F1 10.0 Tf 150.0 741.0 Td (: Hendra Kusuma \(L, 36 th\)) Tj ET
+BT /F1 10.0 Tf 150.0 741.0 Td (: Pasien Dummy 2 \(L, 36 th\)) Tj ET
 BT /F1 10.0 Tf 40.0 726.0 Td (No. RM) Tj ET
-BT /F1 10.0 Tf 150.0 726.0 Td (: 00-03-17-42) Tj ET
+BT /F1 10.0 Tf 150.0 726.0 Td (: 99-48-91-27) Tj ET
 BT /F1 10.0 Tf 40.0 711.0 Td (No. Registrasi) Tj ET
 BT /F1 10.0 Tf 150.0 711.0 Td (: EMR/20261028/00002) Tj ET
 BT /F1 10.0 Tf 40.0 696.0 Td (Pengirim) Tj ET
-BT /F1 10.0 Tf 150.0 696.0 Td (: dr. Andreas Wijaya - IGD) Tj ET
+BT /F1 10.0 Tf 150.0 696.0 Td (: Dokter Dummy IT - IGD) Tj ET
 BT /F1 10.0 Tf 40.0 681.0 Td (Pemeriksa) Tj ET
-BT /F1 10.0 Tf 150.0 681.0 Td (: dr. Maria Lestari, Sp.PK) Tj ET
+BT /F1 10.0 Tf 150.0 681.0 Td (: Dokter Dummy IT 3, Sp.PK) Tj ET
 BT /F1 10.0 Tf 40.0 666.0 Td (Sampel) Tj ET
 BT /F1 10.0 Tf 150.0 666.0 Td (: Darah vena - diambil 28 Okt 2026 07:35) Tj ET
 BT /F1 10.0 Tf 40.0 651.0 Td (Validasi) Tj ET
@@ -98,5 +98,5 @@ xref
 trailer
 << /Size 6 /Root 1 0 R >>
 startxref
-3867
+3865
 %%EOF

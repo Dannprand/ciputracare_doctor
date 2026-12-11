@@ -15,7 +15,7 @@ class MockJsonSource {
   static const pasienIgdAsset = 'assets/mock/pasien_igd.json';
 
   /// No. registrasi → file rekam. Pasien lain di daftar belum punya rekam fiktif.
-  static const rekamAssets = {'EMR/20261028/00002': 'assets/mock/rekam_hendra_kusuma.json'};
+  static const rekamAssets = {'EMR/20261028/00002': 'assets/mock/rekam_pasien_dummy_2.json'};
 
   Future<Map<String, dynamic>> load(String asset) async {
     final cached = _cache[asset];

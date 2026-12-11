@@ -11,14 +11,14 @@ void main() {
       tester,
       PageHeader(
         title: 'Pasien IGD',
-        subtitle: 'Rabu, 28 Okt · dr. Andreas Wijaya',
+        subtitle: 'Rabu, 28 Okt · Dokter Dummy IT',
         label: 'Emergency Unit',
         badgeCount: 4,
         onNotifikasi: () => dibuka = true,
       ),
     );
     expect(find.text('Pasien IGD'), findsOneWidget);
-    expect(find.text('Rabu, 28 Okt · dr. Andreas Wijaya'), findsOneWidget);
+    expect(find.text('Rabu, 28 Okt · Dokter Dummy IT'), findsOneWidget);
     expect(find.text('Emergency Unit'), findsOneWidget);
     expect(find.text('4'), findsOneWidget);
     expect(find.bySemanticsLabel('Notifikasi, 4 belum dibaca'), findsOneWidget);

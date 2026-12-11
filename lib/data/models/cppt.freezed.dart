@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Cppt {
 
-/// PPA penulis, mis. "dr. Andreas Wijaya · Dokter IGD".
+/// PPA penulis, mis. "Dokter Dummy IT · Dokter IGD".
  String get ppa; String get waktu; String get status;@JsonKey(name: 'S') String get s;@JsonKey(name: 'O') String get o;@JsonKey(name: 'A') String get a;@JsonKey(name: 'P') String get p;
 /// Create a copy of Cppt
 /// with the given fields replaced by the non-null parameter values.
@@ -219,7 +219,7 @@ class _Cppt extends Cppt {
   const _Cppt({required this.ppa, required this.waktu, required this.status, @JsonKey(name: 'S') required this.s, @JsonKey(name: 'O') required this.o, @JsonKey(name: 'A') required this.a, @JsonKey(name: 'P') required this.p}): super._();
   factory _Cppt.fromJson(Map<String, dynamic> json) => _$CpptFromJson(json);
 
-/// PPA penulis, mis. "dr. Andreas Wijaya · Dokter IGD".
+/// PPA penulis, mis. "Dokter Dummy IT · Dokter IGD".
 @override final  String ppa;
 @override final  String waktu;
 @override final  String status;

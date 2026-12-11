@@ -18,7 +18,7 @@ enum JenisPpa {
 
   final String label;
 
-  /// Dari "dr. Andreas Wijaya · Dokter IGD" / "Ns. Rudi Hartanto · Perawat".
+  /// Dari "Dokter Dummy IT · Dokter IGD" / "Perawat Dummy 1 · Perawat".
   static JenisPpa dari(Cppt c) {
     final ppa = c.ppa.toLowerCase();
     if (ppa.startsWith('dr.') || ppa.contains('dokter')) return dokter;

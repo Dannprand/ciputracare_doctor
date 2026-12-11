@@ -28,21 +28,21 @@ void main() {
 
     await tester.tap(find.text('Rawat inap · 1'));
     await settle(tester);
-    expect(find.text('Rina Wulandari'), findsOneWidget);
-    expect(find.text('Siti Rahmawati'), findsNothing);
+    expect(find.text('Pasien Dummy 5'), findsOneWidget);
+    expect(find.text('Pasien Dummy 1'), findsNothing);
     expect(find.text('Hari ke-3'), findsOneWidget);
 
     await tester.tap(find.text('Semua · 5'));
-    await tester.enterText(find.byType(TextField), '0005');
+    await tester.enterText(find.byType(TextField), '9937');
     await settle(tester);
-    expect(find.text('Bambang Santoso'), findsOneWidget);
-    expect(find.text('Rina Wulandari'), findsNothing);
+    expect(find.text('Pasien Dummy 6'), findsOneWidget);
+    expect(find.text('Pasien Dummy 5'), findsNothing);
   });
 
   testWidgets('ketuk pasien → halaman pasien', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.pasienSaya);
-    await tester.tap(find.text('Hendra Kusuma'));
+    await tester.tap(find.text('Pasien Dummy 2'));
     await settle(tester);
     expect(find.text('Kajian awal'), findsWidgets);
   });

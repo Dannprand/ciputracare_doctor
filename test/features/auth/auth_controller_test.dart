@@ -43,7 +43,7 @@ void main() {
     await c.read(authControllerProvider.notifier).masuk('d0412', 'rahasia', ingat: false);
     final s = c.read(authControllerProvider);
     expect(s.status, AuthStatus.masuk);
-    expect(s.dokter?.nama, 'dr. Andreas Wijaya');
+    expect(s.dokter?.nama, 'Dokter Dummy IT');
     expect(s.perluBuatPin, isFalse);
     expect(store.values, isEmpty);
   });

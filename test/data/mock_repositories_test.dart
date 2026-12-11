@@ -24,7 +24,7 @@ void main() {
     final pasien = await container.read(igdRepositoryProvider).getDaftarPasien();
     expect(pasien, hasLength(3));
     expect(pasien.every((p) => p.milikSaya), isTrue);
-    expect(pasien.map((p) => p.nama), isNot(contains('Kevin Hartono')));
+    expect(pasien.map((p) => p.nama), isNot(contains('Pasien Dummy 3')));
     expect(pasien[1].statusTone, StatusTone.lab);  });
 
   test('notifikasi terbaca', () async {
@@ -36,7 +36,7 @@ void main() {
 
   test('header pasien: vital terpisah dari jam & abnormal', () async {
     final header = await container.read(igdRepositoryProvider).getHeader(noRegHendra);
-    expect(header.nama, 'Hendra Kusuma');
+    expect(header.nama, 'Pasien Dummy 2');
     expect(header.vital.jam, '07:20');
     expect(header.vital.nilai.keys, ['GCS', 'TD', 'HR', 'RR', 'Suhu', 'SpO2', 'Nyeri', 'BMI']);
     expect(header.vital.isAbnormal('TD'), isTrue);
@@ -114,7 +114,7 @@ void main() {
     final repo = container.read(labRepositoryProvider);
     final order = await repo.getOrderSaya();
     expect(order, hasLength(3));
-    expect(order.where((o) => !o.bisaDibuka).single.nama, 'Yohanes Setiadi');
+    expect(order.where((o) => !o.bisaDibuka).single.nama, 'Pasien Dummy 7');
     for (final o in order) {
       expect((await repo.getLaporanOrder(o.noTrx)).laporan.noOrder, o.noTrx);
     }
@@ -127,7 +127,7 @@ void main() {
     expect(jadwal.map((j) => j.id), [7, 9]);
     expect(jadwal.first.cito, isTrue);
     expect(jadwal.first.jam, '13:00–14:30');
-    expect((await repo.getDetail(9)).tim.single.nama, 'dr. Andreas Wijaya');
+    expect((await repo.getDetail(9)).tim.single.nama, 'Dokter Dummy IT');
     await expectLater(repo.getDetail(1), throwsA(isA<DataTidakDitemukan>()));
   });
 }

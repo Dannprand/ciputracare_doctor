@@ -28,6 +28,6 @@ void main() {
     expect(find.text('Bed 2'), findsOneWidget);
     expect(find.text('36 tahun'), findsOneWidget);
     expect(find.text('Laki-laki'), findsOneWidget);
-    expect(find.text('RM 00-03-17-42', findRichText: true), findsOneWidget);
+    expect(find.text('RM 99-48-91-27', findRichText: true), findsOneWidget);
   });
 }

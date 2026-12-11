@@ -10,7 +10,7 @@ abstract class Cppt with _$Cppt {
   const Cppt._();
 
   const factory Cppt({
-    /// PPA penulis, mis. "dr. Andreas Wijaya · Dokter IGD".
+    /// PPA penulis, mis. "Dokter Dummy IT · Dokter IGD".
     required String ppa,
     required String waktu,
     required String status,

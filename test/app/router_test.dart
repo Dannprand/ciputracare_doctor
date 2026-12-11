@@ -80,11 +80,11 @@ void main() {
   testWidgets('IGD → halaman pasien dengan 4 tab, tanpa tab bar', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.igd);
-    await tester.tap(find.text('Hendra Kusuma'));
+    await tester.tap(find.text('Pasien Dummy 2'));
     await settle(tester);
 
     expect(find.byType(AppTabBar), findsNothing);
-    expect(find.text('Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Pasien Dummy 2'), findsOneWidget);
     for (final t in PasienTab.values) {
       expect(find.widgetWithText(Tab, t.label), findsOneWidget);
     }

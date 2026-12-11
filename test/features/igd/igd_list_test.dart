@@ -42,7 +42,7 @@ void main() {
     final semua = [
       _p('Dewi', 3, '07:00'),
       _p('Andi', 2, '08:10'),
-      _p('Budi', 2, '06:30', noRm: '00-03-17-42'),
+      _p('Budi', 2, '06:30', noRm: '99-48-91-27'),
       _p('Citra', 4, '05:00'),
     ];
 
@@ -57,7 +57,7 @@ void main() {
 
     test('cari nama (huruf besar/kecil) dan No. RM tanpa tanda "-"', () {
       expect(_nama(saringPasien(semua, kueri: 'DEW')), ['Dewi']);
-      expect(_nama(saringPasien(semua, kueri: '031742')), ['Budi']);
+      expect(_nama(saringPasien(semua, kueri: '489127')), ['Budi']);
       expect(_nama(saringPasien(semua, kueri: '20261028/andi')), ['Andi']);
     });
   });
@@ -66,19 +66,19 @@ void main() {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.igd);
 
-    expect(find.text('Kevin Hartono'), findsNothing);
+    expect(find.text('Pasien Dummy 3'), findsNothing);
     expect(find.text('Semua IGD'), findsNothing);
     expect(find.text('Ditangani Anda'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsNothing);
     final urutan = tester.widgetList<PasienCard>(find.byType(PasienCard)).map((c) => c.pasien.nama).toList();
-    expect(urutan, ['Siti Rahmawati', 'Hendra Kusuma', 'Agus Pratama']);
+    expect(urutan, ['Pasien Dummy 1', 'Pasien Dummy 2', 'Pasien Dummy 4']);
   });
 
   testWidgets('cari: hasil, tidak ditemukan, hapus pencarian', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.igd);
 
-    await tester.enterText(find.byType(TextField), 'hendra');
+    await tester.enterText(find.byType(TextField), 'dummy 2');
     await settle(tester);
     expect(find.byType(PasienCard), findsOneWidget);
 
@@ -98,7 +98,7 @@ void main() {
     expect(find.text('Nilai kritis GDS 452 · 2 order masih diproses'), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is TriageTile && w.level == 3), findsOneWidget);
 
-    await tester.tap(find.text('Hendra Kusuma'));
+    await tester.tap(find.text('Pasien Dummy 2'));
     await settle(tester);
     expect(find.text('Kelengkapan kajian'), findsOneWidget);
   });

@@ -8,8 +8,8 @@ import '../../helpers.dart';
 
 const _header = HeaderPasien(
   noReg: 'EMR/20261028/00002',
-  noRm: '00-03-17-42',
-  nama: 'Hendra Kusuma',
+  noRm: '99-48-91-27',
+  nama: 'Pasien Dummy 2',
   umur: '36 th',
   jk: 'L',
   bed: 'Bed 2',

@@ -16,7 +16,7 @@ import '../../helpers.dart';
 const noReg = 'EMR/20261028/00002';
 
 KajianAwal _kajianMock() {
-  final json = jsonDecode(File('assets/mock/rekam_hendra_kusuma.json').readAsStringSync()) as Map<String, dynamic>;
+  final json = jsonDecode(File('assets/mock/rekam_pasien_dummy_2.json').readAsStringSync()) as Map<String, dynamic>;
   return KajianAwal.fromJson(json['kajianAwal'] as Map<String, dynamic>);
 }
 
@@ -42,7 +42,7 @@ void main() {
 
     test('ringkasan tiap bagian dari data', () {
       expect(BagianKajian.anamnesa.ringkasan(k), 'BAB cair 8× sejak pagi, mual.');
-      expect(BagianKajian.perawat.ringkasan(k), 'Diisi Ns. Rudi Hartanto · 07:12 · 1 abnormal');
+      expect(BagianKajian.perawat.ringkasan(k), 'Diisi Perawat Dummy 1 · 07:12 · 1 abnormal');
       expect(BagianKajian.riwayat.ringkasan(k), 'RPD: Diabetes melitus · 1 obat rutin · 1 alergi');
       expect(BagianKajian.pemeriksaan.ringkasan(k), 'Tanda vital · Abdomen abnormal · MST 3');
       expect(BagianKajian.assessment.ringkasan(k), 'A09.0 Gastroenteritis akut infeksius +2');
@@ -98,20 +98,20 @@ void main() {
     await tester.tap(find.text('Anamnesa'));
     await settle(tester);
 
-    expect(find.text('Kajian awal 1/6 · Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Kajian awal 1/6 · Pasien Dummy 2'), findsOneWidget);
     expect(find.text('Keluhan utama'), findsOneWidget);
     expect(find.text('BAB cair 8× sejak pagi, mual.'), findsOneWidget);
     expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Sebelumnya')).onPressed, isNull);
 
     await tester.tap(find.text('Berikutnya'));
     await settle(tester);
-    expect(find.text('Kajian awal 2/6 · Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Kajian awal 2/6 · Pasien Dummy 2'), findsOneWidget);
     expect(find.text('Primary survey (ABCDE)'), findsOneWidget);
     expect(find.text('Takikardia'), findsOneWidget);
 
     await tester.tap(find.text('Sebelumnya'));
     await settle(tester);
-    expect(find.text('Kajian awal 1/6 · Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Kajian awal 1/6 · Pasien Dummy 2'), findsOneWidget);
   });
 
   testWidgets('isi bagian 3–6 dalam bentuk baca', (tester) async {
@@ -134,7 +134,7 @@ void main() {
 
     await tester.tap(find.text('Berikutnya'));
     await settle(tester);
-    expect(find.text('Kajian awal 6/6 · Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Kajian awal 6/6 · Pasien Dummy 2'), findsOneWidget);
     expect(find.text('Selesai'), findsOneWidget);
     // Catatan hasil penunjang tetap tampil; yang dihapus hanya tombol "Kutip hasil lab".
     expect(find.text('Catatan hasil penunjang'), findsOneWidget);

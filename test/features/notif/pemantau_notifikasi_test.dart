@@ -25,8 +25,8 @@ class _RepoPalsu implements NotifikasiRepository {
 Notifikasi _n(String id, NotifikasiPeristiwa peristiwa, {int? triage}) => Notifikasi(
   id: id,
   jenis: NotifikasiJenis.igd,
-  judul: 'Judul · Hendra Kusuma',
-  isi: 'Hendra Kusuma',
+  judul: 'Judul · Pasien Dummy 2',
+  isi: 'Pasien Dummy 2',
   jam: '08:00',
   belumDibaca: true,
   peristiwa: peristiwa,

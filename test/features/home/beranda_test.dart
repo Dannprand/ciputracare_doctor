@@ -17,13 +17,13 @@ void main() {
   setUp(rootBundle.clear);
 
   group('teks header', () {
-    const dokter = Dokter(nama: 'dr. Andreas Wijaya', kode: 'D0412', unit: 'IGD', shift: 'Pagi 07–14');
+    const dokter = Dokter(nama: 'Dokter Dummy IT', kode: 'D0412', unit: 'IGD', shift: 'Pagi 07–14');
 
     test('sapaan mengikuti jam, nama depan saja', () {
-      expect(judulSapaan(DateTime(2026, 10, 28, 7), dokter), 'Selamat pagi, dr. Andreas');
-      expect(judulSapaan(DateTime(2026, 10, 28, 13), dokter), 'Selamat siang, dr. Andreas');
-      expect(judulSapaan(DateTime(2026, 10, 28, 16), dokter), 'Selamat sore, dr. Andreas');
-      expect(judulSapaan(DateTime(2026, 10, 28, 22), dokter), 'Selamat malam, dr. Andreas');
+      expect(judulSapaan(DateTime(2026, 10, 28, 7), dokter), 'Selamat pagi, Dokter Dummy');
+      expect(judulSapaan(DateTime(2026, 10, 28, 13), dokter), 'Selamat siang, Dokter Dummy');
+      expect(judulSapaan(DateTime(2026, 10, 28, 16), dokter), 'Selamat sore, Dokter Dummy');
+      expect(judulSapaan(DateTime(2026, 10, 28, 22), dokter), 'Selamat malam, Dokter Dummy');
       expect(judulSapaan(DateTime(2026, 10, 28, 7), null), 'Selamat pagi');
     });
 
@@ -48,7 +48,7 @@ void main() {
     addTearDown(c.dispose);
     final r = await c.read(berandaRepositoryProvider).getRingkasan();
 
-    // Hanya pasien dokter: Kevin Hartono (pasien dokter lain, kajian belum diisi) tidak ikut.
+    // Hanya pasien dokter: Pasien Dummy 3 (pasien dokter lain, kajian belum diisi) tidak ikut.
     expect(r.pasienSaya, 3);
     expect(r.pasienIgd, 3);
     expect(r.labSelesai, 2);
@@ -58,7 +58,7 @@ void main() {
       JenisPerhatian.cpptBelumDiverifikasi,
     ]);
     expect(r.perhatian.first.keterangan, 'Bed 2 · GDS 452 mg/dL');
-    expect(r.perhatian[1].keterangan, 'Hendra Kusuma · Ns. Rudi Hartanto · 07:30');
+    expect(r.perhatian[1].keterangan, 'Pasien Dummy 2 · Perawat Dummy 1 · 07:30');
   });
 
   testWidgets('Beranda menampilkan perhatian dan angka; tanpa serah terima dan tombol aksi', (tester) async {
@@ -67,7 +67,7 @@ void main() {
 
     expect(find.text('Perlu perhatian'), findsOneWidget);
     expect(find.text('Perlu tindakan'), findsNothing);
-    expect(find.text('Nilai kritis · Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Nilai kritis · Pasien Dummy 2'), findsOneWidget);
     expect(find.text('Kajian dokter belum diisi'), findsNothing);
     expect(find.text('Catatan belum diverifikasi'), findsOneWidget);
     expect(find.text('3 di IGD'), findsOneWidget);
@@ -80,7 +80,7 @@ void main() {
   testWidgets('nilai kritis membuka pasien di tab Hasil lab', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk);
-    await tester.tap(find.text('Nilai kritis · Hendra Kusuma'));
+    await tester.tap(find.text('Nilai kritis · Pasien Dummy 2'));
     await settle(tester);
     expect(find.text('Order hari ini'), findsOneWidget);
   });
@@ -91,7 +91,7 @@ void main() {
     await tester.tap(find.text('Pasien saya'));
     await settle(tester);
     expect(find.text('kunjungan berjalan di semua unit'), findsOneWidget);
-    expect(find.text('Rina Wulandari'), findsOneWidget);
+    expect(find.text('Pasien Dummy 5'), findsOneWidget);
   });
 
   testWidgets('"Jadwal operasi saya" membuka jadwal operasi', (tester) async {
@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('Jadwal operasi saya'));
     await settle(tester);
     expect(find.text('Operasi terjadwal'), findsOneWidget);
-    expect(find.text('Agus Pratama'), findsOneWidget);
+    expect(find.text('Pasien Dummy 4'), findsOneWidget);
   });
 
   testWidgets('galat memuat → keadaan kosong dengan Coba lagi', (tester) async {

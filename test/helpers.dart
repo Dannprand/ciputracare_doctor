@@ -128,7 +128,7 @@ Future<ProviderContainer> pumpApp(
   return ProviderScope.containerOf(tester.element(find.byType(CiputraCareApp)));
 }
 
-const dokterContoh = Dokter(nama: 'dr. Andreas Wijaya', kode: 'D0412', unit: 'IGD');
+const dokterContoh = Dokter(nama: 'Dokter Dummy IT', kode: 'D0412', unit: 'IGD');
 
 const sesiMasuk = AuthState(status: AuthStatus.masuk, dokter: dokterContoh);
 

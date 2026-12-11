@@ -41,7 +41,7 @@ void main() {
     expect(find.text('2 pemeriksaan lab masih diproses'), findsOneWidget);
     expect(find.text('Pengantar rawat inap'), findsOneWidget);
     expect(find.text('6 West · kelas 1'), findsOneWidget);
-    expect(find.text('dr. Lina Gunawan, Sp.PD'), findsOneWidget);
+    expect(find.text('Dokter Dummy IT 2, Sp.PD'), findsOneWidget);
     expect(find.text('Admedika · aktif'), findsOneWidget);
     expect(find.text('Dehidrasi, hipokalemia, AKI'), findsOneWidget);
     expect(find.text('E87.6'), findsOneWidget);
@@ -87,7 +87,7 @@ void main() {
         pulangProvider(noReg).overrideWith(
           (ref) async => const DataPulang(
             rencanaPulang: RencanaPulang(tanggal: '31 Okt 2026 · 10:00'),
-            resume: ResumeMedis(status: 'Draf', oleh: 'dr. Lina', isi: [IsiResume(judul: 'Diagnosis', teks: 'AKI')]),
+            resume: ResumeMedis(status: 'Draf', oleh: 'Dokter Dummy IT 2', isi: [IsiResume(judul: 'Diagnosis', teks: 'AKI')]),
             episode: EpisodeRawat(masuk: '28 Okt 2026 · 07:12'),
           ),
         ),

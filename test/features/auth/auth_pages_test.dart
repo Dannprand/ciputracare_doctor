@@ -160,7 +160,7 @@ void main() {
     testWidgets('terkunci: nama dokter tampil, PIN salah lalu benar → Beranda', (tester) async {
       await perangkatDiingat(tester);
       expect(find.text('Masukkan PIN'), findsOneWidget);
-      expect(find.text('dr. Andreas Wijaya · 6 digit'), findsOneWidget);
+      expect(find.text('Dokter Dummy IT · 6 digit'), findsOneWidget);
 
       await _ketikPin(tester, '000000');
       expect(find.text('PIN salah · sisa 4 percobaan'), findsOneWidget);

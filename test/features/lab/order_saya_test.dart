@@ -23,7 +23,7 @@ void main() {
 
     expect(find.text('Order lab saya'), findsOneWidget);
     expect(find.text('dari 3 order Anda'), findsOneWidget);
-    expect(find.text('Yohanes Setiadi'), findsOneWidget);
+    expect(find.text('Pasien Dummy 7'), findsOneWidget);
     expect(find.text('28 Okt · 08:31'), findsOneWidget);
 
     await tester.tap(find.text('Hasil masuk'));
@@ -43,7 +43,7 @@ void main() {
     expect(find.text('LAB/20261028/0112'), findsOneWidget);
     expect(find.text('Hasil · 2'), findsOneWidget);
     expect(find.textContaining('Sudah dilaporkan ke IGD 08:34'), findsOneWidget);
-    expect(find.textContaining('Diverifikasi dr. Maria Lestari'), findsNWidgets(2));
+    expect(find.textContaining('Diverifikasi Dokter Dummy IT 3'), findsNWidgets(2));
 
     await tester.tap(find.text('Buka hasil lab pasien'));
     await settle(tester);
@@ -54,7 +54,7 @@ void main() {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.laporanLab('LAC/20261027/00102'));
 
-    expect(find.text('Yohanes Setiadi'), findsWidgets);
+    expect(find.text('Pasien Dummy 7'), findsWidgets);
     expect(find.text('Hasil · 3'), findsOneWidget);
     expect(find.text('semua dalam rujukan'), findsOneWidget);
     expect(find.textContaining('Anda melihat laporan sebagai pemesan'), findsOneWidget);

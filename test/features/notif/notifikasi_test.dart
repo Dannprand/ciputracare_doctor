@@ -23,7 +23,7 @@ void main() {
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.notifikasi, store: store);
 
     expect(find.text('4 notifikasi belum dibaca'), findsOneWidget);
-    expect(find.text('Nilai kritis · Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Nilai kritis · Pasien Dummy 2'), findsOneWidget);
     expect(find.text('Sampel diterima laboratorium'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'Lab'));
@@ -32,7 +32,7 @@ void main() {
     await tester.tap(find.widgetWithText(ChoiceChip, 'Semua'));
     await settle(tester);
 
-    await tester.tap(find.text('Nilai kritis · Hendra Kusuma'));
+    await tester.tap(find.text('Nilai kritis · Pasien Dummy 2'));
     await settle(tester);
     expect(find.text('Kritis: GDS 452 mg/dL'), findsOneWidget);
     expect(store.values['notif_dibaca'], contains('n1'));

@@ -31,13 +31,13 @@ void main() {
   testWidgets('rincian operasi: tim, diagnosa pra-operasi, catatan; tombol ke halaman pasien', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.operasi);
-    await tester.tap(find.text('Agus Pratama'));
+    await tester.tap(find.text('Pasien Dummy 4'));
     await settle(tester);
 
     expect(find.text('Rincian operasi'), findsOneWidget);
     expect(find.text('Luka robek telapak tangan kanan dengan cedera tendon'), findsOneWidget);
     expect(find.text('Puasa sejak 08:00'), findsOneWidget);
-    expect(find.text('dr. Bima Prasetyo, Sp.OT'), findsOneWidget);
+    expect(find.text('Dokter Dummy IT 4, Sp.OT'), findsOneWidget);
     expect(find.text('Dokter anestesi'), findsOneWidget);
     expect(find.text('Buka halaman pasien'), findsOneWidget);
   });

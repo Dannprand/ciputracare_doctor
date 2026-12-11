@@ -80,7 +80,7 @@ void main() {
     await tester.tap(find.text('Perlu perhatian · 2'));
     await settle(tester);
     expect(find.text('Semua dalam rujukan'), findsNothing);
-    expect(find.text('Siti Rahmawati'), findsOneWidget);
+    expect(find.text('Pasien Dummy 1'), findsOneWidget);
 
     await tester.tap(find.text('Diproses · 1'));
     await settle(tester);
@@ -122,7 +122,7 @@ void main() {
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.labOrder(noReg, 'LAC/20261028/00023'));
 
     expect(find.text('GDS, HbA1c'), findsOneWidget);
-    expect(find.text('dr. Maria Lestari, Sp.PK'), findsOneWidget);
+    expect(find.text('Dokter Dummy IT 3, Sp.PK'), findsOneWidget);
     expect(find.text('Item pemeriksaan · 2'), findsOneWidget);
     expect(find.widgetWithText(StatusChip, 'Kritis'), findsOneWidget);
     expect(find.text('▲ Tinggi'), findsOneWidget);

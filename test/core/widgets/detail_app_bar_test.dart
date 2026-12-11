@@ -36,13 +36,13 @@ void main() {
   });
 
   testWidgets('halaman rincian: judul, keterangan, dan Kembali menutup halaman', (tester) async {
-    await pasang(tester, subtitle: const Text('Kajian awal 1/6 · Hendra Kusuma'));
+    await pasang(tester, subtitle: const Text('Kajian awal 1/6 · Pasien Dummy 2'));
     await tester.tap(find.text('Buka'));
     await tester.pumpAndSettle();
     tester.takeException();
 
     expect(find.text('Kajian awal'), findsOneWidget);
-    expect(find.text('Kajian awal 1/6 · Hendra Kusuma'), findsOneWidget);
+    expect(find.text('Kajian awal 1/6 · Pasien Dummy 2'), findsOneWidget);
     expect(find.byTooltip('Kembali'), findsOneWidget);
     // Target sentuh ≥ 44.
     expect(tester.getSize(find.byTooltip('Kembali')).shortestSide, greaterThanOrEqualTo(44));

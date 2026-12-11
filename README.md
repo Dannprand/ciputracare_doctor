@@ -18,7 +18,7 @@ Sekarang aplikasi memakai **data contoh fiktif** (`assets/mock/*.json`).
 
 - Masuk: kode dokter `D0412`, kata sandi apa saja (tidak kosong).
 - "Ingat perangkat" aktif → buat PIN 6 digit (disimpan lokal, di-hash) → berikutnya buka dengan PIN/biometrik.
-- Rekam lengkap hanya ada untuk **Hendra Kusuma** (Bed 2); pasien lain menampilkan "Data pasien belum tersedia".
+- Rekam lengkap hanya ada untuk **Pasien Dummy 2** (Bed 2); pasien lain menampilkan "Data pasien belum tersedia".
 - Pratinjau widget bersama (mode debug): rute `/dev/widgets`.
 - Tampilan aplikasi selalu menggunakan tema terang.
 - PDF hasil lab: Detail order → **PDF** (order selesai). Data contoh memakai satu PDF fiktif untuk semua order.

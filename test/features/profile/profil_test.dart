@@ -25,8 +25,8 @@ void main() {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.profil);
 
-    expect(find.text('dr. Andreas Wijaya'), findsWidgets);
-    expect(find.text('AW'), findsOneWidget);
+    expect(find.text('Dokter Dummy IT'), findsWidgets);
+    expect(find.text('DD'), findsOneWidget);
     expect(find.byTooltip('Notifikasi, 4 belum dibaca'), findsOneWidget);
     expect(find.text('Hasil lab di luar rujukan'), findsOneWidget);
     expect(find.text('Ubah PIN'), findsNothing);

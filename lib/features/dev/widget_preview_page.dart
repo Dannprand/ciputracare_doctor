@@ -6,7 +6,7 @@ import '../../core/widgets/widgets.dart';
 import '../../data/models/header_pasien.dart';
 
 /// Pratinjau semua widget bersama (hanya untuk pengembangan, rute /dev/widgets).
-/// Isi contoh diambil dari data fiktif Hendra Kusuma.
+/// Isi contoh diambil dari data fiktif Pasien Dummy 2.
 class WidgetPreviewPage extends StatelessWidget {
   const WidgetPreviewPage({super.key});
 
@@ -85,14 +85,14 @@ class WidgetPreviewPage extends StatelessWidget {
                   children: [
                     ListCardItem(
                       leading: const StatusDot(tone: ChipTone.danger),
-                      title: 'Nilai kritis · Hendra Kusuma',
+                      title: 'Nilai kritis · Pasien Dummy 2',
                       subtitle: 'Bed 2 · GDS 452 mg/dL',
                       onTap: () => _info(context, 'Buka pasien'),
                     ),
                     ListCardItem(
                       leading: const StatusDot(tone: ChipTone.warn),
                       title: 'Kajian dokter belum diisi',
-                      subtitle: 'Kevin Hartono · Bed 3 · triage 2',
+                      subtitle: 'Pasien Dummy 3 · Bed 3 · triage 2',
                       onTap: () => _info(context, 'Buka pasien'),
                     ),
                     ListCardItem(
@@ -111,7 +111,7 @@ class WidgetPreviewPage extends StatelessWidget {
                       child: InfoRow(label: 'Tanggal & jam', value: '28 Okt 2026 · 07:13'),
                     ),
                     Expanded(
-                      child: InfoRow(label: 'No. RM', value: '00-03-17-42', data: true),
+                      child: InfoRow(label: 'No. RM', value: '99-48-91-27', data: true),
                     ),
                   ],
                 ),
@@ -169,8 +169,8 @@ class WidgetPreviewPage extends StatelessWidget {
                 const PatientHeader(
                   header: HeaderPasien(
                     noReg: 'EMR/20261028/00002',
-                    noRm: '00-03-17-42',
-                    nama: 'Hendra Kusuma',
+                    noRm: '99-48-91-27',
+                    nama: 'Pasien Dummy 2',
                     umur: '36 th',
                     jk: 'L',
                     bed: 'Bed 2',

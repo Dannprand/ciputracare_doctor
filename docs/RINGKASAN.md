@@ -89,7 +89,7 @@ Gambar acuan ada di `docs/screens/` (ringkasan: `docs/semua-layar.png`).
 | Radiologi & penunjang lain (status + ekspertise) | Tab Radiologi/Lainnya |
 | Event untuk notifikasi (hasil kritis, pasien baru, konsul dijawab) | Notifikasi push |
 
-Contoh bentuk data: `assets/mock/pasien_igd.json` dan `assets/mock/rekam_hendra_kusuma.json` (fiktif).
+Contoh bentuk data: `assets/mock/pasien_igd.json` dan `assets/mock/rekam_pasien_dummy_2.json` (fiktif).
 
 ## 7. Non-fungsional
 - Keamanan: HTTPS, token di secure storage, kunci sesi setelah 5 menit tidak aktif (PIN/biometrik),
