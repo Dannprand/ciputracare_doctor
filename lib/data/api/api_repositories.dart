@@ -6,6 +6,7 @@ import '../repositories/beranda_repository.dart';
 import '../repositories/igd_repository.dart';
 import '../repositories/lab_repository.dart';
 import '../repositories/notifikasi_repository.dart';
+import '../repositories/operasi_repository.dart';
 import '../repositories/profil_repository.dart';
 import '../repositories/repository_exception.dart';
 import 'api_client.dart';
@@ -78,6 +79,12 @@ class ApiIgdRepository implements IgdRepository {
   @override
   Future<Disposisi> getDisposisi(String noReg) async =>
       Disposisi.fromJson(await _api.getJson(ApiPath.disposisi(noReg)));
+
+  @override
+  Future<List<Pasien>> getPasienSaya() async => _daftar(await _api.getList(ApiPath.pasienSaya), Pasien.fromJson);
+
+  @override
+  Future<DataPulang> getPulang(String noReg) async => DataPulang.fromJson(await _api.getJson(ApiPath.pulang(noReg)));
 }
 
 class ApiLabRepository implements LabRepository {
@@ -101,6 +108,14 @@ class ApiLabRepository implements LabRepository {
   }
 
   @override
+  Future<List<OrderSaya>> getOrderSaya() async =>
+      _daftar(await _api.getList(ApiPath.orderLabSaya), OrderSaya.fromJson);
+
+  @override
+  Future<LaporanOrder> getLaporanOrder(String noTrx) async =>
+      LaporanOrder.fromJson(await _api.getJson(ApiPath.laporanOrder(noTrx)));
+
+  @override
   Future<Uint8List> getPdfHasil(String noReg, String noTrx) => _api.getBytes(ApiPath.labPdf(noReg, noTrx));
 }
 
@@ -112,4 +127,17 @@ class ApiNotifikasiRepository implements NotifikasiRepository {
   @override
   Future<List<Notifikasi>> getNotifikasi() async =>
       _daftar(await _api.getList(ApiPath.notifikasi), Notifikasi.fromJson);
+}
+
+class ApiOperasiRepository implements OperasiRepository {
+  ApiOperasiRepository(this._api);
+
+  final ApiClient _api;
+
+  @override
+  Future<List<JadwalOperasi>> getJadwal() async =>
+      _daftar(await _api.getList(ApiPath.operasiSaya), JadwalOperasi.fromJson);
+
+  @override
+  Future<DetailOperasi> getDetail(int id) async => DetailOperasi.fromJson(await _api.getJson(ApiPath.operasi(id)));
 }

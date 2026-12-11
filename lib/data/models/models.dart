@@ -6,5 +6,8 @@ export 'header_pasien.dart';
 export 'kajian_awal.dart';
 export 'lab.dart';
 export 'notifikasi.dart';
+export 'operasi.dart';
+export 'pasien.dart';
 export 'pasien_igd.dart';
+export 'pulang.dart';
 export 'rekam_pasien.dart';

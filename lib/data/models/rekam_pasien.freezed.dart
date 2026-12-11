@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RekamPasien {
 
- HeaderPasien get header; KajianAwal get kajianAwal; List<Cppt> get cppt; Disposisi get disposisi; LabPasien get lab;
+ HeaderPasien get header; KajianAwal get kajianAwal; List<Cppt> get cppt; Disposisi get disposisi; LabPasien get lab; DataPulang? get pulang;
 /// Create a copy of RekamPasien
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $RekamPasienCopyWith<RekamPasien> get copyWith => _$RekamPasienCopyWithImpl<Reka
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RekamPasien&&(identical(other.header, header) || other.header == header)&&(identical(other.kajianAwal, kajianAwal) || other.kajianAwal == kajianAwal)&&const DeepCollectionEquality().equals(other.cppt, cppt)&&(identical(other.disposisi, disposisi) || other.disposisi == disposisi)&&(identical(other.lab, lab) || other.lab == lab));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RekamPasien&&(identical(other.header, header) || other.header == header)&&(identical(other.kajianAwal, kajianAwal) || other.kajianAwal == kajianAwal)&&const DeepCollectionEquality().equals(other.cppt, cppt)&&(identical(other.disposisi, disposisi) || other.disposisi == disposisi)&&(identical(other.lab, lab) || other.lab == lab)&&(identical(other.pulang, pulang) || other.pulang == pulang));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,header,kajianAwal,const DeepCollectionEquality().hash(cppt),disposisi,lab);
+int get hashCode => Object.hash(runtimeType,header,kajianAwal,const DeepCollectionEquality().hash(cppt),disposisi,lab,pulang);
 
 @override
 String toString() {
-  return 'RekamPasien(header: $header, kajianAwal: $kajianAwal, cppt: $cppt, disposisi: $disposisi, lab: $lab)';
+  return 'RekamPasien(header: $header, kajianAwal: $kajianAwal, cppt: $cppt, disposisi: $disposisi, lab: $lab, pulang: $pulang)';
 }
 
 
@@ -48,11 +48,11 @@ abstract mixin class $RekamPasienCopyWith<$Res>  {
   factory $RekamPasienCopyWith(RekamPasien value, $Res Function(RekamPasien) _then) = _$RekamPasienCopyWithImpl;
 @useResult
 $Res call({
- HeaderPasien header, KajianAwal kajianAwal, List<Cppt> cppt, Disposisi disposisi, LabPasien lab
+ HeaderPasien header, KajianAwal kajianAwal, List<Cppt> cppt, Disposisi disposisi, LabPasien lab, DataPulang? pulang
 });
 
 
-$HeaderPasienCopyWith<$Res> get header;$KajianAwalCopyWith<$Res> get kajianAwal;$DisposisiCopyWith<$Res> get disposisi;$LabPasienCopyWith<$Res> get lab;
+$HeaderPasienCopyWith<$Res> get header;$KajianAwalCopyWith<$Res> get kajianAwal;$DisposisiCopyWith<$Res> get disposisi;$LabPasienCopyWith<$Res> get lab;$DataPulangCopyWith<$Res>? get pulang;
 
 }
 /// @nodoc
@@ -65,14 +65,15 @@ class _$RekamPasienCopyWithImpl<$Res>
 
 /// Create a copy of RekamPasien
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? header = null,Object? kajianAwal = null,Object? cppt = null,Object? disposisi = null,Object? lab = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? header = null,Object? kajianAwal = null,Object? cppt = null,Object? disposisi = null,Object? lab = null,Object? pulang = freezed,}) {
   return _then(_self.copyWith(
 header: null == header ? _self.header : header // ignore: cast_nullable_to_non_nullable
 as HeaderPasien,kajianAwal: null == kajianAwal ? _self.kajianAwal : kajianAwal // ignore: cast_nullable_to_non_nullable
 as KajianAwal,cppt: null == cppt ? _self.cppt : cppt // ignore: cast_nullable_to_non_nullable
 as List<Cppt>,disposisi: null == disposisi ? _self.disposisi : disposisi // ignore: cast_nullable_to_non_nullable
 as Disposisi,lab: null == lab ? _self.lab : lab // ignore: cast_nullable_to_non_nullable
-as LabPasien,
+as LabPasien,pulang: freezed == pulang ? _self.pulang : pulang // ignore: cast_nullable_to_non_nullable
+as DataPulang?,
   ));
 }
 /// Create a copy of RekamPasien
@@ -110,6 +111,18 @@ $LabPasienCopyWith<$Res> get lab {
   
   return $LabPasienCopyWith<$Res>(_self.lab, (value) {
     return _then(_self.copyWith(lab: value));
+  });
+}/// Create a copy of RekamPasien
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DataPulangCopyWith<$Res>? get pulang {
+    if (_self.pulang == null) {
+    return null;
+  }
+
+  return $DataPulangCopyWith<$Res>(_self.pulang!, (value) {
+    return _then(_self.copyWith(pulang: value));
   });
 }
 }
@@ -193,10 +206,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( HeaderPasien header,  KajianAwal kajianAwal,  List<Cppt> cppt,  Disposisi disposisi,  LabPasien lab)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( HeaderPasien header,  KajianAwal kajianAwal,  List<Cppt> cppt,  Disposisi disposisi,  LabPasien lab,  DataPulang? pulang)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RekamPasien() when $default != null:
-return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.lab);case _:
+return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.lab,_that.pulang);case _:
   return orElse();
 
 }
@@ -214,10 +227,10 @@ return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.l
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( HeaderPasien header,  KajianAwal kajianAwal,  List<Cppt> cppt,  Disposisi disposisi,  LabPasien lab)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( HeaderPasien header,  KajianAwal kajianAwal,  List<Cppt> cppt,  Disposisi disposisi,  LabPasien lab,  DataPulang? pulang)  $default,) {final _that = this;
 switch (_that) {
 case _RekamPasien():
-return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.lab);case _:
+return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.lab,_that.pulang);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -234,10 +247,10 @@ return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.l
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( HeaderPasien header,  KajianAwal kajianAwal,  List<Cppt> cppt,  Disposisi disposisi,  LabPasien lab)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( HeaderPasien header,  KajianAwal kajianAwal,  List<Cppt> cppt,  Disposisi disposisi,  LabPasien lab,  DataPulang? pulang)?  $default,) {final _that = this;
 switch (_that) {
 case _RekamPasien() when $default != null:
-return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.lab);case _:
+return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.lab,_that.pulang);case _:
   return null;
 
 }
@@ -249,7 +262,7 @@ return $default(_that.header,_that.kajianAwal,_that.cppt,_that.disposisi,_that.l
 @JsonSerializable()
 
 class _RekamPasien implements RekamPasien {
-  const _RekamPasien({required this.header, required this.kajianAwal, final  List<Cppt> cppt = const <Cppt>[], required this.disposisi, required this.lab}): _cppt = cppt;
+  const _RekamPasien({required this.header, required this.kajianAwal, final  List<Cppt> cppt = const <Cppt>[], required this.disposisi, required this.lab, this.pulang}): _cppt = cppt;
   factory _RekamPasien.fromJson(Map<String, dynamic> json) => _$RekamPasienFromJson(json);
 
 @override final  HeaderPasien header;
@@ -263,6 +276,7 @@ class _RekamPasien implements RekamPasien {
 
 @override final  Disposisi disposisi;
 @override final  LabPasien lab;
+@override final  DataPulang? pulang;
 
 /// Create a copy of RekamPasien
 /// with the given fields replaced by the non-null parameter values.
@@ -277,16 +291,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RekamPasien&&(identical(other.header, header) || other.header == header)&&(identical(other.kajianAwal, kajianAwal) || other.kajianAwal == kajianAwal)&&const DeepCollectionEquality().equals(other._cppt, _cppt)&&(identical(other.disposisi, disposisi) || other.disposisi == disposisi)&&(identical(other.lab, lab) || other.lab == lab));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RekamPasien&&(identical(other.header, header) || other.header == header)&&(identical(other.kajianAwal, kajianAwal) || other.kajianAwal == kajianAwal)&&const DeepCollectionEquality().equals(other._cppt, _cppt)&&(identical(other.disposisi, disposisi) || other.disposisi == disposisi)&&(identical(other.lab, lab) || other.lab == lab)&&(identical(other.pulang, pulang) || other.pulang == pulang));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,header,kajianAwal,const DeepCollectionEquality().hash(_cppt),disposisi,lab);
+int get hashCode => Object.hash(runtimeType,header,kajianAwal,const DeepCollectionEquality().hash(_cppt),disposisi,lab,pulang);
 
 @override
 String toString() {
-  return 'RekamPasien(header: $header, kajianAwal: $kajianAwal, cppt: $cppt, disposisi: $disposisi, lab: $lab)';
+  return 'RekamPasien(header: $header, kajianAwal: $kajianAwal, cppt: $cppt, disposisi: $disposisi, lab: $lab, pulang: $pulang)';
 }
 
 
@@ -297,11 +311,11 @@ abstract mixin class _$RekamPasienCopyWith<$Res> implements $RekamPasienCopyWith
   factory _$RekamPasienCopyWith(_RekamPasien value, $Res Function(_RekamPasien) _then) = __$RekamPasienCopyWithImpl;
 @override @useResult
 $Res call({
- HeaderPasien header, KajianAwal kajianAwal, List<Cppt> cppt, Disposisi disposisi, LabPasien lab
+ HeaderPasien header, KajianAwal kajianAwal, List<Cppt> cppt, Disposisi disposisi, LabPasien lab, DataPulang? pulang
 });
 
 
-@override $HeaderPasienCopyWith<$Res> get header;@override $KajianAwalCopyWith<$Res> get kajianAwal;@override $DisposisiCopyWith<$Res> get disposisi;@override $LabPasienCopyWith<$Res> get lab;
+@override $HeaderPasienCopyWith<$Res> get header;@override $KajianAwalCopyWith<$Res> get kajianAwal;@override $DisposisiCopyWith<$Res> get disposisi;@override $LabPasienCopyWith<$Res> get lab;@override $DataPulangCopyWith<$Res>? get pulang;
 
 }
 /// @nodoc
@@ -314,14 +328,15 @@ class __$RekamPasienCopyWithImpl<$Res>
 
 /// Create a copy of RekamPasien
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? header = null,Object? kajianAwal = null,Object? cppt = null,Object? disposisi = null,Object? lab = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? header = null,Object? kajianAwal = null,Object? cppt = null,Object? disposisi = null,Object? lab = null,Object? pulang = freezed,}) {
   return _then(_RekamPasien(
 header: null == header ? _self.header : header // ignore: cast_nullable_to_non_nullable
 as HeaderPasien,kajianAwal: null == kajianAwal ? _self.kajianAwal : kajianAwal // ignore: cast_nullable_to_non_nullable
 as KajianAwal,cppt: null == cppt ? _self._cppt : cppt // ignore: cast_nullable_to_non_nullable
 as List<Cppt>,disposisi: null == disposisi ? _self.disposisi : disposisi // ignore: cast_nullable_to_non_nullable
 as Disposisi,lab: null == lab ? _self.lab : lab // ignore: cast_nullable_to_non_nullable
-as LabPasien,
+as LabPasien,pulang: freezed == pulang ? _self.pulang : pulang // ignore: cast_nullable_to_non_nullable
+as DataPulang?,
   ));
 }
 
@@ -360,6 +375,18 @@ $LabPasienCopyWith<$Res> get lab {
   
   return $LabPasienCopyWith<$Res>(_self.lab, (value) {
     return _then(_self.copyWith(lab: value));
+  });
+}/// Create a copy of RekamPasien
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DataPulangCopyWith<$Res>? get pulang {
+    if (_self.pulang == null) {
+    return null;
+  }
+
+  return $DataPulangCopyWith<$Res>(_self.pulang!, (value) {
+    return _then(_self.copyWith(pulang: value));
   });
 }
 }

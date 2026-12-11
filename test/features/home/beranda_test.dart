@@ -85,12 +85,22 @@ void main() {
     expect(find.text('Order hari ini'), findsOneWidget);
   });
 
-  testWidgets('kartu "Pasien IGD saya" membuka tab IGD', (tester) async {
+  testWidgets('kartu "Pasien saya" membuka daftar semua pasien dokter (semua unit)', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk);
     await tester.tap(find.text('Pasien saya'));
     await settle(tester);
-    expect(find.text('Pasien IGD'), findsOneWidget);
+    expect(find.text('kunjungan berjalan di semua unit'), findsOneWidget);
+    expect(find.text('Rina Wulandari'), findsOneWidget);
+  });
+
+  testWidgets('"Jadwal operasi saya" membuka jadwal operasi', (tester) async {
+    layarPonsel(tester);
+    await pumpApp(tester, auth: sesiMasuk);
+    await tester.tap(find.text('Jadwal operasi saya'));
+    await settle(tester);
+    expect(find.text('Operasi terjadwal'), findsOneWidget);
+    expect(find.text('Agus Pratama'), findsOneWidget);
   });
 
   testWidgets('galat memuat → keadaan kosong dengan Coba lagi', (tester) async {

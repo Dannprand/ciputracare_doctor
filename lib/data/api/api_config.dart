@@ -21,6 +21,11 @@ abstract final class ApiPath {
   static const pasienIgd = '/igd/pasien';
   static const labMasuk = '/lab/masuk';
   static const notifikasi = '/notifikasi';
+  static const pasienSaya = '/pasien';
+  static const orderLabSaya = '/lab/order-saya';
+  static const operasiSaya = '/operasi/saya';
+  static String operasi(int id) => '/operasi/$id';
+  static String laporanOrder(String noTrx) => '/lab/order/${Uri.encodeComponent(noTrx)}/laporan';
 
   // No. registrasi & No. transaksi berisi "/", jadi di-encode.
   static String _p(String noReg) => '/pasien/${Uri.encodeComponent(noReg)}';
@@ -28,6 +33,7 @@ abstract final class ApiPath {
   static String kajianAwal(String noReg) => '${_p(noReg)}/kajian-awal';
   static String cppt(String noReg) => '${_p(noReg)}/cppt';
   static String disposisi(String noReg) => '${_p(noReg)}/disposisi';
+  static String pulang(String noReg) => '${_p(noReg)}/pulang';
   static String lab(String noReg) => '${_p(noReg)}/lab';
   static String labTren(String noReg) => '${_p(noReg)}/lab/tren';
   static String labPdf(String noReg, String noTrx) => '${_p(noReg)}/lab/order/${Uri.encodeComponent(noTrx)}/pdf';

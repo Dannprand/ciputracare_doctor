@@ -10,6 +10,16 @@ dilakukan di EMR web Medinfras.
 Lingkup tahap 1: **pasien IGD (Emergency SOAP)** dan **Hasil laboratorium**.
 Kerangka harus siap dipakai untuk rawat inap (`IPR/`) dan rawat jalan (`OPR/`) di tahap berikutnya.
 
+Pengembangan berikutnya: tab **CipCare**, chatbot yang memakai **LLM lokal yang dipasang di PC server rumah
+sakit** (bukan layanan AI di internet, dan bukan di ponsel). Dokter mengetik permintaan data di chat, misalnya
+hasil lab atau jadwal operasi pasiennya, lalu CipCare menampilkan data tersebut.
+- Alur: aplikasi → Backend → LLM lokal memilih fungsi baca data → Backend memeriksa sesi dan hak akses dokter
+  (aturan sama dengan menu biasa) → data diambil dari Medinfras → ditampilkan di chat.
+- Permintaan yang tidak dikenali dijawab dengan pesan "Permintaan tidak dipahami".
+- Tetap READ-ONLY: LLM hanya boleh memanggil fungsi baca (GET) dan tidak memberi diagnosis atau
+  menafsirkan hasil. Data pasien tidak keluar dari jaringan rumah sakit.
+- Saat ini tab CipCare baru berupa halaman sementara dengan jawaban contoh.
+
 ## 2. Pengguna
 Dokter IGD dan dokter yang pasiennya ada di IGD (DPJP, konsulen). Login memakai akun Medinfras.
 
@@ -43,6 +53,10 @@ Gambar acuan ada di `docs/screens/` (ringkasan: `docs/semua-layar.png`).
 | 33-lab-hasil-hari-ini | Semua nilai hari ini | Tetap. **Hapus** "Kutip ke CPPT". |
 | 34-lab-tren | Tren parameter | Tetap. **Hapus** "Kutip ke CPPT" dan "Order ulang". |
 | (tidak ada) | Tulis catatan perkembangan | **Tidak dibuat.** |
+| (tidak ada) | Order lab saya (tab Lab, pilihan "Order saya") | Order yang dipesan dokter 7 hari terakhir. Ketuk → laporan order (hasil, catatan, verifikasi). Pasien yang bukan pasien DPJP dokter: laporan saja, tanpa tombol ke halaman pasien. |
+| (tidak ada) | Data pulang (tab Disposisi, di bawah status) | Rencana pulang, perpindahan, resume medis, ringkasan kunjungan dan tanda vital (min–maks · rata-rata). Hanya tampil. |
+| (tidak ada) | Jadwal operasi + rincian | Dari Beranda dan Profil. Hari ini sampai 60 hari ke depan, per tanggal; rincian: tim, diagnosa pra-operasi, catatan. |
+| (tidak ada) | Pasien saya (semua unit) | Dari kartu "Pasien saya" di Beranda. Kunjungan dokter yang berjalan di IGD, rawat inap, rawat jalan; cari + saring asal. |
 
 ## 4. Navigasi
 - Login / PIN → **Beranda** (tidak ada layar pilih unit).

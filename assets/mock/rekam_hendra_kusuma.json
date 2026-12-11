@@ -402,5 +402,66 @@
         "hasil": "Sinus takikardia 104×/mnt, tidak ada perubahan ST-T."
       }
     ]
+  },
+  "pulang": {
+    "disposisi": null,
+    "rencanaPulang": null,
+    "transfer": [
+      {
+        "waktu": "28 Okt 2026 · 07:12",
+        "jenis": "Masuk",
+        "dari": null,
+        "ke": "IGD · Bed 2",
+        "dokter": "dr. Andreas Wijaya",
+        "keterangan": null
+      }
+    ],
+    "resume": null,
+    "episode": {
+      "masuk": "28 Okt 2026 · 07:12",
+      "keluar": null,
+      "lama": null,
+      "keluhan": "Diare cair 8× sejak pagi, mual",
+      "obat": [
+        "Ringer laktat 500 mL",
+        "Ondansetron 4 mg inj",
+        "KCl 25 mEq dalam NaCl 0,9%"
+      ],
+      "order": [
+        "GDS, HbA1c",
+        "Elektrolit & GDS ulang",
+        "Urin & feses lengkap"
+      ],
+      "vital": [
+        {
+          "label": "TD sistol",
+          "min": "148",
+          "maks": "156",
+          "rata": "152",
+          "jumlah": 2
+        },
+        {
+          "label": "TD diastol",
+          "min": "84",
+          "maks": "86",
+          "rata": "85",
+          "jumlah": 2
+        },
+        {
+          "label": "HR",
+          "min": "96",
+          "maks": "100",
+          "rata": "98",
+          "jumlah": 2
+        },
+        {
+          "label": "Suhu",
+          "min": "36",
+          "maks": "36,4",
+          "rata": "36,2",
+          "jumlah": 2
+        }
+      ]
+    }
   }
 }

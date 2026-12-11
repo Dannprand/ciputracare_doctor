@@ -6,12 +6,12 @@ import '../../app/routes.dart';
 import '../../app/tab_page_header.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_text.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/models/pasien_igd.dart';
 import '../../data/providers.dart';
 import '../auth/auth_controller.dart';
 import '../home/beranda_page.dart' show infoShift;
+import 'kolom_cari.dart';
 import 'pasien_card.dart';
 import 'saring_pasien.dart';
 
@@ -74,7 +74,7 @@ class _IgdListPageState extends ConsumerState<IgdListPage> {
           keterangan: 'pasien IGD kemarin–hari ini',
         ),
         const SizedBox(height: AppSpacing.s3),
-        _KolomCari(controller: _cari, onChanged: () => setState(() {})),
+        KolomCari(controller: _cari, onChanged: () => setState(() {})),
         const SizedBox(height: AppSpacing.s6),
         const SectionTitle('Daftar pasien', trailing: 'urut triage'),
         const SizedBox(height: AppSpacing.s3),
@@ -91,51 +91,6 @@ class _IgdListPageState extends ConsumerState<IgdListPage> {
               child: PasienCard(pasien: p, onTap: () => context.push(Routes.pasien(p.noReg))),
             ),
       ],
-    );
-  }
-}
-
-class _KolomCari extends StatelessWidget {
-  const _KolomCari({required this.controller, required this.onChanged});
-
-  final TextEditingController controller;
-  final VoidCallback onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    // Console: kolom isian di panel putih bergaris 1px, sudut 6; fokus = garis navy 2px.
-    final border = OutlineInputBorder(
-      borderRadius: const BorderRadius.all(AppRadius.md),
-      borderSide: BorderSide(color: context.warna.line, width: AppSize.strokeThin),
-    );
-    return TextField(
-      controller: controller,
-      onChanged: (_) => onChanged(),
-      textInputAction: TextInputAction.search,
-      style: context.teks.body,
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: context.warna.surfaceRaised,
-        hintText: 'Cari nama, No. RM, atau No. registrasi',
-        hintMaxLines: 2,
-        prefixIcon: const Icon(Icons.search),
-        suffixIcon: controller.text.isEmpty
-            ? null
-            : IconButton(
-                tooltip: 'Hapus pencarian',
-                icon: const Icon(Icons.close),
-                onPressed: () {
-                  controller.clear();
-                  onChanged();
-                },
-              ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
-        border: border,
-        enabledBorder: border,
-        focusedBorder: border.copyWith(
-          borderSide: BorderSide(color: context.warna.brand, width: AppSize.stroke),
-        ),
-      ),
     );
   }
 }

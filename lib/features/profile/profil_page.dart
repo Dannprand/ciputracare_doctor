@@ -9,6 +9,7 @@ import '../../core/widgets/widgets.dart';
 import '../../data/models/dokter.dart';
 import '../../data/providers.dart';
 import '../auth/auth_controller.dart';
+import '../home/beranda_page.dart' show BarisJadwalOperasi;
 import 'preferensi.dart';
 
 const _versi = 'v1.0';
@@ -35,6 +36,10 @@ class ProfilPage extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s6),
               children: [
                 if (dokter != null) _KartuDokter(dokter),
+                const SizedBox(height: AppSpacing.s6),
+                const SectionTitle('Jadwal'),
+                const SizedBox(height: AppSpacing.s3),
+                const ListCard(children: [BarisJadwalOperasi()]),
                 const SizedBox(height: AppSpacing.s6),
                 const SectionTitle('Keamanan'),
                 const SizedBox(height: AppSpacing.s3),

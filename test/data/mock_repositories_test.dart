@@ -95,4 +95,39 @@ void main() {
   test('No. registrasi tanpa rekam fiktif melempar DataTidakDitemukan', () {
     expect(container.read(igdRepositoryProvider).getHeader('EMR/20261028/00001'), throwsA(isA<DataTidakDitemukan>()));
   });
+
+  test('pasien saya: semua unit, termasuk rawat inap & rawat jalan', () async {
+    final pasien = await container.read(igdRepositoryProvider).getPasienSaya();
+    expect(pasien.map((p) => p.asalPasien).toSet(), {AsalPasien.emergency, AsalPasien.inpatient, AsalPasien.outpatient});
+    expect(pasien.firstWhere((p) => p.asalPasien == AsalPasien.inpatient).triage, isNull);
+  });
+
+  test('data pulang Hendra terbaca; pasien tanpa rekam → DataTidakDitemukan', () async {
+    final repo = container.read(igdRepositoryProvider);
+    final pulang = await repo.getPulang(noRegHendra);
+    expect(pulang.transfer.single.jenis, 'Masuk');
+    expect(pulang.episode.vital, hasLength(4));
+    await expectLater(repo.getPulang('EMR/20261028/00001'), throwsA(isA<DataTidakDitemukan>()));
+  });
+
+  test('order lab saya + laporan; order tak dikenal → DataTidakDitemukan', () async {
+    final repo = container.read(labRepositoryProvider);
+    final order = await repo.getOrderSaya();
+    expect(order, hasLength(3));
+    expect(order.where((o) => !o.bisaDibuka).single.nama, 'Yohanes Setiadi');
+    for (final o in order) {
+      expect((await repo.getLaporanOrder(o.noTrx)).laporan.noOrder, o.noTrx);
+    }
+    await expectLater(repo.getLaporanOrder('LAC/X'), throwsA(isA<DataTidakDitemukan>()));
+  });
+
+  test('jadwal operasi + detail; id tak dikenal → DataTidakDitemukan', () async {
+    final repo = container.read(operasiRepositoryProvider);
+    final jadwal = await repo.getJadwal();
+    expect(jadwal.map((j) => j.id), [7, 9]);
+    expect(jadwal.first.cito, isTrue);
+    expect(jadwal.first.jam, '13:00–14:30');
+    expect((await repo.getDetail(9)).tim.single.nama, 'dr. Andreas Wijaya');
+    await expectLater(repo.getDetail(1), throwsA(isA<DataTidakDitemukan>()));
+  });
 }

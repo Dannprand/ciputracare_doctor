@@ -29,6 +29,22 @@ class MockLabRepository implements LabRepository {
   }
 
   @override
+  Future<List<OrderSaya>> getOrderSaya() async {
+    final json = await _source.pasienIgd();
+    return [
+      for (final e in json['orderSaya'] as List<dynamic>) OrderSaya.fromJson(e as Map<String, dynamic>),
+    ];
+  }
+
+  @override
+  Future<LaporanOrder> getLaporanOrder(String noTrx) async {
+    final semua = (await _source.pasienIgd())['laporanOrder'] as Map<String, dynamic>;
+    final json = semua[noTrx] as Map<String, dynamic>?;
+    if (json == null) throw DataTidakDitemukan('Order $noTrx tidak ditemukan.');
+    return LaporanOrder.fromJson(json);
+  }
+
+  @override
   Future<Uint8List> getPdfHasil(String noReg, String noTrx) async {
     final order = (await _source.rekam(noReg)).lab.order.where((o) => o.noTrx == noTrx).firstOrNull;
     if (order == null || !order.selesai) throw DataTidakDitemukan('PDF hasil $noTrx belum tersedia.');

@@ -1,14 +1,18 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ciputracare_doctor/data/api/api_client.dart';
 import 'package:ciputracare_doctor/data/api/api_config.dart';
 import 'package:ciputracare_doctor/data/api/api_repositories.dart';
-import 'package:ciputracare_doctor/data/models/lab.dart';
+import 'package:ciputracare_doctor/data/models/models.dart';
 import 'package:ciputracare_doctor/data/repositories/auth_repository.dart';
 import 'package:ciputracare_doctor/data/repositories/repository_exception.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+/// Snapshot respons backend (golden master `EndpointSnapshotTest`), sumber bentuk JSON yang sebenarnya.
+final _snapshot = File('../ciputracare_backend_php/tests/Fixtures/endpoint-snapshots.json');
 
 /// Server palsu: path → (status, body JSON). Mencatat permintaan terakhir.
 class _ServerPalsu implements HttpClientAdapter {
@@ -191,5 +195,59 @@ void main() {
     expect(sesi.token, 'token-uji');
     expect(sesi.dokter.kode, 'D1');
     expect(server.terakhir!.data, {'kode': 'D1', 'sandi': 'x'});
+  });
+
+  group('endpoint baru: respons snapshot backend terbaca', () {
+    // Varian data dari EndpointSnapshotTest: lengkap (semua kolom terisi) dan minimal (kolom opsional kosong).
+    for (final varian in ['lengkap', 'minimal']) {
+      test(varian, () async {
+        final snap = jsonDecode(await _snapshot.readAsString()) as Map<String, dynamic>;
+        Object? body(String request) => (snap['$varian GET $request'] as Map<String, dynamic>)['body'];
+        final api = klien({
+          ApiPath.pasienSaya: (200, body('/pasien')),
+          ApiPath.pulang('REG/1'): (200, body('/pasien/REG%2F1/pulang')),
+          ApiPath.orderLabSaya: (200, body('/lab/order-saya')),
+          ApiPath.laporanOrder('TRX/1'): (200, body('/lab/order/TRX%2F1/laporan')),
+          ApiPath.operasiSaya: (200, body('/operasi/saya')),
+          ApiPath.operasi(7): (200, body('/operasi/7')),
+        });
+        final igd = ApiIgdRepository(api);
+        final lab = ApiLabRepository(api);
+        final operasi = ApiOperasiRepository(api);
+
+        final pasien = await igd.getPasienSaya();
+        expect(pasien, isNotEmpty);
+        expect(pasien.first.asalPasien, isNotNull);
+        final pulang = await igd.getPulang('REG/1');
+        expect(pulang.transfer, isNotEmpty);
+        expect(pulang.episode.masuk, isNotNull);
+        expect((await lab.getOrderSaya()).first.noTrx, isNotEmpty);
+        final laporan = await lab.getLaporanOrder('TRX/1');
+        expect(laporan.laporan.baris, isNotEmpty);
+        expect(laporan.pasien.bisaDibuka, isTrue);
+        expect((await operasi.getJadwal()).first.jamMulai, isNotEmpty);
+        expect((await operasi.getDetail(7)).diagnosaPraOperasi, 'Appendisitis akut');
+
+        if (varian == 'lengkap') {
+          expect(pasien[1].asalPasien, AsalPasien.inpatient);
+          expect(pasien[1].sudahPulang, isTrue);
+          expect(pulang.resume!.isi.first.judul, 'Anamnesis');
+          expect(pulang.episode.vital.first.jumlah, 1);
+          expect(laporan.laporan.baris.first.flag, LabFlag.kritisTinggi);
+          expect(laporan.laporan.catatan, 'Puasa 8 jam');
+          expect(laporan.laporan.baris.last.verifikasi, 'Analis A · 30 Okt 07:40');
+          expect((await lab.getOrderSaya()).first.status, StatusLabMasuk.kritis);
+          final detail = await operasi.getDetail(7);
+          expect(detail.jadwal.cito, isTrue);
+          expect(detail.tim.map((t) => t.peran), ['Dokter operator', 'Dokter anestesi']);
+        }
+      });
+    }
+  });
+
+  test('path endpoint baru: No. transaksi di-encode, laporan tanpa No. registrasi', () {
+    expect(ApiPath.laporanOrder('LAC/2026/1'), '/lab/order/LAC%2F2026%2F1/laporan');
+    expect(ApiPath.pulang('REG/1'), '/pasien/REG%2F1/pulang');
+    expect(ApiPath.operasi(7), '/operasi/7');
   });
 }

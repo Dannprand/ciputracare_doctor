@@ -8,9 +8,11 @@ import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../../data/models/disposisi.dart';
 import '../../../data/models/kajian_awal.dart';
+import '../../../data/models/pulang.dart';
 import '../../../data/providers.dart';
 
-/// Tab "Disposisi": status disposisi dari Medinfras (hanya ditampilkan, diproses di Medinfras).
+/// Tab "Disposisi": status disposisi dari Medinfras (hanya ditampilkan, diproses di Medinfras), lalu data pulang:
+/// rencana pulang, perpindahan, resume medis, ringkasan episode.
 class DisposisiTab extends ConsumerWidget {
   const DisposisiTab({super.key, required this.noReg});
 
@@ -27,7 +29,10 @@ class DisposisiTab extends ConsumerWidget {
       onRetry: () => ref.invalidate(disposisiProvider(noReg)),
       builder: (d, diperbarui) =>
           RefreshIndicator(
-            onRefresh: () => ref.refresh(disposisiProvider(noReg).future),
+            onRefresh: () {
+              ref.invalidate(pulangProvider(noReg));
+              return ref.refresh(disposisiProvider(noReg).future);
+            },
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s4, AppSpacing.s4, AppSpacing.s6),
@@ -53,6 +58,7 @@ class DisposisiTab extends ConsumerWidget {
                 const SectionTitle('Diagnosis kerja · ICD-10'),
                 const SizedBox(height: AppSpacing.s3),
                 _Diagnosa(diagnosa),
+                _BagianPulang(noReg: noReg),
               ],
             ),
           ),
@@ -158,6 +164,153 @@ class _Diagnosa extends StatelessWidget {
       children: d.isEmpty
           ? [const ListCardItem(title: 'Belum ada diagnosis')]
           : [for (final x in d) ListCardItem(leading: CodeBadge(x.kode), title: x.nama, subtitle: x.tipe)],
+    );
+  }
+}
+
+/// Data dari `GET /pasien/{noReg}/pulang`. Dimuat terpisah: bila gagal, status disposisi di atas tetap tampil.
+class _BagianPulang extends ConsumerWidget {
+  const _BagianPulang({required this.noReg});
+
+  final String noReg;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pulang = ref.watch(pulangProvider(noReg));
+    return switch (pulang) {
+      AsyncData(:final value) => _IsiPulang(value),
+      AsyncError() => Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.s6),
+        child: keadaanGalat(
+          pulang.error,
+          judul: 'Data pulang belum bisa dimuat',
+          onRetry: () => ref.invalidate(pulangProvider(noReg)),
+        ),
+      ),
+      _ => const Padding(
+        padding: EdgeInsets.only(top: AppSpacing.s6),
+        child: Center(child: CircularProgressIndicator()),
+      ),
+    };
+  }
+}
+
+class _IsiPulang extends StatelessWidget {
+  const _IsiPulang(this.p);
+
+  final DataPulang p;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = p.episode;
+    final resume = p.resume;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (p.rencanaPulang case final r?) ...[
+          const SizedBox(height: AppSpacing.s6),
+          const SectionTitle('Rencana pulang'),
+          const SizedBox(height: AppSpacing.s3),
+          _Rincian(isi: [('Tanggal', r.tanggal), if (r.catatan != null) ('Catatan', r.catatan)]),
+        ],
+        const SizedBox(height: AppSpacing.s6),
+        SectionTitle('Perpindahan', trailing: p.transfer.isEmpty ? null : '${p.transfer.length}'),
+        const SizedBox(height: AppSpacing.s3),
+        ListCard(
+          children: p.transfer.isEmpty
+              ? const [ListCardItem(title: 'Belum ada perpindahan')]
+              : [for (final t in p.transfer) _BarisPerpindahan(t)],
+        ),
+        if (resume != null && resume.isi.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s6),
+          Row(
+            children: [
+              const Expanded(child: SectionTitle('Resume medis')),
+              if (resume.status case final s?) StatusChip(s, tone: s == 'Selesai' ? ChipTone.success : ChipTone.warn),
+            ],
+          ),
+          if (resume.tanggal != null || resume.oleh != null)
+            Text([?resume.oleh, ?resume.tanggal].join(' · '), style: context.teks.small),
+          const SizedBox(height: AppSpacing.s3),
+          SurfaceCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (i, r) in resume.isi.indexed) ...[
+                  if (i > 0) const SizedBox(height: AppSpacing.s3),
+                  Text(r.judul, style: context.teks.section),
+                  Text(r.teks, style: context.teks.body),
+                ],
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: AppSpacing.s6),
+        SectionTitle('Ringkasan kunjungan', trailing: e.lama),
+        const SizedBox(height: AppSpacing.s3),
+        _Rincian(
+          isi: [
+            ('Masuk', e.masuk ?? '–'),
+            if (e.keluar != null) ('Keluar', e.keluar),
+            if (e.keluhan != null) ('Keluhan', e.keluhan),
+            if (e.obat.isNotEmpty) ('Obat', e.obat.join('\n')),
+            if (e.order.isNotEmpty) ('Order penunjang', e.order.join('\n')),
+          ],
+        ),
+        if (e.vital.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.s6),
+          const SectionTitle('Tanda vital selama kunjungan', trailing: 'min–maks · rata-rata'),
+          const SizedBox(height: AppSpacing.s3),
+          ListCard(
+            children: [
+              for (final v in e.vital)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
+                  child: Row(
+                    children: [
+                      Expanded(child: Text(v.label, style: context.teks.bodyStrong)),
+                      Text(
+                        '${v.min}–${v.maks} · ${v.rata}',
+                        style: context.teks.data.copyWith(color: context.warna.ink),
+                      ),
+                      const SizedBox(width: AppSpacing.s2),
+                      Text('${v.jumlah}×', style: context.teks.small),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _BarisPerpindahan extends StatelessWidget {
+  const _BarisPerpindahan(this.t);
+
+  final Perpindahan t;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s4, vertical: AppSpacing.s3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(child: Text(t.jenis, style: context.teks.bodyStrong)),
+              Text(t.waktu, style: context.teks.small),
+            ],
+          ),
+          Text(t.dari == null ? t.ke : '${t.dari} → ${t.ke}', style: context.teks.body),
+          if (t.dokter != null || t.keterangan != null)
+            Text([?t.dokter, ?t.keterangan].join(' · '), style: context.teks.small),
+        ],
+      ),
     );
   }
 }

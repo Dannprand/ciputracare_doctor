@@ -191,3 +191,115 @@ const _$StatusLabMasukEnumMap = {
   StatusLabMasuk.diproses: 'diproses',
   StatusLabMasuk.normal: 'normal',
 };
+
+_OrderSaya _$OrderSayaFromJson(Map<String, dynamic> json) => _OrderSaya(
+  noTrx: json['noTrx'] as String,
+  noReg: json['noReg'] as String,
+  nama: json['nama'] as String,
+  noRm: json['noRm'] as String?,
+  umur: json['umur'] as String?,
+  lokasi: json['lokasi'] as String?,
+  jam: json['jam'] as String,
+  tanggal: json['tanggal'] as String?,
+  pemeriksaan: json['pemeriksaan'] as String,
+  ringkasan: json['ringkasan'] as String,
+  status: $enumDecode(_$StatusLabMasukEnumMap, json['status']),
+  bisaDibuka: json['bisaDibuka'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$OrderSayaToJson(_OrderSaya instance) =>
+    <String, dynamic>{
+      'noTrx': instance.noTrx,
+      'noReg': instance.noReg,
+      'nama': instance.nama,
+      'noRm': instance.noRm,
+      'umur': instance.umur,
+      'lokasi': instance.lokasi,
+      'jam': instance.jam,
+      'tanggal': instance.tanggal,
+      'pemeriksaan': instance.pemeriksaan,
+      'ringkasan': instance.ringkasan,
+      'status': _$StatusLabMasukEnumMap[instance.status]!,
+      'bisaDibuka': instance.bisaDibuka,
+    };
+
+_LaporanOrder _$LaporanOrderFromJson(Map<String, dynamic> json) =>
+    _LaporanOrder(
+      laporan: LaporanLab.fromJson(json['laporan'] as Map<String, dynamic>),
+      pasien: PasienLaporan.fromJson(json['pasien'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$LaporanOrderToJson(_LaporanOrder instance) =>
+    <String, dynamic>{
+      'laporan': instance.laporan.toJson(),
+      'pasien': instance.pasien.toJson(),
+    };
+
+_PasienLaporan _$PasienLaporanFromJson(Map<String, dynamic> json) =>
+    _PasienLaporan(
+      noReg: json['noReg'] as String,
+      noRm: json['noRm'] as String?,
+      nama: json['nama'] as String,
+      umur: json['umur'] as String?,
+      lokasi: json['lokasi'] as String?,
+      bisaDibuka: json['bisaDibuka'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$PasienLaporanToJson(_PasienLaporan instance) =>
+    <String, dynamic>{
+      'noReg': instance.noReg,
+      'noRm': instance.noRm,
+      'nama': instance.nama,
+      'umur': instance.umur,
+      'lokasi': instance.lokasi,
+      'bisaDibuka': instance.bisaDibuka,
+    };
+
+_LaporanLab _$LaporanLabFromJson(Map<String, dynamic> json) => _LaporanLab(
+  noLab: json['noLab'] as String?,
+  noOrder: json['noOrder'] as String,
+  jamHasil: json['jamHasil'] as String?,
+  jamOrder: json['jamOrder'] as String?,
+  pemesan: json['pemesan'] as String?,
+  catatan: json['comment'] as String?,
+  baris:
+      (json['baris'] as List<dynamic>?)
+          ?.map((e) => BarisLaporan.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const <BarisLaporan>[],
+);
+
+Map<String, dynamic> _$LaporanLabToJson(_LaporanLab instance) =>
+    <String, dynamic>{
+      'noLab': instance.noLab,
+      'noOrder': instance.noOrder,
+      'jamHasil': instance.jamHasil,
+      'jamOrder': instance.jamOrder,
+      'pemesan': instance.pemesan,
+      'comment': instance.catatan,
+      'baris': instance.baris.map((e) => e.toJson()).toList(),
+    };
+
+_BarisLaporan _$BarisLaporanFromJson(Map<String, dynamic> json) =>
+    _BarisLaporan(
+      paket: json['paket'] as String?,
+      pemeriksaan: json['pemeriksaan'] as String,
+      hasil: json['hasil'] as String?,
+      satuan: json['satuan'] as String?,
+      rujukan: json['rujukan'] as String?,
+      flag: $enumDecodeNullable(_$LabFlagEnumMap, json['flag']),
+      catatan: json['comment'] as String?,
+      verifikasi: json['verifikasi'] as String?,
+    );
+
+Map<String, dynamic> _$BarisLaporanToJson(_BarisLaporan instance) =>
+    <String, dynamic>{
+      'paket': instance.paket,
+      'pemeriksaan': instance.pemeriksaan,
+      'hasil': instance.hasil,
+      'satuan': instance.satuan,
+      'rujukan': instance.rujukan,
+      'flag': _$LabFlagEnumMap[instance.flag],
+      'comment': instance.catatan,
+      'verifikasi': instance.verifikasi,
+    };

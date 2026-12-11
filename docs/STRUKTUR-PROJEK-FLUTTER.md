@@ -45,7 +45,9 @@ lib/
    ├─ auth/                 Login, PIN, dan state sesi
    ├─ home/                 Ringkasan beranda
    ├─ igd/                  Daftar pasien, detail, kajian, catatan, disposisi
-   ├─ lab/                  Daftar lab, order, hasil, tren, PDF
+   ├─ lab/                  Daftar lab, order saya, laporan, order, hasil, tren, PDF
+   ├─ operasi/              Jadwal operasi dokter dan rinciannya
+   ├─ pasien/               Semua pasien dokter (semua unit)
    ├─ notif/                Daftar dan pemantauan notifikasi
    ├─ profile/              Profil serta preferensi tema/notifikasi
    ├─ cipcare/              Halaman sementara CipCare
@@ -54,7 +56,7 @@ lib/
 
 ### `app/`: kerangka dan navigasi
 
-Rute utama: `/beranda`, `/igd`, `/cipcare`, `/lab`, dan `/profil`. `StatefulShellRoute.indexedStack` menjaga state masing-masing tab. `AppTabBar` menampilkan ikon aktif di dalam lingkaran; CipCare menggunakan aset `logo_cipcare_bnw.png` saat aktif dan `logo_cipcare_outer.png` saat tidak aktif. Rute `/pasien/:noReg` membuka kajian, catatan, hasil lab, dan disposisi; rute turunannya membuka bagian kajian, order, PDF, hasil hari ini, serta tren. `Routes` melakukan URL encoding untuk nomor registrasi dan transaksi yang bisa berisi `/`.
+Rute utama: `/beranda`, `/igd`, `/cipcare`, `/lab`, dan `/profil`. `StatefulShellRoute.indexedStack` menjaga state masing-masing tab. `AppTabBar` menampilkan ikon aktif di dalam lingkaran; CipCare menggunakan aset `logo_cipcare_bnw.png` saat aktif dan `logo_cipcare_outer.png` saat tidak aktif. Rute di luar tab: `/pasien-saya` (semua pasien dokter, dari kartu Beranda), `/operasi` dan `/operasi/:id` (jadwal operasi, dari Beranda dan Profil), `/lab/laporan/:noTrx` (laporan order dari "Order saya"). Rute `/pasien/:noReg` membuka kajian, catatan, hasil lab, dan disposisi; rute turunannya membuka bagian kajian, order, PDF, hasil hari ini, serta tren. `Routes` melakukan URL encoding untuk nomor registrasi dan transaksi yang bisa berisi `/`.
 
 `KunciSesi` mengamati sentuhan serta siklus hidup aplikasi dan mengunci sesi setelah lima menit tidak aktif. `authRedirect` mengarahkan pengguna yang belum masuk ke login atau PIN. `TabPageHeader` memakai `PageHeader` bersama dan jumlah notifikasi belum dibaca.
 
@@ -68,7 +70,7 @@ Rute utama: `/beranda`, `/igd`, `/cipcare`, `/lab`, dan `/profil`. `StatefulShel
 
 `data/providers.dart` adalah titik penghubung UI dengan sumber data. Provider repository memilih `Mock*Repository` saat `USE_MOCK=true` (bawaan), atau `Api*Repository` saat `USE_MOCK=false`. Halaman memakai `FutureProvider` seperti `daftarPasienIgdProvider`, `headerPasienProvider`, `labMasukProvider`, dan `notifikasiProvider`; provider `.family` menerima identitas pasien/order. Refresh dilakukan dengan `ref.invalidate` atau `ref.refresh`.
 
-`repositories/` mendefinisikan kontrak Auth, Beranda, IGD, Lab, Notifikasi, dan Profil. `mock/` membaca JSON/PDF di `assets/mock/`. `api/` berisi `ApiClient` berbasis Dio dan implementasi kontrak yang sama; `ApiConfig` membaca `USE_MOCK` serta `API_BASE_URL` dari `--dart-define`. Path endpoint API saat ini masih perkiraan dan perlu dicocokkan dengan server perantara. `models/` berisi tipe data Freezed dan serialisasi JSON; file `*.freezed.dart` serta `*.g.dart` adalah hasil generator.
+`repositories/` mendefinisikan kontrak Auth, Beranda, IGD, Lab, Notifikasi, Operasi, dan Profil. `mock/` membaca JSON/PDF di `assets/mock/`. `api/` berisi `ApiClient` berbasis Dio dan implementasi kontrak yang sama; `ApiConfig` membaca `USE_MOCK` serta `API_BASE_URL` dari `--dart-define`. Path endpoint API saat ini masih perkiraan dan perlu dicocokkan dengan server perantara. `models/` berisi tipe data Freezed dan serialisasi JSON; file `*.freezed.dart` serta `*.g.dart` adalah hasil generator.
 
 `local/` menangani token, hash PIN, dan preferensi melalui penyimpanan aman, autentikasi biometrik, pengamanan layar Android, serta notifikasi perangkat. Data pasien tidak menjadi penyimpanan lokal permanen. Byte PDF hanya disimpan dalam provider selama halaman PDF digunakan.
 
@@ -77,13 +79,15 @@ Rute utama: `/beranda`, `/igd`, `/cipcare`, `/lab`, dan `/profil`. `StatefulShel
 | Folder | Isi utama |
 |---|---|
 | `auth/` | `AuthController`, login, pembuatan/pembukaan PIN, keypad, biometrik, keluar |
-| `home/` | Ringkasan perhatian, jumlah pasien IGD dan hasil lab |
+| `home/` | Ringkasan perhatian, jumlah pasien dan hasil lab, pintu ke jadwal operasi |
 | `igd/` | Penyaringan dan kartu pasien, halaman pasien dengan tab kajian/catatan/lab/disposisi |
 | `igd/kajian/` | Enam bagian kajian awal dan halaman detailnya |
-| `lab/` | Lab masuk, order, hasil pasien/hari ini, grafik tren, dan PDF |
+| `lab/` | Lab masuk, order saya + laporan order, order, hasil pasien/hari ini, grafik tren, dan PDF |
+| `operasi/` | Jadwal operasi dokter (`GET /operasi/saya`) dan rinciannya (`GET /operasi/{id}`) |
+| `pasien/` | Semua kunjungan dokter yang berjalan di semua unit (`GET /pasien`), cari dan saring asal |
 | `notif/` | Daftar notifikasi, status dibaca, badge, pemantauan berkala |
 | `profile/` | Data dokter, preferensi notifikasi, biometrik, dan mode tema |
-| `cipcare/` | Halaman sementara; fitur CipCare belum diimplementasikan |
+| `cipcare/` | Halaman sementara dengan jawaban contoh. Nanti: chatbot ke LLM lokal di PC server rumah sakit, lewat Backend (lihat `RINGKASAN.md` § 1) |
 | `dev/` | Galeri komponen pada rute `/dev/widgets` saat debug |
 
 ## Aset, platform, dan pengujian

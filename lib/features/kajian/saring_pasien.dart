@@ -4,16 +4,18 @@ import '../../data/models/pasien_igd.dart';
 /// Belum ditriage (level 0) di paling bawah. Daftar dari backend sudah hanya pasien dokter ini.
 /// Kata kunci dicocokkan ke nama, No. RM, dan No. registrasi (tanda "-" dan "/" diabaikan).
 List<PasienIgd> saringPasien(List<PasienIgd> semua, {String kueri = ''}) {
-  final q = _normal(kueri);
-  final hasil = semua.where((p) {
-    if (q.isEmpty) return true;
-    return _normal(p.nama).contains(q) || _normal(p.noRm).contains(q) || _normal(p.noReg).contains(q);
-  }).toList();
+  final hasil = semua.where((p) => cocokKueri(kueri, [p.nama, p.noRm, p.noReg])).toList();
   hasil.sort((a, b) {
     final t = _urutTriage(a.triage).compareTo(_urutTriage(b.triage));
     return t != 0 ? t : a.datang.compareTo(b.datang);
   });
   return hasil;
+}
+
+/// Kata kunci kosong selalu cocok; tanda "-", "/", dan spasi diabaikan.
+bool cocokKueri(String kueri, Iterable<String> isi) {
+  final q = _normal(kueri);
+  return q.isEmpty || isi.any((s) => _normal(s).contains(q));
 }
 
 int _urutTriage(int level) => level <= 0 ? 99 : level;

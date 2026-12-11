@@ -12,6 +12,15 @@ abstract final class Routes {
   static const notifikasi = '/notifikasi';
   static const devWidgets = '/dev/widgets';
 
+  /// Semua kunjungan dokter yang sedang berjalan (semua unit).
+  static const pasienSaya = '/pasien-saya';
+  static const operasi = '/operasi';
+
+  static String detailOperasi(int id) => '/operasi/$id';
+
+  /// Laporan satu order lab dari "Order saya"; tidak butuh No. registrasi.
+  static String laporanLab(String noTrx) => '/lab/laporan/${Uri.encodeComponent(noTrx)}';
+
   /// Satu bagian kajian awal, [bagian] 1–6.
   static String kajian(String noReg, int bagian) => '/pasien/${Uri.encodeComponent(noReg)}/kajian/$bagian';
 

@@ -19,3 +19,9 @@ String formatShift(String shift) {
   String jam(String h, String? mnt) => '${h.padLeft(2, '0')}.${mnt ?? '00'}';
   return 'Shift ${m[1]!.toLowerCase()} · ${jam(m[2]!, m[3])}–${jam(m[4]!, m[5])}';
 }
+
+/// "2026-10-28" → "28 Okt 2026" ([tahun] `false` → "28 Okt"). Bentuk lain dikembalikan apa adanya.
+String formatTanggalIso(String iso, {bool tahun = true}) {
+  final t = DateTime.tryParse(iso);
+  return t == null ? iso : DateFormat(tahun ? 'd MMM y' : 'd MMM', 'id_ID').format(t);
+}

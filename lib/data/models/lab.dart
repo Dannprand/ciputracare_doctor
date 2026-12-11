@@ -147,3 +147,86 @@ abstract class LabMasuk with _$LabMasuk {
   /// Ada nilai kritis atau di luar rujukan.
   bool get perluPerhatian => status != StatusLabMasuk.diproses && status != StatusLabMasuk.normal;
 }
+
+/// Satu order lab yang dipesan dokter (`GET /lab/order-saya`, bawaan 7 hari terakhir).
+@freezed
+abstract class OrderSaya with _$OrderSaya {
+  const factory OrderSaya({
+    required String noTrx,
+    required String noReg,
+    required String nama,
+    String? noRm,
+    String? umur,
+
+    /// Bed / ruang / unit.
+    String? lokasi,
+    required String jam,
+
+    /// "YYYY-MM-DD".
+    String? tanggal,
+    required String pemeriksaan,
+    required String ringkasan,
+    required StatusLabMasuk status,
+
+    /// Dokter boleh membuka halaman pasien (dokter kunjungan / DPJP). Bila tidak, hanya laporan order ini.
+    @Default(false) bool bisaDibuka,
+  }) = _OrderSaya;
+
+  factory OrderSaya.fromJson(Map<String, dynamic> json) => _$OrderSayaFromJson(json);
+}
+
+/// Laporan satu order beserta pasiennya (`GET /lab/order/{noTrx}/laporan`).
+@freezed
+abstract class LaporanOrder with _$LaporanOrder {
+  const factory LaporanOrder({required LaporanLab laporan, required PasienLaporan pasien}) = _LaporanOrder;
+
+  factory LaporanOrder.fromJson(Map<String, dynamic> json) => _$LaporanOrderFromJson(json);
+}
+
+@freezed
+abstract class PasienLaporan with _$PasienLaporan {
+  const factory PasienLaporan({
+    required String noReg,
+    String? noRm,
+    required String nama,
+    String? umur,
+    String? lokasi,
+    @Default(false) bool bisaDibuka,
+  }) = _PasienLaporan;
+
+  factory PasienLaporan.fromJson(Map<String, dynamic> json) => _$PasienLaporanFromJson(json);
+}
+
+/// Laporan hasil satu order lab, semua baris pemeriksaan.
+@freezed
+abstract class LaporanLab with _$LaporanLab {
+  const factory LaporanLab({
+    String? noLab,
+    required String noOrder,
+    String? jamHasil,
+    String? jamOrder,
+    String? pemesan,
+    @JsonKey(name: 'comment') String? catatan,
+    @Default(<BarisLaporan>[]) List<BarisLaporan> baris,
+  }) = _LaporanLab;
+
+  factory LaporanLab.fromJson(Map<String, dynamic> json) => _$LaporanLabFromJson(json);
+}
+
+@freezed
+abstract class BarisLaporan with _$BarisLaporan {
+  const factory BarisLaporan({
+    String? paket,
+    required String pemeriksaan,
+    String? hasil,
+    String? satuan,
+    String? rujukan,
+    LabFlag? flag,
+    @JsonKey(name: 'comment') String? catatan,
+
+    /// Mis. "Analis A · 30 Okt 07:40".
+    String? verifikasi,
+  }) = _BarisLaporan;
+
+  factory BarisLaporan.fromJson(Map<String, dynamic> json) => _$BarisLaporanFromJson(json);
+}

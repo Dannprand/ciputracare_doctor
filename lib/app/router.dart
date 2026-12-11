@@ -15,10 +15,14 @@ import '../features/kajian/igd/kajian_detail_page.dart';
 import '../features/kajian/pasien_page.dart';
 import '../features/lab/hasil_hari_ini_page.dart';
 import '../features/lab/lab_page.dart';
+import '../features/lab/laporan_order_page.dart';
 import '../features/lab/order_detail_page.dart';
 import '../features/lab/pdf_hasil_page.dart';
 import '../features/lab/tren_page.dart';
 import '../features/notif/notifikasi_page.dart';
+import '../features/operasi/detail_operasi_page.dart';
+import '../features/operasi/jadwal_operasi_page.dart';
+import '../features/pasien/pasien_saya_page.dart';
 import '../features/profile/profil_page.dart';
 import 'app_shell.dart';
 import 'transisi.dart';
@@ -82,6 +86,28 @@ GoRouter buildRouter(Ref ref, {String initialLocation = Routes.splash}) {
       GoRoute(
         path: Routes.notifikasi,
         pageBuilder: (context, state) => halamanApp(state.pageKey, const NotifikasiPage()),
+      ),
+      GoRoute(
+        path: Routes.pasienSaya,
+        pageBuilder: (context, state) => halamanApp(state.pageKey, const PasienSayaPage()),
+      ),
+      GoRoute(
+        path: Routes.operasi,
+        pageBuilder: (context, state) => halamanApp(state.pageKey, const JadwalOperasiPage()),
+        routes: [
+          GoRoute(
+            path: ':id',
+            pageBuilder: (context, state) => halamanApp(
+              state.pageKey,
+              DetailOperasiPage(id: int.tryParse(state.pathParameters['id'] ?? '') ?? 0),
+            ),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/lab/laporan/:noTrx',
+        pageBuilder: (context, state) =>
+            halamanApp(state.pageKey, LaporanOrderPage(noTrx: state.pathParameters['noTrx']!)),
       ),
       GoRoute(
         path: '/pasien/:noReg',

@@ -13,18 +13,23 @@ ValueStatus statusDariFlag(LabFlag? flag) => switch (flag) {
 };
 
 /// Hasil diurutkan: kritis dulu, lalu di luar rujukan, lalu normal (urutan asli dipertahankan).
-List<HasilLab> urutHasil(Iterable<HasilLab> hasil) {
-  int bobot(HasilLab h) => switch (h.flag) {
+List<HasilLab> urutHasil(Iterable<HasilLab> hasil) => _urutFlag(hasil, (h) => h.flag);
+
+/// Baris laporan, urutan sama dengan [urutHasil].
+List<BarisLaporan> urutBaris(Iterable<BarisLaporan> baris) => _urutFlag(baris, (b) => b.flag);
+
+List<T> _urutFlag<T>(Iterable<T> isi, LabFlag? Function(T) flag) {
+  int bobot(T x) => switch (flag(x)) {
     LabFlag.kritis || LabFlag.kritisTinggi || LabFlag.kritisRendah => 0,
     LabFlag.tinggi || LabFlag.rendah || LabFlag.abnormal => 1,
     null => 2,
   };
-  final list = hasil.toList();
-  final indeks = {for (var i = 0; i < list.length; i++) list[i]: i};
-  return list..sort((a, b) {
-    final c = bobot(a).compareTo(bobot(b));
-    return c != 0 ? c : indeks[a]!.compareTo(indeks[b]!);
-  });
+  final list = isi.indexed.toList()
+    ..sort((a, b) {
+      final c = bobot(a.$2).compareTo(bobot(b.$2));
+      return c != 0 ? c : a.$1.compareTo(b.$1);
+    });
+  return [for (final (_, x) in list) x];
 }
 
 /// Warna teks status order: belum selesai kuning; selesai dengan temuan merah; selesai normal hijau.

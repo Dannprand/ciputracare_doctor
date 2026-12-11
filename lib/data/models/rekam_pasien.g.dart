@@ -16,6 +16,9 @@ _RekamPasien _$RekamPasienFromJson(Map<String, dynamic> json) => _RekamPasien(
       const <Cppt>[],
   disposisi: Disposisi.fromJson(json['disposisi'] as Map<String, dynamic>),
   lab: LabPasien.fromJson(json['lab'] as Map<String, dynamic>),
+  pulang: json['pulang'] == null
+      ? null
+      : DataPulang.fromJson(json['pulang'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$RekamPasienToJson(_RekamPasien instance) =>
@@ -25,4 +28,5 @@ Map<String, dynamic> _$RekamPasienToJson(_RekamPasien instance) =>
       'cppt': instance.cppt.map((e) => e.toJson()).toList(),
       'disposisi': instance.disposisi.toJson(),
       'lab': instance.lab.toJson(),
+      'pulang': instance.pulang?.toJson(),
     };

@@ -90,7 +90,7 @@ class _Isi extends StatelessWidget {
       // Semua pasien dokter (semua unit); garis = bagian yang di IGD.
       keterangan: '${r.pasienIgd} di IGD',
       progres: _proporsi(r.pasienIgd, r.pasienSaya),
-      onTap: () => context.go(Routes.igd),
+      onTap: () => context.push(Routes.pasienSaya),
     );
     // Console: tiga angka pendukung dipotong dari satu panel dengan sekat 1px, bukan tiga kartu terpisah.
     final panel = _PanelRingkasan(
@@ -127,6 +127,8 @@ class _Isi extends StatelessWidget {
         saya,
         const SizedBox(height: AppSpacing.s3),
         panel,
+        const SizedBox(height: AppSpacing.s3),
+        const ListCard(children: [BarisJadwalOperasi()]),
         const SizedBox(height: AppSpacing.s6),
         _HeaderPerhatian(
           jumlah: r.perhatian.length,
@@ -155,6 +157,23 @@ class _Isi extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Pintu ke jadwal operasi dokter. Dipakai di Beranda dan Profil.
+class BarisJadwalOperasi extends StatelessWidget {
+  const BarisJadwalOperasi({super.key});
+
+  @override
+  Widget build(BuildContext context) => ListCardItem(
+    leading: IconTile(
+      icon: Icons.medical_services_outlined,
+      color: context.warna.brand,
+      background: context.warna.brandSoft,
+    ),
+    title: 'Jadwal operasi saya',
+    subtitle: 'Hari ini sampai 60 hari ke depan',
+    onTap: () => context.push(Routes.operasi),
+  );
 }
 
 double _proporsi(int angka, int total) => total > 0 ? (angka / total).clamp(0.0, 1.0).toDouble() : 0;

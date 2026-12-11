@@ -2322,4 +2322,1459 @@ as StatusLabMasuk,
 
 }
 
+
+/// @nodoc
+mixin _$OrderSaya {
+
+ String get noTrx; String get noReg; String get nama; String? get noRm; String? get umur;/// Bed / ruang / unit.
+ String? get lokasi; String get jam;/// "YYYY-MM-DD".
+ String? get tanggal; String get pemeriksaan; String get ringkasan; StatusLabMasuk get status;/// Dokter boleh membuka halaman pasien (dokter kunjungan / DPJP). Bila tidak, hanya laporan order ini.
+ bool get bisaDibuka;
+/// Create a copy of OrderSaya
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$OrderSayaCopyWith<OrderSaya> get copyWith => _$OrderSayaCopyWithImpl<OrderSaya>(this as OrderSaya, _$identity);
+
+  /// Serializes this OrderSaya to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OrderSaya&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx)&&(identical(other.noReg, noReg) || other.noReg == noReg)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.noRm, noRm) || other.noRm == noRm)&&(identical(other.umur, umur) || other.umur == umur)&&(identical(other.lokasi, lokasi) || other.lokasi == lokasi)&&(identical(other.jam, jam) || other.jam == jam)&&(identical(other.tanggal, tanggal) || other.tanggal == tanggal)&&(identical(other.pemeriksaan, pemeriksaan) || other.pemeriksaan == pemeriksaan)&&(identical(other.ringkasan, ringkasan) || other.ringkasan == ringkasan)&&(identical(other.status, status) || other.status == status)&&(identical(other.bisaDibuka, bisaDibuka) || other.bisaDibuka == bisaDibuka));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,noTrx,noReg,nama,noRm,umur,lokasi,jam,tanggal,pemeriksaan,ringkasan,status,bisaDibuka);
+
+@override
+String toString() {
+  return 'OrderSaya(noTrx: $noTrx, noReg: $noReg, nama: $nama, noRm: $noRm, umur: $umur, lokasi: $lokasi, jam: $jam, tanggal: $tanggal, pemeriksaan: $pemeriksaan, ringkasan: $ringkasan, status: $status, bisaDibuka: $bisaDibuka)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $OrderSayaCopyWith<$Res>  {
+  factory $OrderSayaCopyWith(OrderSaya value, $Res Function(OrderSaya) _then) = _$OrderSayaCopyWithImpl;
+@useResult
+$Res call({
+ String noTrx, String noReg, String nama, String? noRm, String? umur, String? lokasi, String jam, String? tanggal, String pemeriksaan, String ringkasan, StatusLabMasuk status, bool bisaDibuka
+});
+
+
+
+
+}
+/// @nodoc
+class _$OrderSayaCopyWithImpl<$Res>
+    implements $OrderSayaCopyWith<$Res> {
+  _$OrderSayaCopyWithImpl(this._self, this._then);
+
+  final OrderSaya _self;
+  final $Res Function(OrderSaya) _then;
+
+/// Create a copy of OrderSaya
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? noTrx = null,Object? noReg = null,Object? nama = null,Object? noRm = freezed,Object? umur = freezed,Object? lokasi = freezed,Object? jam = null,Object? tanggal = freezed,Object? pemeriksaan = null,Object? ringkasan = null,Object? status = null,Object? bisaDibuka = null,}) {
+  return _then(_self.copyWith(
+noTrx: null == noTrx ? _self.noTrx : noTrx // ignore: cast_nullable_to_non_nullable
+as String,noReg: null == noReg ? _self.noReg : noReg // ignore: cast_nullable_to_non_nullable
+as String,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
+as String,noRm: freezed == noRm ? _self.noRm : noRm // ignore: cast_nullable_to_non_nullable
+as String?,umur: freezed == umur ? _self.umur : umur // ignore: cast_nullable_to_non_nullable
+as String?,lokasi: freezed == lokasi ? _self.lokasi : lokasi // ignore: cast_nullable_to_non_nullable
+as String?,jam: null == jam ? _self.jam : jam // ignore: cast_nullable_to_non_nullable
+as String,tanggal: freezed == tanggal ? _self.tanggal : tanggal // ignore: cast_nullable_to_non_nullable
+as String?,pemeriksaan: null == pemeriksaan ? _self.pemeriksaan : pemeriksaan // ignore: cast_nullable_to_non_nullable
+as String,ringkasan: null == ringkasan ? _self.ringkasan : ringkasan // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as StatusLabMasuk,bisaDibuka: null == bisaDibuka ? _self.bisaDibuka : bisaDibuka // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [OrderSaya].
+extension OrderSayaPatterns on OrderSaya {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _OrderSaya value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _OrderSaya() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _OrderSaya value)  $default,){
+final _that = this;
+switch (_that) {
+case _OrderSaya():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _OrderSaya value)?  $default,){
+final _that = this;
+switch (_that) {
+case _OrderSaya() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String noTrx,  String noReg,  String nama,  String? noRm,  String? umur,  String? lokasi,  String jam,  String? tanggal,  String pemeriksaan,  String ringkasan,  StatusLabMasuk status,  bool bisaDibuka)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _OrderSaya() when $default != null:
+return $default(_that.noTrx,_that.noReg,_that.nama,_that.noRm,_that.umur,_that.lokasi,_that.jam,_that.tanggal,_that.pemeriksaan,_that.ringkasan,_that.status,_that.bisaDibuka);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String noTrx,  String noReg,  String nama,  String? noRm,  String? umur,  String? lokasi,  String jam,  String? tanggal,  String pemeriksaan,  String ringkasan,  StatusLabMasuk status,  bool bisaDibuka)  $default,) {final _that = this;
+switch (_that) {
+case _OrderSaya():
+return $default(_that.noTrx,_that.noReg,_that.nama,_that.noRm,_that.umur,_that.lokasi,_that.jam,_that.tanggal,_that.pemeriksaan,_that.ringkasan,_that.status,_that.bisaDibuka);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String noTrx,  String noReg,  String nama,  String? noRm,  String? umur,  String? lokasi,  String jam,  String? tanggal,  String pemeriksaan,  String ringkasan,  StatusLabMasuk status,  bool bisaDibuka)?  $default,) {final _that = this;
+switch (_that) {
+case _OrderSaya() when $default != null:
+return $default(_that.noTrx,_that.noReg,_that.nama,_that.noRm,_that.umur,_that.lokasi,_that.jam,_that.tanggal,_that.pemeriksaan,_that.ringkasan,_that.status,_that.bisaDibuka);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _OrderSaya implements OrderSaya {
+  const _OrderSaya({required this.noTrx, required this.noReg, required this.nama, this.noRm, this.umur, this.lokasi, required this.jam, this.tanggal, required this.pemeriksaan, required this.ringkasan, required this.status, this.bisaDibuka = false});
+  factory _OrderSaya.fromJson(Map<String, dynamic> json) => _$OrderSayaFromJson(json);
+
+@override final  String noTrx;
+@override final  String noReg;
+@override final  String nama;
+@override final  String? noRm;
+@override final  String? umur;
+/// Bed / ruang / unit.
+@override final  String? lokasi;
+@override final  String jam;
+/// "YYYY-MM-DD".
+@override final  String? tanggal;
+@override final  String pemeriksaan;
+@override final  String ringkasan;
+@override final  StatusLabMasuk status;
+/// Dokter boleh membuka halaman pasien (dokter kunjungan / DPJP). Bila tidak, hanya laporan order ini.
+@override@JsonKey() final  bool bisaDibuka;
+
+/// Create a copy of OrderSaya
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$OrderSayaCopyWith<_OrderSaya> get copyWith => __$OrderSayaCopyWithImpl<_OrderSaya>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$OrderSayaToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OrderSaya&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx)&&(identical(other.noReg, noReg) || other.noReg == noReg)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.noRm, noRm) || other.noRm == noRm)&&(identical(other.umur, umur) || other.umur == umur)&&(identical(other.lokasi, lokasi) || other.lokasi == lokasi)&&(identical(other.jam, jam) || other.jam == jam)&&(identical(other.tanggal, tanggal) || other.tanggal == tanggal)&&(identical(other.pemeriksaan, pemeriksaan) || other.pemeriksaan == pemeriksaan)&&(identical(other.ringkasan, ringkasan) || other.ringkasan == ringkasan)&&(identical(other.status, status) || other.status == status)&&(identical(other.bisaDibuka, bisaDibuka) || other.bisaDibuka == bisaDibuka));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,noTrx,noReg,nama,noRm,umur,lokasi,jam,tanggal,pemeriksaan,ringkasan,status,bisaDibuka);
+
+@override
+String toString() {
+  return 'OrderSaya(noTrx: $noTrx, noReg: $noReg, nama: $nama, noRm: $noRm, umur: $umur, lokasi: $lokasi, jam: $jam, tanggal: $tanggal, pemeriksaan: $pemeriksaan, ringkasan: $ringkasan, status: $status, bisaDibuka: $bisaDibuka)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$OrderSayaCopyWith<$Res> implements $OrderSayaCopyWith<$Res> {
+  factory _$OrderSayaCopyWith(_OrderSaya value, $Res Function(_OrderSaya) _then) = __$OrderSayaCopyWithImpl;
+@override @useResult
+$Res call({
+ String noTrx, String noReg, String nama, String? noRm, String? umur, String? lokasi, String jam, String? tanggal, String pemeriksaan, String ringkasan, StatusLabMasuk status, bool bisaDibuka
+});
+
+
+
+
+}
+/// @nodoc
+class __$OrderSayaCopyWithImpl<$Res>
+    implements _$OrderSayaCopyWith<$Res> {
+  __$OrderSayaCopyWithImpl(this._self, this._then);
+
+  final _OrderSaya _self;
+  final $Res Function(_OrderSaya) _then;
+
+/// Create a copy of OrderSaya
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? noTrx = null,Object? noReg = null,Object? nama = null,Object? noRm = freezed,Object? umur = freezed,Object? lokasi = freezed,Object? jam = null,Object? tanggal = freezed,Object? pemeriksaan = null,Object? ringkasan = null,Object? status = null,Object? bisaDibuka = null,}) {
+  return _then(_OrderSaya(
+noTrx: null == noTrx ? _self.noTrx : noTrx // ignore: cast_nullable_to_non_nullable
+as String,noReg: null == noReg ? _self.noReg : noReg // ignore: cast_nullable_to_non_nullable
+as String,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
+as String,noRm: freezed == noRm ? _self.noRm : noRm // ignore: cast_nullable_to_non_nullable
+as String?,umur: freezed == umur ? _self.umur : umur // ignore: cast_nullable_to_non_nullable
+as String?,lokasi: freezed == lokasi ? _self.lokasi : lokasi // ignore: cast_nullable_to_non_nullable
+as String?,jam: null == jam ? _self.jam : jam // ignore: cast_nullable_to_non_nullable
+as String,tanggal: freezed == tanggal ? _self.tanggal : tanggal // ignore: cast_nullable_to_non_nullable
+as String?,pemeriksaan: null == pemeriksaan ? _self.pemeriksaan : pemeriksaan // ignore: cast_nullable_to_non_nullable
+as String,ringkasan: null == ringkasan ? _self.ringkasan : ringkasan // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as StatusLabMasuk,bisaDibuka: null == bisaDibuka ? _self.bisaDibuka : bisaDibuka // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$LaporanOrder {
+
+ LaporanLab get laporan; PasienLaporan get pasien;
+/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LaporanOrderCopyWith<LaporanOrder> get copyWith => _$LaporanOrderCopyWithImpl<LaporanOrder>(this as LaporanOrder, _$identity);
+
+  /// Serializes this LaporanOrder to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LaporanOrder&&(identical(other.laporan, laporan) || other.laporan == laporan)&&(identical(other.pasien, pasien) || other.pasien == pasien));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,laporan,pasien);
+
+@override
+String toString() {
+  return 'LaporanOrder(laporan: $laporan, pasien: $pasien)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LaporanOrderCopyWith<$Res>  {
+  factory $LaporanOrderCopyWith(LaporanOrder value, $Res Function(LaporanOrder) _then) = _$LaporanOrderCopyWithImpl;
+@useResult
+$Res call({
+ LaporanLab laporan, PasienLaporan pasien
+});
+
+
+$LaporanLabCopyWith<$Res> get laporan;$PasienLaporanCopyWith<$Res> get pasien;
+
+}
+/// @nodoc
+class _$LaporanOrderCopyWithImpl<$Res>
+    implements $LaporanOrderCopyWith<$Res> {
+  _$LaporanOrderCopyWithImpl(this._self, this._then);
+
+  final LaporanOrder _self;
+  final $Res Function(LaporanOrder) _then;
+
+/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? laporan = null,Object? pasien = null,}) {
+  return _then(_self.copyWith(
+laporan: null == laporan ? _self.laporan : laporan // ignore: cast_nullable_to_non_nullable
+as LaporanLab,pasien: null == pasien ? _self.pasien : pasien // ignore: cast_nullable_to_non_nullable
+as PasienLaporan,
+  ));
+}
+/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LaporanLabCopyWith<$Res> get laporan {
+  
+  return $LaporanLabCopyWith<$Res>(_self.laporan, (value) {
+    return _then(_self.copyWith(laporan: value));
+  });
+}/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PasienLaporanCopyWith<$Res> get pasien {
+  
+  return $PasienLaporanCopyWith<$Res>(_self.pasien, (value) {
+    return _then(_self.copyWith(pasien: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [LaporanOrder].
+extension LaporanOrderPatterns on LaporanOrder {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LaporanOrder value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LaporanOrder() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LaporanOrder value)  $default,){
+final _that = this;
+switch (_that) {
+case _LaporanOrder():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LaporanOrder value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LaporanOrder() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LaporanLab laporan,  PasienLaporan pasien)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LaporanOrder() when $default != null:
+return $default(_that.laporan,_that.pasien);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LaporanLab laporan,  PasienLaporan pasien)  $default,) {final _that = this;
+switch (_that) {
+case _LaporanOrder():
+return $default(_that.laporan,_that.pasien);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LaporanLab laporan,  PasienLaporan pasien)?  $default,) {final _that = this;
+switch (_that) {
+case _LaporanOrder() when $default != null:
+return $default(_that.laporan,_that.pasien);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LaporanOrder implements LaporanOrder {
+  const _LaporanOrder({required this.laporan, required this.pasien});
+  factory _LaporanOrder.fromJson(Map<String, dynamic> json) => _$LaporanOrderFromJson(json);
+
+@override final  LaporanLab laporan;
+@override final  PasienLaporan pasien;
+
+/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LaporanOrderCopyWith<_LaporanOrder> get copyWith => __$LaporanOrderCopyWithImpl<_LaporanOrder>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LaporanOrderToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LaporanOrder&&(identical(other.laporan, laporan) || other.laporan == laporan)&&(identical(other.pasien, pasien) || other.pasien == pasien));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,laporan,pasien);
+
+@override
+String toString() {
+  return 'LaporanOrder(laporan: $laporan, pasien: $pasien)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LaporanOrderCopyWith<$Res> implements $LaporanOrderCopyWith<$Res> {
+  factory _$LaporanOrderCopyWith(_LaporanOrder value, $Res Function(_LaporanOrder) _then) = __$LaporanOrderCopyWithImpl;
+@override @useResult
+$Res call({
+ LaporanLab laporan, PasienLaporan pasien
+});
+
+
+@override $LaporanLabCopyWith<$Res> get laporan;@override $PasienLaporanCopyWith<$Res> get pasien;
+
+}
+/// @nodoc
+class __$LaporanOrderCopyWithImpl<$Res>
+    implements _$LaporanOrderCopyWith<$Res> {
+  __$LaporanOrderCopyWithImpl(this._self, this._then);
+
+  final _LaporanOrder _self;
+  final $Res Function(_LaporanOrder) _then;
+
+/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? laporan = null,Object? pasien = null,}) {
+  return _then(_LaporanOrder(
+laporan: null == laporan ? _self.laporan : laporan // ignore: cast_nullable_to_non_nullable
+as LaporanLab,pasien: null == pasien ? _self.pasien : pasien // ignore: cast_nullable_to_non_nullable
+as PasienLaporan,
+  ));
+}
+
+/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$LaporanLabCopyWith<$Res> get laporan {
+  
+  return $LaporanLabCopyWith<$Res>(_self.laporan, (value) {
+    return _then(_self.copyWith(laporan: value));
+  });
+}/// Create a copy of LaporanOrder
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PasienLaporanCopyWith<$Res> get pasien {
+  
+  return $PasienLaporanCopyWith<$Res>(_self.pasien, (value) {
+    return _then(_self.copyWith(pasien: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$PasienLaporan {
+
+ String get noReg; String? get noRm; String get nama; String? get umur; String? get lokasi; bool get bisaDibuka;
+/// Create a copy of PasienLaporan
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PasienLaporanCopyWith<PasienLaporan> get copyWith => _$PasienLaporanCopyWithImpl<PasienLaporan>(this as PasienLaporan, _$identity);
+
+  /// Serializes this PasienLaporan to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PasienLaporan&&(identical(other.noReg, noReg) || other.noReg == noReg)&&(identical(other.noRm, noRm) || other.noRm == noRm)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.umur, umur) || other.umur == umur)&&(identical(other.lokasi, lokasi) || other.lokasi == lokasi)&&(identical(other.bisaDibuka, bisaDibuka) || other.bisaDibuka == bisaDibuka));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,noReg,noRm,nama,umur,lokasi,bisaDibuka);
+
+@override
+String toString() {
+  return 'PasienLaporan(noReg: $noReg, noRm: $noRm, nama: $nama, umur: $umur, lokasi: $lokasi, bisaDibuka: $bisaDibuka)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PasienLaporanCopyWith<$Res>  {
+  factory $PasienLaporanCopyWith(PasienLaporan value, $Res Function(PasienLaporan) _then) = _$PasienLaporanCopyWithImpl;
+@useResult
+$Res call({
+ String noReg, String? noRm, String nama, String? umur, String? lokasi, bool bisaDibuka
+});
+
+
+
+
+}
+/// @nodoc
+class _$PasienLaporanCopyWithImpl<$Res>
+    implements $PasienLaporanCopyWith<$Res> {
+  _$PasienLaporanCopyWithImpl(this._self, this._then);
+
+  final PasienLaporan _self;
+  final $Res Function(PasienLaporan) _then;
+
+/// Create a copy of PasienLaporan
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? noReg = null,Object? noRm = freezed,Object? nama = null,Object? umur = freezed,Object? lokasi = freezed,Object? bisaDibuka = null,}) {
+  return _then(_self.copyWith(
+noReg: null == noReg ? _self.noReg : noReg // ignore: cast_nullable_to_non_nullable
+as String,noRm: freezed == noRm ? _self.noRm : noRm // ignore: cast_nullable_to_non_nullable
+as String?,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
+as String,umur: freezed == umur ? _self.umur : umur // ignore: cast_nullable_to_non_nullable
+as String?,lokasi: freezed == lokasi ? _self.lokasi : lokasi // ignore: cast_nullable_to_non_nullable
+as String?,bisaDibuka: null == bisaDibuka ? _self.bisaDibuka : bisaDibuka // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PasienLaporan].
+extension PasienLaporanPatterns on PasienLaporan {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PasienLaporan value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PasienLaporan() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PasienLaporan value)  $default,){
+final _that = this;
+switch (_that) {
+case _PasienLaporan():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PasienLaporan value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PasienLaporan() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String noReg,  String? noRm,  String nama,  String? umur,  String? lokasi,  bool bisaDibuka)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PasienLaporan() when $default != null:
+return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.lokasi,_that.bisaDibuka);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String noReg,  String? noRm,  String nama,  String? umur,  String? lokasi,  bool bisaDibuka)  $default,) {final _that = this;
+switch (_that) {
+case _PasienLaporan():
+return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.lokasi,_that.bisaDibuka);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String noReg,  String? noRm,  String nama,  String? umur,  String? lokasi,  bool bisaDibuka)?  $default,) {final _that = this;
+switch (_that) {
+case _PasienLaporan() when $default != null:
+return $default(_that.noReg,_that.noRm,_that.nama,_that.umur,_that.lokasi,_that.bisaDibuka);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PasienLaporan implements PasienLaporan {
+  const _PasienLaporan({required this.noReg, this.noRm, required this.nama, this.umur, this.lokasi, this.bisaDibuka = false});
+  factory _PasienLaporan.fromJson(Map<String, dynamic> json) => _$PasienLaporanFromJson(json);
+
+@override final  String noReg;
+@override final  String? noRm;
+@override final  String nama;
+@override final  String? umur;
+@override final  String? lokasi;
+@override@JsonKey() final  bool bisaDibuka;
+
+/// Create a copy of PasienLaporan
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PasienLaporanCopyWith<_PasienLaporan> get copyWith => __$PasienLaporanCopyWithImpl<_PasienLaporan>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PasienLaporanToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PasienLaporan&&(identical(other.noReg, noReg) || other.noReg == noReg)&&(identical(other.noRm, noRm) || other.noRm == noRm)&&(identical(other.nama, nama) || other.nama == nama)&&(identical(other.umur, umur) || other.umur == umur)&&(identical(other.lokasi, lokasi) || other.lokasi == lokasi)&&(identical(other.bisaDibuka, bisaDibuka) || other.bisaDibuka == bisaDibuka));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,noReg,noRm,nama,umur,lokasi,bisaDibuka);
+
+@override
+String toString() {
+  return 'PasienLaporan(noReg: $noReg, noRm: $noRm, nama: $nama, umur: $umur, lokasi: $lokasi, bisaDibuka: $bisaDibuka)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PasienLaporanCopyWith<$Res> implements $PasienLaporanCopyWith<$Res> {
+  factory _$PasienLaporanCopyWith(_PasienLaporan value, $Res Function(_PasienLaporan) _then) = __$PasienLaporanCopyWithImpl;
+@override @useResult
+$Res call({
+ String noReg, String? noRm, String nama, String? umur, String? lokasi, bool bisaDibuka
+});
+
+
+
+
+}
+/// @nodoc
+class __$PasienLaporanCopyWithImpl<$Res>
+    implements _$PasienLaporanCopyWith<$Res> {
+  __$PasienLaporanCopyWithImpl(this._self, this._then);
+
+  final _PasienLaporan _self;
+  final $Res Function(_PasienLaporan) _then;
+
+/// Create a copy of PasienLaporan
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? noReg = null,Object? noRm = freezed,Object? nama = null,Object? umur = freezed,Object? lokasi = freezed,Object? bisaDibuka = null,}) {
+  return _then(_PasienLaporan(
+noReg: null == noReg ? _self.noReg : noReg // ignore: cast_nullable_to_non_nullable
+as String,noRm: freezed == noRm ? _self.noRm : noRm // ignore: cast_nullable_to_non_nullable
+as String?,nama: null == nama ? _self.nama : nama // ignore: cast_nullable_to_non_nullable
+as String,umur: freezed == umur ? _self.umur : umur // ignore: cast_nullable_to_non_nullable
+as String?,lokasi: freezed == lokasi ? _self.lokasi : lokasi // ignore: cast_nullable_to_non_nullable
+as String?,bisaDibuka: null == bisaDibuka ? _self.bisaDibuka : bisaDibuka // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$LaporanLab {
+
+ String? get noLab; String get noOrder; String? get jamHasil; String? get jamOrder; String? get pemesan;@JsonKey(name: 'comment') String? get catatan; List<BarisLaporan> get baris;
+/// Create a copy of LaporanLab
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$LaporanLabCopyWith<LaporanLab> get copyWith => _$LaporanLabCopyWithImpl<LaporanLab>(this as LaporanLab, _$identity);
+
+  /// Serializes this LaporanLab to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LaporanLab&&(identical(other.noLab, noLab) || other.noLab == noLab)&&(identical(other.noOrder, noOrder) || other.noOrder == noOrder)&&(identical(other.jamHasil, jamHasil) || other.jamHasil == jamHasil)&&(identical(other.jamOrder, jamOrder) || other.jamOrder == jamOrder)&&(identical(other.pemesan, pemesan) || other.pemesan == pemesan)&&(identical(other.catatan, catatan) || other.catatan == catatan)&&const DeepCollectionEquality().equals(other.baris, baris));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,noLab,noOrder,jamHasil,jamOrder,pemesan,catatan,const DeepCollectionEquality().hash(baris));
+
+@override
+String toString() {
+  return 'LaporanLab(noLab: $noLab, noOrder: $noOrder, jamHasil: $jamHasil, jamOrder: $jamOrder, pemesan: $pemesan, catatan: $catatan, baris: $baris)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $LaporanLabCopyWith<$Res>  {
+  factory $LaporanLabCopyWith(LaporanLab value, $Res Function(LaporanLab) _then) = _$LaporanLabCopyWithImpl;
+@useResult
+$Res call({
+ String? noLab, String noOrder, String? jamHasil, String? jamOrder, String? pemesan,@JsonKey(name: 'comment') String? catatan, List<BarisLaporan> baris
+});
+
+
+
+
+}
+/// @nodoc
+class _$LaporanLabCopyWithImpl<$Res>
+    implements $LaporanLabCopyWith<$Res> {
+  _$LaporanLabCopyWithImpl(this._self, this._then);
+
+  final LaporanLab _self;
+  final $Res Function(LaporanLab) _then;
+
+/// Create a copy of LaporanLab
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? noLab = freezed,Object? noOrder = null,Object? jamHasil = freezed,Object? jamOrder = freezed,Object? pemesan = freezed,Object? catatan = freezed,Object? baris = null,}) {
+  return _then(_self.copyWith(
+noLab: freezed == noLab ? _self.noLab : noLab // ignore: cast_nullable_to_non_nullable
+as String?,noOrder: null == noOrder ? _self.noOrder : noOrder // ignore: cast_nullable_to_non_nullable
+as String,jamHasil: freezed == jamHasil ? _self.jamHasil : jamHasil // ignore: cast_nullable_to_non_nullable
+as String?,jamOrder: freezed == jamOrder ? _self.jamOrder : jamOrder // ignore: cast_nullable_to_non_nullable
+as String?,pemesan: freezed == pemesan ? _self.pemesan : pemesan // ignore: cast_nullable_to_non_nullable
+as String?,catatan: freezed == catatan ? _self.catatan : catatan // ignore: cast_nullable_to_non_nullable
+as String?,baris: null == baris ? _self.baris : baris // ignore: cast_nullable_to_non_nullable
+as List<BarisLaporan>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [LaporanLab].
+extension LaporanLabPatterns on LaporanLab {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LaporanLab value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _LaporanLab() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LaporanLab value)  $default,){
+final _that = this;
+switch (_that) {
+case _LaporanLab():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LaporanLab value)?  $default,){
+final _that = this;
+switch (_that) {
+case _LaporanLab() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? noLab,  String noOrder,  String? jamHasil,  String? jamOrder,  String? pemesan, @JsonKey(name: 'comment')  String? catatan,  List<BarisLaporan> baris)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _LaporanLab() when $default != null:
+return $default(_that.noLab,_that.noOrder,_that.jamHasil,_that.jamOrder,_that.pemesan,_that.catatan,_that.baris);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? noLab,  String noOrder,  String? jamHasil,  String? jamOrder,  String? pemesan, @JsonKey(name: 'comment')  String? catatan,  List<BarisLaporan> baris)  $default,) {final _that = this;
+switch (_that) {
+case _LaporanLab():
+return $default(_that.noLab,_that.noOrder,_that.jamHasil,_that.jamOrder,_that.pemesan,_that.catatan,_that.baris);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? noLab,  String noOrder,  String? jamHasil,  String? jamOrder,  String? pemesan, @JsonKey(name: 'comment')  String? catatan,  List<BarisLaporan> baris)?  $default,) {final _that = this;
+switch (_that) {
+case _LaporanLab() when $default != null:
+return $default(_that.noLab,_that.noOrder,_that.jamHasil,_that.jamOrder,_that.pemesan,_that.catatan,_that.baris);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _LaporanLab implements LaporanLab {
+  const _LaporanLab({this.noLab, required this.noOrder, this.jamHasil, this.jamOrder, this.pemesan, @JsonKey(name: 'comment') this.catatan, final  List<BarisLaporan> baris = const <BarisLaporan>[]}): _baris = baris;
+  factory _LaporanLab.fromJson(Map<String, dynamic> json) => _$LaporanLabFromJson(json);
+
+@override final  String? noLab;
+@override final  String noOrder;
+@override final  String? jamHasil;
+@override final  String? jamOrder;
+@override final  String? pemesan;
+@override@JsonKey(name: 'comment') final  String? catatan;
+ final  List<BarisLaporan> _baris;
+@override@JsonKey() List<BarisLaporan> get baris {
+  if (_baris is EqualUnmodifiableListView) return _baris;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_baris);
+}
+
+
+/// Create a copy of LaporanLab
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LaporanLabCopyWith<_LaporanLab> get copyWith => __$LaporanLabCopyWithImpl<_LaporanLab>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$LaporanLabToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LaporanLab&&(identical(other.noLab, noLab) || other.noLab == noLab)&&(identical(other.noOrder, noOrder) || other.noOrder == noOrder)&&(identical(other.jamHasil, jamHasil) || other.jamHasil == jamHasil)&&(identical(other.jamOrder, jamOrder) || other.jamOrder == jamOrder)&&(identical(other.pemesan, pemesan) || other.pemesan == pemesan)&&(identical(other.catatan, catatan) || other.catatan == catatan)&&const DeepCollectionEquality().equals(other._baris, _baris));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,noLab,noOrder,jamHasil,jamOrder,pemesan,catatan,const DeepCollectionEquality().hash(_baris));
+
+@override
+String toString() {
+  return 'LaporanLab(noLab: $noLab, noOrder: $noOrder, jamHasil: $jamHasil, jamOrder: $jamOrder, pemesan: $pemesan, catatan: $catatan, baris: $baris)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LaporanLabCopyWith<$Res> implements $LaporanLabCopyWith<$Res> {
+  factory _$LaporanLabCopyWith(_LaporanLab value, $Res Function(_LaporanLab) _then) = __$LaporanLabCopyWithImpl;
+@override @useResult
+$Res call({
+ String? noLab, String noOrder, String? jamHasil, String? jamOrder, String? pemesan,@JsonKey(name: 'comment') String? catatan, List<BarisLaporan> baris
+});
+
+
+
+
+}
+/// @nodoc
+class __$LaporanLabCopyWithImpl<$Res>
+    implements _$LaporanLabCopyWith<$Res> {
+  __$LaporanLabCopyWithImpl(this._self, this._then);
+
+  final _LaporanLab _self;
+  final $Res Function(_LaporanLab) _then;
+
+/// Create a copy of LaporanLab
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? noLab = freezed,Object? noOrder = null,Object? jamHasil = freezed,Object? jamOrder = freezed,Object? pemesan = freezed,Object? catatan = freezed,Object? baris = null,}) {
+  return _then(_LaporanLab(
+noLab: freezed == noLab ? _self.noLab : noLab // ignore: cast_nullable_to_non_nullable
+as String?,noOrder: null == noOrder ? _self.noOrder : noOrder // ignore: cast_nullable_to_non_nullable
+as String,jamHasil: freezed == jamHasil ? _self.jamHasil : jamHasil // ignore: cast_nullable_to_non_nullable
+as String?,jamOrder: freezed == jamOrder ? _self.jamOrder : jamOrder // ignore: cast_nullable_to_non_nullable
+as String?,pemesan: freezed == pemesan ? _self.pemesan : pemesan // ignore: cast_nullable_to_non_nullable
+as String?,catatan: freezed == catatan ? _self.catatan : catatan // ignore: cast_nullable_to_non_nullable
+as String?,baris: null == baris ? _self._baris : baris // ignore: cast_nullable_to_non_nullable
+as List<BarisLaporan>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$BarisLaporan {
+
+ String? get paket; String get pemeriksaan; String? get hasil; String? get satuan; String? get rujukan; LabFlag? get flag;@JsonKey(name: 'comment') String? get catatan;/// Mis. "Analis A · 30 Okt 07:40".
+ String? get verifikasi;
+/// Create a copy of BarisLaporan
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BarisLaporanCopyWith<BarisLaporan> get copyWith => _$BarisLaporanCopyWithImpl<BarisLaporan>(this as BarisLaporan, _$identity);
+
+  /// Serializes this BarisLaporan to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BarisLaporan&&(identical(other.paket, paket) || other.paket == paket)&&(identical(other.pemeriksaan, pemeriksaan) || other.pemeriksaan == pemeriksaan)&&(identical(other.hasil, hasil) || other.hasil == hasil)&&(identical(other.satuan, satuan) || other.satuan == satuan)&&(identical(other.rujukan, rujukan) || other.rujukan == rujukan)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.catatan, catatan) || other.catatan == catatan)&&(identical(other.verifikasi, verifikasi) || other.verifikasi == verifikasi));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,paket,pemeriksaan,hasil,satuan,rujukan,flag,catatan,verifikasi);
+
+@override
+String toString() {
+  return 'BarisLaporan(paket: $paket, pemeriksaan: $pemeriksaan, hasil: $hasil, satuan: $satuan, rujukan: $rujukan, flag: $flag, catatan: $catatan, verifikasi: $verifikasi)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $BarisLaporanCopyWith<$Res>  {
+  factory $BarisLaporanCopyWith(BarisLaporan value, $Res Function(BarisLaporan) _then) = _$BarisLaporanCopyWithImpl;
+@useResult
+$Res call({
+ String? paket, String pemeriksaan, String? hasil, String? satuan, String? rujukan, LabFlag? flag,@JsonKey(name: 'comment') String? catatan, String? verifikasi
+});
+
+
+
+
+}
+/// @nodoc
+class _$BarisLaporanCopyWithImpl<$Res>
+    implements $BarisLaporanCopyWith<$Res> {
+  _$BarisLaporanCopyWithImpl(this._self, this._then);
+
+  final BarisLaporan _self;
+  final $Res Function(BarisLaporan) _then;
+
+/// Create a copy of BarisLaporan
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? paket = freezed,Object? pemeriksaan = null,Object? hasil = freezed,Object? satuan = freezed,Object? rujukan = freezed,Object? flag = freezed,Object? catatan = freezed,Object? verifikasi = freezed,}) {
+  return _then(_self.copyWith(
+paket: freezed == paket ? _self.paket : paket // ignore: cast_nullable_to_non_nullable
+as String?,pemeriksaan: null == pemeriksaan ? _self.pemeriksaan : pemeriksaan // ignore: cast_nullable_to_non_nullable
+as String,hasil: freezed == hasil ? _self.hasil : hasil // ignore: cast_nullable_to_non_nullable
+as String?,satuan: freezed == satuan ? _self.satuan : satuan // ignore: cast_nullable_to_non_nullable
+as String?,rujukan: freezed == rujukan ? _self.rujukan : rujukan // ignore: cast_nullable_to_non_nullable
+as String?,flag: freezed == flag ? _self.flag : flag // ignore: cast_nullable_to_non_nullable
+as LabFlag?,catatan: freezed == catatan ? _self.catatan : catatan // ignore: cast_nullable_to_non_nullable
+as String?,verifikasi: freezed == verifikasi ? _self.verifikasi : verifikasi // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [BarisLaporan].
+extension BarisLaporanPatterns on BarisLaporan {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BarisLaporan value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _BarisLaporan() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BarisLaporan value)  $default,){
+final _that = this;
+switch (_that) {
+case _BarisLaporan():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BarisLaporan value)?  $default,){
+final _that = this;
+switch (_that) {
+case _BarisLaporan() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? paket,  String pemeriksaan,  String? hasil,  String? satuan,  String? rujukan,  LabFlag? flag, @JsonKey(name: 'comment')  String? catatan,  String? verifikasi)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _BarisLaporan() when $default != null:
+return $default(_that.paket,_that.pemeriksaan,_that.hasil,_that.satuan,_that.rujukan,_that.flag,_that.catatan,_that.verifikasi);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? paket,  String pemeriksaan,  String? hasil,  String? satuan,  String? rujukan,  LabFlag? flag, @JsonKey(name: 'comment')  String? catatan,  String? verifikasi)  $default,) {final _that = this;
+switch (_that) {
+case _BarisLaporan():
+return $default(_that.paket,_that.pemeriksaan,_that.hasil,_that.satuan,_that.rujukan,_that.flag,_that.catatan,_that.verifikasi);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? paket,  String pemeriksaan,  String? hasil,  String? satuan,  String? rujukan,  LabFlag? flag, @JsonKey(name: 'comment')  String? catatan,  String? verifikasi)?  $default,) {final _that = this;
+switch (_that) {
+case _BarisLaporan() when $default != null:
+return $default(_that.paket,_that.pemeriksaan,_that.hasil,_that.satuan,_that.rujukan,_that.flag,_that.catatan,_that.verifikasi);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _BarisLaporan implements BarisLaporan {
+  const _BarisLaporan({this.paket, required this.pemeriksaan, this.hasil, this.satuan, this.rujukan, this.flag, @JsonKey(name: 'comment') this.catatan, this.verifikasi});
+  factory _BarisLaporan.fromJson(Map<String, dynamic> json) => _$BarisLaporanFromJson(json);
+
+@override final  String? paket;
+@override final  String pemeriksaan;
+@override final  String? hasil;
+@override final  String? satuan;
+@override final  String? rujukan;
+@override final  LabFlag? flag;
+@override@JsonKey(name: 'comment') final  String? catatan;
+/// Mis. "Analis A · 30 Okt 07:40".
+@override final  String? verifikasi;
+
+/// Create a copy of BarisLaporan
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BarisLaporanCopyWith<_BarisLaporan> get copyWith => __$BarisLaporanCopyWithImpl<_BarisLaporan>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$BarisLaporanToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BarisLaporan&&(identical(other.paket, paket) || other.paket == paket)&&(identical(other.pemeriksaan, pemeriksaan) || other.pemeriksaan == pemeriksaan)&&(identical(other.hasil, hasil) || other.hasil == hasil)&&(identical(other.satuan, satuan) || other.satuan == satuan)&&(identical(other.rujukan, rujukan) || other.rujukan == rujukan)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.catatan, catatan) || other.catatan == catatan)&&(identical(other.verifikasi, verifikasi) || other.verifikasi == verifikasi));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,paket,pemeriksaan,hasil,satuan,rujukan,flag,catatan,verifikasi);
+
+@override
+String toString() {
+  return 'BarisLaporan(paket: $paket, pemeriksaan: $pemeriksaan, hasil: $hasil, satuan: $satuan, rujukan: $rujukan, flag: $flag, catatan: $catatan, verifikasi: $verifikasi)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$BarisLaporanCopyWith<$Res> implements $BarisLaporanCopyWith<$Res> {
+  factory _$BarisLaporanCopyWith(_BarisLaporan value, $Res Function(_BarisLaporan) _then) = __$BarisLaporanCopyWithImpl;
+@override @useResult
+$Res call({
+ String? paket, String pemeriksaan, String? hasil, String? satuan, String? rujukan, LabFlag? flag,@JsonKey(name: 'comment') String? catatan, String? verifikasi
+});
+
+
+
+
+}
+/// @nodoc
+class __$BarisLaporanCopyWithImpl<$Res>
+    implements _$BarisLaporanCopyWith<$Res> {
+  __$BarisLaporanCopyWithImpl(this._self, this._then);
+
+  final _BarisLaporan _self;
+  final $Res Function(_BarisLaporan) _then;
+
+/// Create a copy of BarisLaporan
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? paket = freezed,Object? pemeriksaan = null,Object? hasil = freezed,Object? satuan = freezed,Object? rujukan = freezed,Object? flag = freezed,Object? catatan = freezed,Object? verifikasi = freezed,}) {
+  return _then(_BarisLaporan(
+paket: freezed == paket ? _self.paket : paket // ignore: cast_nullable_to_non_nullable
+as String?,pemeriksaan: null == pemeriksaan ? _self.pemeriksaan : pemeriksaan // ignore: cast_nullable_to_non_nullable
+as String,hasil: freezed == hasil ? _self.hasil : hasil // ignore: cast_nullable_to_non_nullable
+as String?,satuan: freezed == satuan ? _self.satuan : satuan // ignore: cast_nullable_to_non_nullable
+as String?,rujukan: freezed == rujukan ? _self.rujukan : rujukan // ignore: cast_nullable_to_non_nullable
+as String?,flag: freezed == flag ? _self.flag : flag // ignore: cast_nullable_to_non_nullable
+as LabFlag?,catatan: freezed == catatan ? _self.catatan : catatan // ignore: cast_nullable_to_non_nullable
+as String?,verifikasi: freezed == verifikasi ? _self.verifikasi : verifikasi // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
 // dart format on

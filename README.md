@@ -56,7 +56,8 @@ lib/
   data/repositories/      interface per domain (hanya baca)
   data/mock/              implementasi Mock* yang membaca assets/mock
   data/local/             secure storage (token, PIN hash, preferensi), biometrik, layar aman
-  features/               auth, home, igd (daftar, pasien, kajian, catatan, disposisi), lab, notif, profile
+  features/               auth, home, kajian (daftar IGD, pasien, kajian, catatan, disposisi + data pulang), lab (+ order saya),
+                          operasi, pasien (semua pasien dokter), notif, profile
 ```
 
 Semua layar membaca data lewat **repository interface + provider Riverpod** (`lib/data/providers.dart`).

@@ -5,6 +5,7 @@ import 'disposisi.dart';
 import 'header_pasien.dart';
 import 'kajian_awal.dart';
 import 'lab.dart';
+import 'pulang.dart';
 
 part 'rekam_pasien.freezed.dart';
 part 'rekam_pasien.g.dart';
@@ -18,6 +19,7 @@ abstract class RekamPasien with _$RekamPasien {
     @Default(<Cppt>[]) List<Cppt> cppt,
     required Disposisi disposisi,
     required LabPasien lab,
+    DataPulang? pulang,
   }) = _RekamPasien;
 
   factory RekamPasien.fromJson(Map<String, dynamic> json) => _$RekamPasienFromJson(json);

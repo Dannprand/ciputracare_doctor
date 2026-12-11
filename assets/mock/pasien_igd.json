@@ -164,5 +164,323 @@
       "ringkasan": "Semua dalam rujukan",
       "status": "normal"
     }
+  ],
+  "pasienSaya": [
+    {
+      "noReg": "EMR/20261028/00001",
+      "noRm": "00-01-88-20",
+      "nama": "Siti Rahmawati",
+      "umur": "58 th",
+      "jk": "P",
+      "asalPasien": "emergency",
+      "unitPelayanan": "IGD",
+      "tanggal": "2026-10-28",
+      "datang": "06:40",
+      "bed": "Bed 5",
+      "ruang": null,
+      "kelas": null,
+      "penjamin": "BPJS Kesehatan",
+      "dokter": "dr. Andreas Wijaya",
+      "triage": 2,
+      "keluhan": "Nyeri dada kiri menjalar ke lengan",
+      "status": "Menunggu konsul Kardiologi",
+      "statusTone": "warn",
+      "sudahPulang": false
+    },
+    {
+      "noReg": "EMR/20261028/00002",
+      "noRm": "00-03-17-42",
+      "nama": "Hendra Kusuma",
+      "umur": "36 th",
+      "jk": "L",
+      "asalPasien": "emergency",
+      "unitPelayanan": "IGD",
+      "tanggal": "2026-10-28",
+      "datang": "07:12",
+      "bed": "Bed 2",
+      "ruang": null,
+      "kelas": null,
+      "penjamin": "Asuransi swasta (Admedika)",
+      "dokter": "dr. Andreas Wijaya",
+      "triage": 3,
+      "keluhan": "Diare cair 8× sejak pagi, mual",
+      "status": "Nilai kritis GDS 452 · 2 order masih diproses",
+      "statusTone": "lab",
+      "sudahPulang": false
+    },
+    {
+      "noReg": "EMR/20261028/00004",
+      "noRm": "00-02-55-07",
+      "nama": "Agus Pratama",
+      "umur": "41 th",
+      "jk": "L",
+      "asalPasien": "emergency",
+      "unitPelayanan": "IGD",
+      "tanggal": "2026-10-28",
+      "datang": "08:05",
+      "bed": "Bed 7",
+      "ruang": null,
+      "kelas": null,
+      "penjamin": "Umum",
+      "dokter": "dr. Andreas Wijaya",
+      "triage": 4,
+      "keluhan": "Luka robek telapak tangan kanan",
+      "status": "Siap disposisi",
+      "statusTone": "done",
+      "sudahPulang": false
+    },
+    {
+      "noReg": "IPR/20261026/00012",
+      "noRm": "00-04-21-36",
+      "nama": "Rina Wulandari",
+      "umur": "64 th",
+      "jk": "P",
+      "asalPasien": "inpatient",
+      "unitPelayanan": "Rawat Inap 6 West",
+      "tanggal": "2026-10-26",
+      "datang": "14:20",
+      "bed": "6W-08",
+      "ruang": "6 West",
+      "kelas": "Kelas 1",
+      "penjamin": "BPJS Kesehatan",
+      "dokter": "dr. Lina Gunawan, Sp.PD",
+      "triage": null,
+      "keluhan": null,
+      "status": "Hari ke-3",
+      "statusTone": null,
+      "sudahPulang": false
+    },
+    {
+      "noReg": "OPR/20261028/00145",
+      "noRm": "00-05-02-81",
+      "nama": "Bambang Santoso",
+      "umur": "52 th",
+      "jk": "L",
+      "asalPasien": "outpatient",
+      "unitPelayanan": "Poli Penyakit Dalam",
+      "tanggal": "2026-10-28",
+      "datang": "09:30",
+      "bed": null,
+      "ruang": null,
+      "kelas": null,
+      "penjamin": "Umum",
+      "dokter": "dr. Andreas Wijaya",
+      "triage": null,
+      "keluhan": "Kontrol diabetes",
+      "status": "Menunggu pemeriksaan",
+      "statusTone": "todo",
+      "sudahPulang": false
+    }
+  ],
+  "orderSaya": [
+    {
+      "noTrx": "LAC/20261028/00023",
+      "noReg": "EMR/20261028/00002",
+      "nama": "Hendra Kusuma",
+      "noRm": "00-03-17-42",
+      "umur": "36 th",
+      "lokasi": "Bed 2",
+      "jam": "08:31",
+      "tanggal": "2026-10-28",
+      "pemeriksaan": "GDS, HbA1c",
+      "ringkasan": "GDS 452 mg/dL ▲ kritis",
+      "status": "kritis",
+      "bisaDibuka": true
+    },
+    {
+      "noTrx": "LAC/20261028/00026",
+      "noReg": "EMR/20261028/00002",
+      "nama": "Hendra Kusuma",
+      "noRm": "00-03-17-42",
+      "umur": "36 th",
+      "lokasi": "Bed 2",
+      "jam": "08:20",
+      "tanggal": "2026-10-28",
+      "pemeriksaan": "Urin lengkap, feses lengkap",
+      "ringkasan": "Diproses · hasil belum keluar",
+      "status": "diproses",
+      "bisaDibuka": true
+    },
+    {
+      "noTrx": "LAC/20261027/00102",
+      "noReg": "IPR/20261020/00007",
+      "nama": "Yohanes Setiadi",
+      "noRm": "00-02-88-14",
+      "umur": "70 th",
+      "lokasi": "5 East · Bed 5E-03",
+      "jam": "16:10",
+      "tanggal": "2026-10-27",
+      "pemeriksaan": "Darah lengkap",
+      "ringkasan": "Semua dalam rujukan",
+      "status": "normal",
+      "bisaDibuka": false
+    }
+  ],
+  "laporanOrder": {
+    "LAC/20261028/00023": {
+      "laporan": {
+        "noLab": "LAB/20261028/0112",
+        "noOrder": "LAC/20261028/00023",
+        "jamHasil": "28 Okt 2026 · 08:31",
+        "jamOrder": "28 Okt 2026 · 08:05",
+        "pemesan": "dr. Andreas Wijaya",
+        "comment": null,
+        "baris": [
+          {
+            "paket": "Gula darah",
+            "pemeriksaan": "GDS",
+            "hasil": "452",
+            "satuan": "mg/dL",
+            "rujukan": "70–140",
+            "flag": "kritis",
+            "comment": "Sudah dilaporkan ke IGD 08:34",
+            "verifikasi": "dr. Maria Lestari, Sp.PK · 28 Okt 08:31"
+          },
+          {
+            "paket": "Gula darah",
+            "pemeriksaan": "HbA1c",
+            "hasil": "9,1",
+            "satuan": "%",
+            "rujukan": "< 5,7",
+            "flag": "tinggi",
+            "comment": null,
+            "verifikasi": "dr. Maria Lestari, Sp.PK · 28 Okt 08:31"
+          }
+        ]
+      },
+      "pasien": {
+        "noReg": "EMR/20261028/00002",
+        "noRm": "00-03-17-42",
+        "nama": "Hendra Kusuma",
+        "umur": "36 th",
+        "lokasi": "Bed 2",
+        "bisaDibuka": true
+      }
+    },
+    "LAC/20261028/00026": {
+      "laporan": {
+        "noLab": null,
+        "noOrder": "LAC/20261028/00026",
+        "jamHasil": null,
+        "jamOrder": "28 Okt 2026 · 08:20",
+        "pemesan": "dr. Andreas Wijaya",
+        "comment": "Sampel urin pagi",
+        "baris": []
+      },
+      "pasien": {
+        "noReg": "EMR/20261028/00002",
+        "noRm": "00-03-17-42",
+        "nama": "Hendra Kusuma",
+        "umur": "36 th",
+        "lokasi": "Bed 2",
+        "bisaDibuka": true
+      }
+    },
+    "LAC/20261027/00102": {
+      "laporan": {
+        "noLab": "LAB/20261027/0450",
+        "noOrder": "LAC/20261027/00102",
+        "jamHasil": "27 Okt 2026 · 16:10",
+        "jamOrder": "27 Okt 2026 · 15:20",
+        "pemesan": "dr. Andreas Wijaya",
+        "comment": null,
+        "baris": [
+          {
+            "paket": "Darah lengkap",
+            "pemeriksaan": "Hemoglobin",
+            "hasil": "13,2",
+            "satuan": "g/dL",
+            "rujukan": "13,0–17,0",
+            "flag": null,
+            "comment": null,
+            "verifikasi": "Analis Dewi · 27 Okt 16:05"
+          },
+          {
+            "paket": "Darah lengkap",
+            "pemeriksaan": "Leukosit",
+            "hasil": "8.400",
+            "satuan": "/µL",
+            "rujukan": "4.000–10.000",
+            "flag": null,
+            "comment": null,
+            "verifikasi": "Analis Dewi · 27 Okt 16:05"
+          },
+          {
+            "paket": "Darah lengkap",
+            "pemeriksaan": "Trombosit",
+            "hasil": "245.000",
+            "satuan": "/µL",
+            "rujukan": "150.000–400.000",
+            "flag": null,
+            "comment": null,
+            "verifikasi": "Analis Dewi · 27 Okt 16:05"
+          }
+        ]
+      },
+      "pasien": {
+        "noReg": "IPR/20261020/00007",
+        "noRm": "00-02-88-14",
+        "nama": "Yohanes Setiadi",
+        "umur": "70 th",
+        "lokasi": "5 East · Bed 5E-03",
+        "bisaDibuka": false
+      }
+    }
+  },
+  "operasi": [
+    {
+      "jadwal": {
+        "id": 7,
+        "tanggal": "2026-10-28",
+        "jamMulai": "13:00",
+        "jamSelesai": "14:30",
+        "kamar": "OK 2",
+        "noReg": "EMR/20261028/00004",
+        "noRm": "00-02-55-07",
+        "namaPasien": "Agus Pratama",
+        "umur": "41 th",
+        "rencanaTindakan": "Debridement dan repair tendon fleksor",
+        "jenis": "cito",
+        "status": "Terjadwal",
+        "bisaDibuka": true
+      },
+      "tim": [
+        {
+          "peran": "Dokter operator",
+          "nama": "dr. Bima Prasetyo, Sp.OT"
+        },
+        {
+          "peran": "Dokter anestesi",
+          "nama": "dr. Andreas Wijaya"
+        }
+      ],
+      "diagnosaPraOperasi": "Luka robek telapak tangan kanan dengan cedera tendon",
+      "catatan": "Puasa sejak 08:00"
+    },
+    {
+      "jadwal": {
+        "id": 9,
+        "tanggal": "2026-10-30",
+        "jamMulai": "08:00",
+        "jamSelesai": "10:00",
+        "kamar": "OK 1",
+        "noReg": "IPR/20261026/00012",
+        "noRm": "00-04-21-36",
+        "namaPasien": "Rina Wulandari",
+        "umur": "64 th",
+        "rencanaTindakan": "Kolesistektomi laparoskopi",
+        "jenis": "elektif",
+        "status": "Terjadwal",
+        "bisaDibuka": true
+      },
+      "tim": [
+        {
+          "peran": "Dokter operator",
+          "nama": "dr. Andreas Wijaya"
+        }
+      ],
+      "diagnosaPraOperasi": "Kolesistitis kronis dengan batu",
+      "catatan": null
+    }
   ]
 }
