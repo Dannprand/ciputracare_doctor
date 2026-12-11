@@ -16,7 +16,7 @@ import '../auth/auth_controller.dart';
 
 export '../../core/format/tanggal.dart' show formatShift;
 
-/// Beranda: hal yang perlu perhatian, angka pasien & hasil lab, serah terima.
+/// Beranda: hal yang perlu perhatian, angka pasien & hasil lab.
 class BerandaPage extends ConsumerWidget {
   const BerandaPage({super.key});
 
@@ -87,8 +87,9 @@ class _Isi extends StatelessWidget {
       ikon: Icons.people_alt_outlined,
       label: 'Pasien saya',
       angka: '${r.pasienSaya}',
-      keterangan: 'dari ${r.pasienIgd} pasien IGD',
-      progres: _proporsi(r.pasienSaya, r.pasienIgd),
+      // Semua pasien dokter (semua unit); garis = bagian yang di IGD.
+      keterangan: '${r.pasienIgd} di IGD',
+      progres: _proporsi(r.pasienIgd, r.pasienSaya),
       onTap: () => context.go(Routes.igd),
     );
     // Console: tiga angka pendukung dipotong dari satu panel dengan sekat 1px, bukan tiga kartu terpisah.
@@ -126,10 +127,6 @@ class _Isi extends StatelessWidget {
         saya,
         const SizedBox(height: AppSpacing.s3),
         panel,
-        if (r.serahTerima case final serahTerima?) ...[
-          const SizedBox(height: AppSpacing.s6),
-          _KartuSerahTerima(serahTerima),
-        ],
         const SizedBox(height: AppSpacing.s6),
         _HeaderPerhatian(
           jumlah: r.perhatian.length,
@@ -278,40 +275,6 @@ class _BarisPerhatian extends StatelessWidget {
           ),
           const SizedBox(width: AppSpacing.s2),
           Icon(Icons.chevron_right_rounded, color: aksen, size: AppSize.iconSm),
-        ],
-      ),
-    );
-  }
-}
-
-class _KartuSerahTerima extends StatelessWidget {
-  const _KartuSerahTerima(this.serahTerima);
-
-  final SerahTerima serahTerima;
-
-  @override
-  Widget build(BuildContext context) {
-    final warna = context.warna;
-    return SurfaceCard(
-      tone: CardTone.info,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          IconTile(icon: Icons.forum_outlined, color: warna.brand, background: warna.surfaceRaised),
-          const SizedBox(width: AppSpacing.s3),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  ['Serah terima', if (serahTerima.dari.isNotEmpty) serahTerima.dari].join(' · '),
-                  style: context.teks.bodyStrong,
-                ),
-                const SizedBox(height: AppSpacing.s1),
-                Text(serahTerima.isi, style: context.teks.small),
-              ],
-            ),
-          ),
         ],
       ),
     );

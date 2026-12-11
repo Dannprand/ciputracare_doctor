@@ -77,7 +77,7 @@ Rute utama: `/beranda`, `/igd`, `/cipcare`, `/lab`, dan `/profil`. `StatefulShel
 | Folder | Isi utama |
 |---|---|
 | `auth/` | `AuthController`, login, pembuatan/pembukaan PIN, keypad, biometrik, keluar |
-| `home/` | Ringkasan perhatian, jumlah pasien IGD dan hasil lab, serah terima |
+| `home/` | Ringkasan perhatian, jumlah pasien IGD dan hasil lab |
 | `igd/` | Penyaringan dan kartu pasien, halaman pasien dengan tab kajian/catatan/lab/disposisi |
 | `igd/kajian/` | Enam bagian kajian awal dan halaman detailnya |
 | `lab/` | Lab masuk, order, hasil pasien/hari ini, grafik tren, dan PDF |

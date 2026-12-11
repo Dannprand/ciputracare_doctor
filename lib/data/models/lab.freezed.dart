@@ -350,7 +350,7 @@ $TrenLabCopyWith<$Res>? get tren {
 /// @nodoc
 mixin _$NilaiKritis {
 
- String get item; String get nilai; String? get waktu; LabFlag? get flag; String? get noTrx; String? get statusKonfirmasi;
+ String get item; String get nilai; String? get waktu; LabFlag? get flag; String? get noTrx;
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -363,16 +363,16 @@ $NilaiKritisCopyWith<NilaiKritis> get copyWith => _$NilaiKritisCopyWithImpl<Nila
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.waktu, waktu) || other.waktu == waktu)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx)&&(identical(other.statusKonfirmasi, statusKonfirmasi) || other.statusKonfirmasi == statusKonfirmasi));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.waktu, waktu) || other.waktu == waktu)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,item,nilai,waktu,flag,noTrx,statusKonfirmasi);
+int get hashCode => Object.hash(runtimeType,item,nilai,waktu,flag,noTrx);
 
 @override
 String toString() {
-  return 'NilaiKritis(item: $item, nilai: $nilai, waktu: $waktu, flag: $flag, noTrx: $noTrx, statusKonfirmasi: $statusKonfirmasi)';
+  return 'NilaiKritis(item: $item, nilai: $nilai, waktu: $waktu, flag: $flag, noTrx: $noTrx)';
 }
 
 
@@ -383,7 +383,7 @@ abstract mixin class $NilaiKritisCopyWith<$Res>  {
   factory $NilaiKritisCopyWith(NilaiKritis value, $Res Function(NilaiKritis) _then) = _$NilaiKritisCopyWithImpl;
 @useResult
 $Res call({
- String item, String nilai, String? waktu, LabFlag? flag, String? noTrx, String? statusKonfirmasi
+ String item, String nilai, String? waktu, LabFlag? flag, String? noTrx
 });
 
 
@@ -400,14 +400,13 @@ class _$NilaiKritisCopyWithImpl<$Res>
 
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? item = null,Object? nilai = null,Object? waktu = freezed,Object? flag = freezed,Object? noTrx = freezed,Object? statusKonfirmasi = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? item = null,Object? nilai = null,Object? waktu = freezed,Object? flag = freezed,Object? noTrx = freezed,}) {
   return _then(_self.copyWith(
 item: null == item ? _self.item : item // ignore: cast_nullable_to_non_nullable
 as String,nilai: null == nilai ? _self.nilai : nilai // ignore: cast_nullable_to_non_nullable
 as String,waktu: freezed == waktu ? _self.waktu : waktu // ignore: cast_nullable_to_non_nullable
 as String?,flag: freezed == flag ? _self.flag : flag // ignore: cast_nullable_to_non_nullable
 as LabFlag?,noTrx: freezed == noTrx ? _self.noTrx : noTrx // ignore: cast_nullable_to_non_nullable
-as String?,statusKonfirmasi: freezed == statusKonfirmasi ? _self.statusKonfirmasi : statusKonfirmasi // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -493,10 +492,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx,  String? statusKonfirmasi)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _NilaiKritis() when $default != null:
-return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.statusKonfirmasi);case _:
+return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx);case _:
   return orElse();
 
 }
@@ -514,10 +513,10 @@ return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx,  String? statusKonfirmasi)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx)  $default,) {final _that = this;
 switch (_that) {
 case _NilaiKritis():
-return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.statusKonfirmasi);case _:
+return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -534,10 +533,10 @@ return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx,  String? statusKonfirmasi)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String item,  String nilai,  String? waktu,  LabFlag? flag,  String? noTrx)?  $default,) {final _that = this;
 switch (_that) {
 case _NilaiKritis() when $default != null:
-return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.statusKonfirmasi);case _:
+return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx);case _:
   return null;
 
 }
@@ -549,7 +548,7 @@ return $default(_that.item,_that.nilai,_that.waktu,_that.flag,_that.noTrx,_that.
 @JsonSerializable()
 
 class _NilaiKritis implements NilaiKritis {
-  const _NilaiKritis({required this.item, required this.nilai, this.waktu, this.flag, this.noTrx, this.statusKonfirmasi});
+  const _NilaiKritis({required this.item, required this.nilai, this.waktu, this.flag, this.noTrx});
   factory _NilaiKritis.fromJson(Map<String, dynamic> json) => _$NilaiKritisFromJson(json);
 
 @override final  String item;
@@ -557,7 +556,6 @@ class _NilaiKritis implements NilaiKritis {
 @override final  String? waktu;
 @override final  LabFlag? flag;
 @override final  String? noTrx;
-@override final  String? statusKonfirmasi;
 
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
@@ -572,16 +570,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.waktu, waktu) || other.waktu == waktu)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx)&&(identical(other.statusKonfirmasi, statusKonfirmasi) || other.statusKonfirmasi == statusKonfirmasi));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NilaiKritis&&(identical(other.item, item) || other.item == item)&&(identical(other.nilai, nilai) || other.nilai == nilai)&&(identical(other.waktu, waktu) || other.waktu == waktu)&&(identical(other.flag, flag) || other.flag == flag)&&(identical(other.noTrx, noTrx) || other.noTrx == noTrx));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,item,nilai,waktu,flag,noTrx,statusKonfirmasi);
+int get hashCode => Object.hash(runtimeType,item,nilai,waktu,flag,noTrx);
 
 @override
 String toString() {
-  return 'NilaiKritis(item: $item, nilai: $nilai, waktu: $waktu, flag: $flag, noTrx: $noTrx, statusKonfirmasi: $statusKonfirmasi)';
+  return 'NilaiKritis(item: $item, nilai: $nilai, waktu: $waktu, flag: $flag, noTrx: $noTrx)';
 }
 
 
@@ -592,7 +590,7 @@ abstract mixin class _$NilaiKritisCopyWith<$Res> implements $NilaiKritisCopyWith
   factory _$NilaiKritisCopyWith(_NilaiKritis value, $Res Function(_NilaiKritis) _then) = __$NilaiKritisCopyWithImpl;
 @override @useResult
 $Res call({
- String item, String nilai, String? waktu, LabFlag? flag, String? noTrx, String? statusKonfirmasi
+ String item, String nilai, String? waktu, LabFlag? flag, String? noTrx
 });
 
 
@@ -609,14 +607,13 @@ class __$NilaiKritisCopyWithImpl<$Res>
 
 /// Create a copy of NilaiKritis
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? item = null,Object? nilai = null,Object? waktu = freezed,Object? flag = freezed,Object? noTrx = freezed,Object? statusKonfirmasi = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? item = null,Object? nilai = null,Object? waktu = freezed,Object? flag = freezed,Object? noTrx = freezed,}) {
   return _then(_NilaiKritis(
 item: null == item ? _self.item : item // ignore: cast_nullable_to_non_nullable
 as String,nilai: null == nilai ? _self.nilai : nilai // ignore: cast_nullable_to_non_nullable
 as String,waktu: freezed == waktu ? _self.waktu : waktu // ignore: cast_nullable_to_non_nullable
 as String?,flag: freezed == flag ? _self.flag : flag // ignore: cast_nullable_to_non_nullable
 as LabFlag?,noTrx: freezed == noTrx ? _self.noTrx : noTrx // ignore: cast_nullable_to_non_nullable
-as String?,statusKonfirmasi: freezed == statusKonfirmasi ? _self.statusKonfirmasi : statusKonfirmasi // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

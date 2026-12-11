@@ -155,7 +155,7 @@ class AppColors extends ThemeExtension<AppColors> {
   /// ikon/label tab tidak aktif (on-chrome 65%)
   final Color onBrandSubtle;
 
-  // Aksen emas (dekoratif, serah terima)
+  // Aksen emas (dekoratif)
   final Color gold;
 
   /// teks di atas goldSoft

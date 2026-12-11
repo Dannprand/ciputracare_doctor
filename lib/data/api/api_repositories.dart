@@ -56,10 +56,6 @@ class ApiIgdRepository implements IgdRepository {
   @override
   Future<List<PasienIgd>> getDaftarPasien() async => _daftar(await _api.getList(ApiPath.pasienIgd), PasienIgd.fromJson);
 
-  /// Respons: `{"teks": "..."}`; `null` bila tidak ada.
-  @override
-  Future<String?> getSerahTerima() async => (await _api.getJson(ApiPath.serahTerima))['teks'] as String?;
-
   @override
   Future<HeaderPasien> getHeader(String noReg) async =>
       HeaderPasien.fromJson(await _api.getJson(ApiPath.header(noReg)));

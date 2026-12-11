@@ -17,9 +17,6 @@ _RingkasanBeranda _$RingkasanBerandaFromJson(Map<String, dynamic> json) =>
               ?.map((e) => ItemPerhatian.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const <ItemPerhatian>[],
-      serahTerima: json['serahTerima'] == null
-          ? null
-          : SerahTerima.fromJson(json['serahTerima'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$RingkasanBerandaToJson(_RingkasanBeranda instance) =>
@@ -29,7 +26,6 @@ Map<String, dynamic> _$RingkasanBerandaToJson(_RingkasanBeranda instance) =>
       'labSelesai': instance.labSelesai,
       'labDiproses': instance.labDiproses,
       'perhatian': instance.perhatian.map((e) => e.toJson()).toList(),
-      'serahTerima': instance.serahTerima?.toJson(),
     };
 
 _ItemPerhatian _$ItemPerhatianFromJson(Map<String, dynamic> json) =>
@@ -53,9 +49,3 @@ const _$JenisPerhatianEnumMap = {
   JenisPerhatian.kajianBelumDiisi: 'kajianBelumDiisi',
   JenisPerhatian.cpptBelumDiverifikasi: 'cpptBelumDiverifikasi',
 };
-
-_SerahTerima _$SerahTerimaFromJson(Map<String, dynamic> json) =>
-    _SerahTerima(dari: json['dari'] as String, isi: json['isi'] as String);
-
-Map<String, dynamic> _$SerahTerimaToJson(_SerahTerima instance) =>
-    <String, dynamic>{'dari': instance.dari, 'isi': instance.isi};

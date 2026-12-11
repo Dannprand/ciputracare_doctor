@@ -1,12 +1,11 @@
 import '../../data/models/pasien_igd.dart';
 
-/// Saring (pasien saya / semua + kata kunci) lalu urutkan: triage paling gawat, lalu jam datang paling awal.
-/// Belum ditriage (level 0) di paling bawah.
+/// Saring dengan kata kunci lalu urutkan: triage paling gawat, lalu jam datang paling awal.
+/// Belum ditriage (level 0) di paling bawah. Daftar dari backend sudah hanya pasien dokter ini.
 /// Kata kunci dicocokkan ke nama, No. RM, dan No. registrasi (tanda "-" dan "/" diabaikan).
-List<PasienIgd> saringPasien(List<PasienIgd> semua, {required bool hanyaSaya, String kueri = ''}) {
+List<PasienIgd> saringPasien(List<PasienIgd> semua, {String kueri = ''}) {
   final q = _normal(kueri);
   final hasil = semua.where((p) {
-    if (hanyaSaya && !p.milikSaya) return false;
     if (q.isEmpty) return true;
     return _normal(p.nama).contains(q) || _normal(p.noRm).contains(q) || _normal(p.noReg).contains(q);
   }).toList();

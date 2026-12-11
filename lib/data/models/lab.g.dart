@@ -53,7 +53,6 @@ _NilaiKritis _$NilaiKritisFromJson(Map<String, dynamic> json) => _NilaiKritis(
   waktu: json['waktu'] as String?,
   flag: $enumDecodeNullable(_$LabFlagEnumMap, json['flag']),
   noTrx: json['noTrx'] as String?,
-  statusKonfirmasi: json['statusKonfirmasi'] as String?,
 );
 
 Map<String, dynamic> _$NilaiKritisToJson(_NilaiKritis instance) =>
@@ -63,7 +62,6 @@ Map<String, dynamic> _$NilaiKritisToJson(_NilaiKritis instance) =>
       'waktu': instance.waktu,
       'flag': _$LabFlagEnumMap[instance.flag],
       'noTrx': instance.noTrx,
-      'statusKonfirmasi': instance.statusKonfirmasi,
     };
 
 const _$LabFlagEnumMap = {
@@ -189,7 +187,6 @@ Map<String, dynamic> _$LabMasukToJson(_LabMasuk instance) => <String, dynamic>{
 
 const _$StatusLabMasukEnumMap = {
   StatusLabMasuk.kritis: 'kritis',
-  StatusLabMasuk.kritisDikonfirmasi: 'kritisDikonfirmasi',
   StatusLabMasuk.abnormal: 'abnormal',
   StatusLabMasuk.diproses: 'diproses',
   StatusLabMasuk.normal: 'normal',

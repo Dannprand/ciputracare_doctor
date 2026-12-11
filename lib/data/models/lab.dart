@@ -24,8 +24,8 @@ abstract class LabPasien with _$LabPasien {
 
 /// Satu nilai kritis. Bentuk sama dengan item `kritis` dari `GET /pasien/{noReg}/lab`:
 /// `{item, nilai, waktu, flag, noTrx}` (mis. Kalium · "6,8 mmol/L" · "30 Okt 2026 · 07:30").
-/// [statusKonfirmasi] hanya ada bila sumber data mengirimnya; backend Medinfras saat ini tidak mengirim,
-/// jadi aplikasi tidak menampilkan status konfirmasi yang tidak diketahui (dan tidak mengonfirmasi apa pun).
+/// Medinfras tidak menyimpan status konfirmasi nilai kritis, jadi aplikasi tidak menampilkan atau menyimpan
+/// status apa pun: setiap nilai kritis selalu ditampilkan menonjol.
 @freezed
 abstract class NilaiKritis with _$NilaiKritis {
   const factory NilaiKritis({
@@ -34,7 +34,6 @@ abstract class NilaiKritis with _$NilaiKritis {
     String? waktu,
     LabFlag? flag,
     String? noTrx,
-    String? statusKonfirmasi,
   }) = _NilaiKritis;
 
   factory NilaiKritis.fromJson(Map<String, dynamic> json) => _$NilaiKritisFromJson(json);
@@ -123,7 +122,8 @@ abstract class Penunjang with _$Penunjang {
   factory Penunjang.fromJson(Map<String, dynamic> json) => _$PenunjangFromJson(json);
 }
 
-enum StatusLabMasuk { kritis, kritisDikonfirmasi, abnormal, diproses, normal }
+/// Sama dengan `status` dari `GET /lab/masuk`.
+enum StatusLabMasuk { kritis, abnormal, diproses, normal }
 
 /// Satu hasil/order lab yang baru masuk untuk pasien dokter (tab Lab).
 @freezed
@@ -144,6 +144,6 @@ abstract class LabMasuk with _$LabMasuk {
 
   factory LabMasuk.fromJson(Map<String, dynamic> json) => _$LabMasukFromJson(json);
 
-  /// Ada nilai kritis (sudah/belum dikonfirmasi) atau di luar rujukan.
+  /// Ada nilai kritis atau di luar rujukan.
   bool get perluPerhatian => status != StatusLabMasuk.diproses && status != StatusLabMasuk.normal;
 }

@@ -35,8 +35,7 @@ class MockBerandaRepository implements BerandaRepository {
       final rekam = await _rekam(p);
       if (rekam == null) continue;
 
-      // Status konfirmasi tidak diketahui dianggap belum dikonfirmasi.
-      final kritis = rekam.lab.kritis.where((k) => k.statusKonfirmasi?.startsWith('Belum') ?? true).firstOrNull;
+      final kritis = rekam.lab.kritis.firstOrNull;
       if (kritis != null) {
         perhatian.add((
           ItemPerhatian(
@@ -80,19 +79,9 @@ class MockBerandaRepository implements BerandaRepository {
       labSelesai: labSelesai,
       labDiproses: labDiproses,
       perhatian: [for (final (item, _) in perhatian) item],
-      serahTerima: _serahTerima((await _source.pasienIgd())['serahTerima'] as String?),
     );
   }
 
   Future<RekamPasien?> _rekam(PasienIgd p) =>
       MockJsonSource.rekamAssets.containsKey(p.noReg) ? _source.rekam(p.noReg) : Future.value();
-
-  /// "dr. Yohanes (shift malam): 2 pasien ..." → dari + isi.
-  static SerahTerima? _serahTerima(String? teks) {
-    if (teks == null || teks.isEmpty) return null;
-    final i = teks.indexOf(': ');
-    return i < 0
-        ? SerahTerima(dari: '', isi: teks)
-        : SerahTerima(dari: teks.substring(0, i), isi: teks.substring(i + 2));
-  }
 }

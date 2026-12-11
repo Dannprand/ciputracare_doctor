@@ -104,10 +104,6 @@ final daftarPasienIgdProvider = FutureProvider.autoDispose<List<PasienIgd>>(
   (ref) => ref.watch(igdRepositoryProvider).getDaftarPasien(),
 );
 
-final serahTerimaProvider = FutureProvider.autoDispose<String?>(
-  (ref) => ref.watch(igdRepositoryProvider).getSerahTerima(),
-);
-
 final headerPasienProvider = FutureProvider.autoDispose.family<HeaderPasien, String>(
   (ref, noReg) => ref.watch(igdRepositoryProvider).getHeader(noReg),
 );

@@ -105,7 +105,7 @@
                 <mxCell id="shell" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;AppShell — StatefulShellRoute.indexedStack&lt;/b&gt;&lt;br&gt;Lima tab; state navigasi tiap cabang dipertahankan" vertex="1">
                     <mxGeometry height="90" width="840" x="360" y="420" as="geometry"/>
                 </mxCell>
-                <mxCell id="home" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Beranda&lt;/b&gt;&lt;br&gt;/beranda&lt;br&gt;Perhatian, ringkasan,&lt;br&gt;serah terima" vertex="1">
+                <mxCell id="home" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;Beranda&lt;/b&gt;&lt;br&gt;/beranda&lt;br&gt;Perhatian, ringkasan" vertex="1">
                     <mxGeometry height="110" width="260" x="40" y="580" as="geometry"/>
                 </mxCell>
                 <mxCell id="igd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#172B4D;fontFamily=Helvetica;fontSize=14;spacing=12;arcSize=12;" value="&lt;b&gt;IGD&lt;/b&gt;&lt;br&gt;/igd&lt;br&gt;Daftar, pencarian,&lt;br&gt;filter pasien" vertex="1">

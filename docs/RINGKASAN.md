@@ -26,7 +26,7 @@ Gambar acuan ada di `docs/screens/` (ringkasan: `docs/semua-layar.png`).
 | 04-beranda | Beranda | Tetap. "Perlu tindakan" diganti judul **"Perlu perhatian"** (isinya informasi, bukan aksi). |
 | 05-notifikasi | Notifikasi | Tetap. "Tandai dibaca" boleh (status baca disimpan lokal di perangkat, bukan ke Medinfras). |
 | 06-profil | Profil | Tetap: info dokter, pengaturan notifikasi & biometrik (lokal), Keluar. |
-| 10-daftar-pasien-igd | Daftar pasien IGD | Tetap. Tab Pasien saya / Semua IGD, cari, urut triage lalu jam datang. |
+| 10-daftar-pasien-igd | Daftar pasien IGD | Hanya pasien IGD dokter (dokter kunjungan atau tim DPJP; disaring backend), tanpa tab Semua IGD. Cari, urut triage lalu jam datang. |
 | 11-pasien-tab-kajian-awal | Ringkasan kajian awal | Triage **ditampilkan** (bukan dipilih). Daftar 6 bagian tetap, bisa dibuka. **Hapus** tombol "Order penunjang" dan "Simpan kajian". |
 | 14-header-vital-detail | Header pasien (dibuka) | Tetap persis. Dipakai di semua tab halaman pasien. |
 | 20-kajian-1-anamnesa | Anamnesa | Ubah dari form menjadi **tampilan baca**: label kecil + isi teks. Hapus tombol simpan; navigasi bawah = "Sebelumnya / Berikutnya". |

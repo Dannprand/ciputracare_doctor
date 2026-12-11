@@ -29,7 +29,8 @@ class HeroSurface extends StatelessWidget {
   }
 }
 
-/// Bacaan: label, satu angka besar, keterangan, dan garis proporsi tipis. Chevron hanya bila bisa diketuk.
+/// Bacaan: label, satu angka besar, keterangan, dan garis proporsi tipis bila ada pembandingnya
+/// ([progres] `null` = tanpa garis). Chevron hanya bila bisa diketuk.
 class HeroCard extends StatelessWidget {
   const HeroCard({
     super.key,
@@ -37,7 +38,7 @@ class HeroCard extends StatelessWidget {
     required this.label,
     required this.angka,
     required this.keterangan,
-    required this.progres,
+    this.progres,
     this.onTap,
   });
 
@@ -45,7 +46,7 @@ class HeroCard extends StatelessWidget {
   final String label;
   final String angka;
   final String keterangan;
-  final double progres;
+  final double? progres;
   final VoidCallback? onTap;
 
   @override
@@ -69,16 +70,18 @@ class HeroCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.s2),
             Text(angka, style: context.teks.hero),
             Text(keterangan, style: context.teks.caption),
-            const SizedBox(height: AppSpacing.s4),
-            ExcludeSemantics(
-              child: LinearProgressIndicator(
-                value: progres,
-                minHeight: AppSize.progress,
-                color: warna.brand,
-                backgroundColor: warna.surfaceSunken,
-                borderRadius: const BorderRadius.all(AppRadius.sm),
+            if (progres case final p?) ...[
+              const SizedBox(height: AppSpacing.s4),
+              ExcludeSemantics(
+                child: LinearProgressIndicator(
+                  value: p,
+                  minHeight: AppSize.progress,
+                  color: warna.brand,
+                  backgroundColor: warna.surfaceSunken,
+                  borderRadius: const BorderRadius.all(AppRadius.sm),
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

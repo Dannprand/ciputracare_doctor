@@ -15,9 +15,11 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RingkasanBeranda {
 
- int get pasienSaya; int get pasienIgd;/// Order lab pasien saya yang sudah selesai hari ini.
+/// Semua pasien dokter (dokter kunjungan atau tim DPJP), semua unit.
+ int get pasienSaya;/// Pasien dokter yang di IGD (bagian dari [pasienSaya]), bukan seluruh IGD.
+ int get pasienIgd;/// Order lab pasien saya yang sudah selesai hari ini.
  int get labSelesai;/// Order lab pasien saya yang belum selesai.
- int get labDiproses; List<ItemPerhatian> get perhatian; SerahTerima? get serahTerima;
+ int get labDiproses; List<ItemPerhatian> get perhatian;
 /// Create a copy of RingkasanBeranda
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,16 +32,16 @@ $RingkasanBerandaCopyWith<RingkasanBeranda> get copyWith => _$RingkasanBerandaCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RingkasanBeranda&&(identical(other.pasienSaya, pasienSaya) || other.pasienSaya == pasienSaya)&&(identical(other.pasienIgd, pasienIgd) || other.pasienIgd == pasienIgd)&&(identical(other.labSelesai, labSelesai) || other.labSelesai == labSelesai)&&(identical(other.labDiproses, labDiproses) || other.labDiproses == labDiproses)&&const DeepCollectionEquality().equals(other.perhatian, perhatian)&&(identical(other.serahTerima, serahTerima) || other.serahTerima == serahTerima));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RingkasanBeranda&&(identical(other.pasienSaya, pasienSaya) || other.pasienSaya == pasienSaya)&&(identical(other.pasienIgd, pasienIgd) || other.pasienIgd == pasienIgd)&&(identical(other.labSelesai, labSelesai) || other.labSelesai == labSelesai)&&(identical(other.labDiproses, labDiproses) || other.labDiproses == labDiproses)&&const DeepCollectionEquality().equals(other.perhatian, perhatian));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,pasienSaya,pasienIgd,labSelesai,labDiproses,const DeepCollectionEquality().hash(perhatian),serahTerima);
+int get hashCode => Object.hash(runtimeType,pasienSaya,pasienIgd,labSelesai,labDiproses,const DeepCollectionEquality().hash(perhatian));
 
 @override
 String toString() {
-  return 'RingkasanBeranda(pasienSaya: $pasienSaya, pasienIgd: $pasienIgd, labSelesai: $labSelesai, labDiproses: $labDiproses, perhatian: $perhatian, serahTerima: $serahTerima)';
+  return 'RingkasanBeranda(pasienSaya: $pasienSaya, pasienIgd: $pasienIgd, labSelesai: $labSelesai, labDiproses: $labDiproses, perhatian: $perhatian)';
 }
 
 
@@ -50,11 +52,11 @@ abstract mixin class $RingkasanBerandaCopyWith<$Res>  {
   factory $RingkasanBerandaCopyWith(RingkasanBeranda value, $Res Function(RingkasanBeranda) _then) = _$RingkasanBerandaCopyWithImpl;
 @useResult
 $Res call({
- int pasienSaya, int pasienIgd, int labSelesai, int labDiproses, List<ItemPerhatian> perhatian, SerahTerima? serahTerima
+ int pasienSaya, int pasienIgd, int labSelesai, int labDiproses, List<ItemPerhatian> perhatian
 });
 
 
-$SerahTerimaCopyWith<$Res>? get serahTerima;
+
 
 }
 /// @nodoc
@@ -67,30 +69,17 @@ class _$RingkasanBerandaCopyWithImpl<$Res>
 
 /// Create a copy of RingkasanBeranda
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? pasienSaya = null,Object? pasienIgd = null,Object? labSelesai = null,Object? labDiproses = null,Object? perhatian = null,Object? serahTerima = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? pasienSaya = null,Object? pasienIgd = null,Object? labSelesai = null,Object? labDiproses = null,Object? perhatian = null,}) {
   return _then(_self.copyWith(
 pasienSaya: null == pasienSaya ? _self.pasienSaya : pasienSaya // ignore: cast_nullable_to_non_nullable
 as int,pasienIgd: null == pasienIgd ? _self.pasienIgd : pasienIgd // ignore: cast_nullable_to_non_nullable
 as int,labSelesai: null == labSelesai ? _self.labSelesai : labSelesai // ignore: cast_nullable_to_non_nullable
 as int,labDiproses: null == labDiproses ? _self.labDiproses : labDiproses // ignore: cast_nullable_to_non_nullable
 as int,perhatian: null == perhatian ? _self.perhatian : perhatian // ignore: cast_nullable_to_non_nullable
-as List<ItemPerhatian>,serahTerima: freezed == serahTerima ? _self.serahTerima : serahTerima // ignore: cast_nullable_to_non_nullable
-as SerahTerima?,
+as List<ItemPerhatian>,
   ));
 }
-/// Create a copy of RingkasanBeranda
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$SerahTerimaCopyWith<$Res>? get serahTerima {
-    if (_self.serahTerima == null) {
-    return null;
-  }
 
-  return $SerahTerimaCopyWith<$Res>(_self.serahTerima!, (value) {
-    return _then(_self.copyWith(serahTerima: value));
-  });
-}
 }
 
 
@@ -172,10 +161,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int pasienSaya,  int pasienIgd,  int labSelesai,  int labDiproses,  List<ItemPerhatian> perhatian,  SerahTerima? serahTerima)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int pasienSaya,  int pasienIgd,  int labSelesai,  int labDiproses,  List<ItemPerhatian> perhatian)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RingkasanBeranda() when $default != null:
-return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDiproses,_that.perhatian,_that.serahTerima);case _:
+return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDiproses,_that.perhatian);case _:
   return orElse();
 
 }
@@ -193,10 +182,10 @@ return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDipro
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int pasienSaya,  int pasienIgd,  int labSelesai,  int labDiproses,  List<ItemPerhatian> perhatian,  SerahTerima? serahTerima)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int pasienSaya,  int pasienIgd,  int labSelesai,  int labDiproses,  List<ItemPerhatian> perhatian)  $default,) {final _that = this;
 switch (_that) {
 case _RingkasanBeranda():
-return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDiproses,_that.perhatian,_that.serahTerima);case _:
+return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDiproses,_that.perhatian);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -213,10 +202,10 @@ return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDipro
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int pasienSaya,  int pasienIgd,  int labSelesai,  int labDiproses,  List<ItemPerhatian> perhatian,  SerahTerima? serahTerima)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int pasienSaya,  int pasienIgd,  int labSelesai,  int labDiproses,  List<ItemPerhatian> perhatian)?  $default,) {final _that = this;
 switch (_that) {
 case _RingkasanBeranda() when $default != null:
-return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDiproses,_that.perhatian,_that.serahTerima);case _:
+return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDiproses,_that.perhatian);case _:
   return null;
 
 }
@@ -228,10 +217,12 @@ return $default(_that.pasienSaya,_that.pasienIgd,_that.labSelesai,_that.labDipro
 @JsonSerializable()
 
 class _RingkasanBeranda implements RingkasanBeranda {
-  const _RingkasanBeranda({required this.pasienSaya, required this.pasienIgd, required this.labSelesai, required this.labDiproses, final  List<ItemPerhatian> perhatian = const <ItemPerhatian>[], this.serahTerima}): _perhatian = perhatian;
+  const _RingkasanBeranda({required this.pasienSaya, required this.pasienIgd, required this.labSelesai, required this.labDiproses, final  List<ItemPerhatian> perhatian = const <ItemPerhatian>[]}): _perhatian = perhatian;
   factory _RingkasanBeranda.fromJson(Map<String, dynamic> json) => _$RingkasanBerandaFromJson(json);
 
+/// Semua pasien dokter (dokter kunjungan atau tim DPJP), semua unit.
 @override final  int pasienSaya;
+/// Pasien dokter yang di IGD (bagian dari [pasienSaya]), bukan seluruh IGD.
 @override final  int pasienIgd;
 /// Order lab pasien saya yang sudah selesai hari ini.
 @override final  int labSelesai;
@@ -244,7 +235,6 @@ class _RingkasanBeranda implements RingkasanBeranda {
   return EqualUnmodifiableListView(_perhatian);
 }
 
-@override final  SerahTerima? serahTerima;
 
 /// Create a copy of RingkasanBeranda
 /// with the given fields replaced by the non-null parameter values.
@@ -259,16 +249,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RingkasanBeranda&&(identical(other.pasienSaya, pasienSaya) || other.pasienSaya == pasienSaya)&&(identical(other.pasienIgd, pasienIgd) || other.pasienIgd == pasienIgd)&&(identical(other.labSelesai, labSelesai) || other.labSelesai == labSelesai)&&(identical(other.labDiproses, labDiproses) || other.labDiproses == labDiproses)&&const DeepCollectionEquality().equals(other._perhatian, _perhatian)&&(identical(other.serahTerima, serahTerima) || other.serahTerima == serahTerima));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RingkasanBeranda&&(identical(other.pasienSaya, pasienSaya) || other.pasienSaya == pasienSaya)&&(identical(other.pasienIgd, pasienIgd) || other.pasienIgd == pasienIgd)&&(identical(other.labSelesai, labSelesai) || other.labSelesai == labSelesai)&&(identical(other.labDiproses, labDiproses) || other.labDiproses == labDiproses)&&const DeepCollectionEquality().equals(other._perhatian, _perhatian));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,pasienSaya,pasienIgd,labSelesai,labDiproses,const DeepCollectionEquality().hash(_perhatian),serahTerima);
+int get hashCode => Object.hash(runtimeType,pasienSaya,pasienIgd,labSelesai,labDiproses,const DeepCollectionEquality().hash(_perhatian));
 
 @override
 String toString() {
-  return 'RingkasanBeranda(pasienSaya: $pasienSaya, pasienIgd: $pasienIgd, labSelesai: $labSelesai, labDiproses: $labDiproses, perhatian: $perhatian, serahTerima: $serahTerima)';
+  return 'RingkasanBeranda(pasienSaya: $pasienSaya, pasienIgd: $pasienIgd, labSelesai: $labSelesai, labDiproses: $labDiproses, perhatian: $perhatian)';
 }
 
 
@@ -279,11 +269,11 @@ abstract mixin class _$RingkasanBerandaCopyWith<$Res> implements $RingkasanBeran
   factory _$RingkasanBerandaCopyWith(_RingkasanBeranda value, $Res Function(_RingkasanBeranda) _then) = __$RingkasanBerandaCopyWithImpl;
 @override @useResult
 $Res call({
- int pasienSaya, int pasienIgd, int labSelesai, int labDiproses, List<ItemPerhatian> perhatian, SerahTerima? serahTerima
+ int pasienSaya, int pasienIgd, int labSelesai, int labDiproses, List<ItemPerhatian> perhatian
 });
 
 
-@override $SerahTerimaCopyWith<$Res>? get serahTerima;
+
 
 }
 /// @nodoc
@@ -296,31 +286,18 @@ class __$RingkasanBerandaCopyWithImpl<$Res>
 
 /// Create a copy of RingkasanBeranda
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? pasienSaya = null,Object? pasienIgd = null,Object? labSelesai = null,Object? labDiproses = null,Object? perhatian = null,Object? serahTerima = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? pasienSaya = null,Object? pasienIgd = null,Object? labSelesai = null,Object? labDiproses = null,Object? perhatian = null,}) {
   return _then(_RingkasanBeranda(
 pasienSaya: null == pasienSaya ? _self.pasienSaya : pasienSaya // ignore: cast_nullable_to_non_nullable
 as int,pasienIgd: null == pasienIgd ? _self.pasienIgd : pasienIgd // ignore: cast_nullable_to_non_nullable
 as int,labSelesai: null == labSelesai ? _self.labSelesai : labSelesai // ignore: cast_nullable_to_non_nullable
 as int,labDiproses: null == labDiproses ? _self.labDiproses : labDiproses // ignore: cast_nullable_to_non_nullable
 as int,perhatian: null == perhatian ? _self._perhatian : perhatian // ignore: cast_nullable_to_non_nullable
-as List<ItemPerhatian>,serahTerima: freezed == serahTerima ? _self.serahTerima : serahTerima // ignore: cast_nullable_to_non_nullable
-as SerahTerima?,
+as List<ItemPerhatian>,
   ));
 }
 
-/// Create a copy of RingkasanBeranda
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$SerahTerimaCopyWith<$Res>? get serahTerima {
-    if (_self.serahTerima == null) {
-    return null;
-  }
 
-  return $SerahTerimaCopyWith<$Res>(_self.serahTerima!, (value) {
-    return _then(_self.copyWith(serahTerima: value));
-  });
-}
 }
 
 
@@ -588,274 +565,6 @@ jenis: null == jenis ? _self.jenis : jenis // ignore: cast_nullable_to_non_nulla
 as JenisPerhatian,noReg: null == noReg ? _self.noReg : noReg // ignore: cast_nullable_to_non_nullable
 as String,judul: null == judul ? _self.judul : judul // ignore: cast_nullable_to_non_nullable
 as String,keterangan: null == keterangan ? _self.keterangan : keterangan // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-
-}
-
-
-/// @nodoc
-mixin _$SerahTerima {
-
-/// Mis. "dr. Yohanes (shift malam)".
- String get dari; String get isi;
-/// Create a copy of SerahTerima
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$SerahTerimaCopyWith<SerahTerima> get copyWith => _$SerahTerimaCopyWithImpl<SerahTerima>(this as SerahTerima, _$identity);
-
-  /// Serializes this SerahTerima to a JSON map.
-  Map<String, dynamic> toJson();
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SerahTerima&&(identical(other.dari, dari) || other.dari == dari)&&(identical(other.isi, isi) || other.isi == isi));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,dari,isi);
-
-@override
-String toString() {
-  return 'SerahTerima(dari: $dari, isi: $isi)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $SerahTerimaCopyWith<$Res>  {
-  factory $SerahTerimaCopyWith(SerahTerima value, $Res Function(SerahTerima) _then) = _$SerahTerimaCopyWithImpl;
-@useResult
-$Res call({
- String dari, String isi
-});
-
-
-
-
-}
-/// @nodoc
-class _$SerahTerimaCopyWithImpl<$Res>
-    implements $SerahTerimaCopyWith<$Res> {
-  _$SerahTerimaCopyWithImpl(this._self, this._then);
-
-  final SerahTerima _self;
-  final $Res Function(SerahTerima) _then;
-
-/// Create a copy of SerahTerima
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? dari = null,Object? isi = null,}) {
-  return _then(_self.copyWith(
-dari: null == dari ? _self.dari : dari // ignore: cast_nullable_to_non_nullable
-as String,isi: null == isi ? _self.isi : isi // ignore: cast_nullable_to_non_nullable
-as String,
-  ));
-}
-
-}
-
-
-/// Adds pattern-matching-related methods to [SerahTerima].
-extension SerahTerimaPatterns on SerahTerima {
-/// A variant of `map` that fallback to returning `orElse`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SerahTerima value)?  $default,{required TResult orElse(),}){
-final _that = this;
-switch (_that) {
-case _SerahTerima() when $default != null:
-return $default(_that);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// Callbacks receives the raw object, upcasted.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case final Subclass2 value:
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SerahTerima value)  $default,){
-final _that = this;
-switch (_that) {
-case _SerahTerima():
-return $default(_that);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `map` that fallback to returning `null`.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case final Subclass value:
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SerahTerima value)?  $default,){
-final _that = this;
-switch (_that) {
-case _SerahTerima() when $default != null:
-return $default(_that);case _:
-  return null;
-
-}
-}
-/// A variant of `when` that fallback to an `orElse` callback.
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return orElse();
-/// }
-/// ```
-
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String dari,  String isi)?  $default,{required TResult orElse(),}) {final _that = this;
-switch (_that) {
-case _SerahTerima() when $default != null:
-return $default(_that.dari,_that.isi);case _:
-  return orElse();
-
-}
-}
-/// A `switch`-like method, using callbacks.
-///
-/// As opposed to `map`, this offers destructuring.
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case Subclass2(:final field2):
-///     return ...;
-/// }
-/// ```
-
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String dari,  String isi)  $default,) {final _that = this;
-switch (_that) {
-case _SerahTerima():
-return $default(_that.dari,_that.isi);case _:
-  throw StateError('Unexpected subclass');
-
-}
-}
-/// A variant of `when` that fallback to returning `null`
-///
-/// It is equivalent to doing:
-/// ```dart
-/// switch (sealedClass) {
-///   case Subclass(:final field):
-///     return ...;
-///   case _:
-///     return null;
-/// }
-/// ```
-
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String dari,  String isi)?  $default,) {final _that = this;
-switch (_that) {
-case _SerahTerima() when $default != null:
-return $default(_that.dari,_that.isi);case _:
-  return null;
-
-}
-}
-
-}
-
-/// @nodoc
-@JsonSerializable()
-
-class _SerahTerima implements SerahTerima {
-  const _SerahTerima({required this.dari, required this.isi});
-  factory _SerahTerima.fromJson(Map<String, dynamic> json) => _$SerahTerimaFromJson(json);
-
-/// Mis. "dr. Yohanes (shift malam)".
-@override final  String dari;
-@override final  String isi;
-
-/// Create a copy of SerahTerima
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$SerahTerimaCopyWith<_SerahTerima> get copyWith => __$SerahTerimaCopyWithImpl<_SerahTerima>(this, _$identity);
-
-@override
-Map<String, dynamic> toJson() {
-  return _$SerahTerimaToJson(this, );
-}
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SerahTerima&&(identical(other.dari, dari) || other.dari == dari)&&(identical(other.isi, isi) || other.isi == isi));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode => Object.hash(runtimeType,dari,isi);
-
-@override
-String toString() {
-  return 'SerahTerima(dari: $dari, isi: $isi)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$SerahTerimaCopyWith<$Res> implements $SerahTerimaCopyWith<$Res> {
-  factory _$SerahTerimaCopyWith(_SerahTerima value, $Res Function(_SerahTerima) _then) = __$SerahTerimaCopyWithImpl;
-@override @useResult
-$Res call({
- String dari, String isi
-});
-
-
-
-
-}
-/// @nodoc
-class __$SerahTerimaCopyWithImpl<$Res>
-    implements _$SerahTerimaCopyWith<$Res> {
-  __$SerahTerimaCopyWithImpl(this._self, this._then);
-
-  final _SerahTerima _self;
-  final $Res Function(_SerahTerima) _then;
-
-/// Create a copy of SerahTerima
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? dari = null,Object? isi = null,}) {
-  return _then(_SerahTerima(
-dari: null == dari ? _self.dari : dari // ignore: cast_nullable_to_non_nullable
-as String,isi: null == isi ? _self.isi : isi // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

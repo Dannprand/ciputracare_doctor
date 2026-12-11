@@ -128,9 +128,8 @@ class _HasilLabTabState extends ConsumerState<HasilLabTab> {
   ];
 }
 
-/// Nilai kritis + status konfirmasi dari Medinfras bila ada. Konfirmasi tidak dilakukan di aplikasi.
-/// Merah penuh bila belum dikonfirmasi **atau statusnya tidak diketahui** (backend tidak mengirim status):
-/// nilai kritis lebih aman terlalu menonjol daripada terlewat.
+/// Satu nilai kritis, selalu merah penuh. Medinfras tidak menyimpan status konfirmasinya, jadi tidak ada
+/// status yang ditampilkan: nilai kritis lebih aman terlalu menonjol daripada terlewat.
 class BannerKritis extends StatelessWidget {
   const BannerKritis({super.key, required this.kritis, this.onTap});
 
@@ -139,12 +138,9 @@ class BannerKritis extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final status = kritis.statusKonfirmasi;
-    final belum = status == null || status.toLowerCase().startsWith('belum');
-    final keterangan = [if (kritis.waktu != null) 'Lab ${kritis.waktu}', if (status != null) status.toLowerCase()].join(' · ');
-    final fg = belum ? context.warna.onDanger : context.warna.dangerStrong;
+    final fg = context.warna.onDanger;
     return SurfaceCard(
-      tone: belum ? CardTone.dangerSolid : CardTone.danger,
+      tone: CardTone.dangerSolid,
       onTap: onTap,
       child: Row(
         children: [
@@ -155,7 +151,7 @@ class BannerKritis extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Kritis: ${kritis.item} ${kritis.nilai}', style: context.teks.section.copyWith(color: fg)),
-                if (keterangan.isNotEmpty) Text(keterangan, style: context.teks.caption.copyWith(color: fg)),
+                if (kritis.waktu != null) Text('Lab ${kritis.waktu}', style: context.teks.caption.copyWith(color: fg)),
               ],
             ),
           ),

@@ -7,7 +7,10 @@ part 'beranda.g.dart';
 @freezed
 abstract class RingkasanBeranda with _$RingkasanBeranda {
   const factory RingkasanBeranda({
+    /// Semua pasien dokter (dokter kunjungan atau tim DPJP), semua unit.
     required int pasienSaya,
+
+    /// Pasien dokter yang di IGD (bagian dari [pasienSaya]), bukan seluruh IGD.
     required int pasienIgd,
 
     /// Order lab pasien saya yang sudah selesai hari ini.
@@ -16,7 +19,6 @@ abstract class RingkasanBeranda with _$RingkasanBeranda {
     /// Order lab pasien saya yang belum selesai.
     required int labDiproses,
     @Default(<ItemPerhatian>[]) List<ItemPerhatian> perhatian,
-    SerahTerima? serahTerima,
   }) = _RingkasanBeranda;
 
   factory RingkasanBeranda.fromJson(Map<String, dynamic> json) => _$RingkasanBerandaFromJson(json);
@@ -35,16 +37,4 @@ abstract class ItemPerhatian with _$ItemPerhatian {
   }) = _ItemPerhatian;
 
   factory ItemPerhatian.fromJson(Map<String, dynamic> json) => _$ItemPerhatianFromJson(json);
-}
-
-/// Catatan serah terima dari shift sebelumnya.
-@freezed
-abstract class SerahTerima with _$SerahTerima {
-  const factory SerahTerima({
-    /// Mis. "dr. Yohanes (shift malam)".
-    required String dari,
-    required String isi,
-  }) = _SerahTerima;
-
-  factory SerahTerima.fromJson(Map<String, dynamic> json) => _$SerahTerimaFromJson(json);
 }

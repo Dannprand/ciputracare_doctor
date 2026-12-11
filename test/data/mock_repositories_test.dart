@@ -20,13 +20,12 @@ void main() {
     expect(dokter.unit, 'IGD');
   });
 
-  test('daftar pasien IGD dan serah terima terbaca', () async {
+  test('daftar pasien IGD terbaca: hanya pasien dokter (seperti backend)', () async {
     final pasien = await container.read(igdRepositoryProvider).getDaftarPasien();
-    expect(pasien, hasLength(4));
-    expect(pasien.where((p) => p.milikSaya), hasLength(3));
-    expect(pasien[1].statusTone, StatusTone.lab);
-    expect(await container.read(igdRepositoryProvider).getSerahTerima(), contains('dr. Yohanes'));
-  });
+    expect(pasien, hasLength(3));
+    expect(pasien.every((p) => p.milikSaya), isTrue);
+    expect(pasien.map((p) => p.nama), isNot(contains('Kevin Hartono')));
+    expect(pasien[1].statusTone, StatusTone.lab);  });
 
   test('notifikasi terbaca', () async {
     final notif = await container.read(notifikasiRepositoryProvider).getNotifikasi();
@@ -72,7 +71,7 @@ void main() {
   test('lab pasien dan tren terbaca', () async {
     final repo = container.read(labRepositoryProvider);
     final lab = await repo.getLabPasien(noRegHendra);
-    expect(lab.kritis.single.statusKonfirmasi, 'Belum dikonfirmasi');
+    expect(lab.kritis.single.item, 'GDS');
     expect(lab.kritis.single.flag, LabFlag.kritisTinggi);
     expect(lab.order, hasLength(4));
     expect(lab.order.first.waktu, ['08:50', null, null, null]);

@@ -102,8 +102,8 @@ void main() {
     );
 
     expect(find.text('Kritis: GDS 452 mg/dL'), findsOneWidget);
-    expect(find.text('Lab 08:32 · belum dikonfirmasi'), findsOneWidget);
-    expect(find.textContaining('Konfirmasi'), findsNothing);
+    expect(find.text('Lab 08:32'), findsOneWidget);
+    expect(find.textContaining('onfirmasi'), findsNothing);
     expect(find.byType(OrderCard), findsNWidgets(4));
     expect(find.text('CITO'), findsOneWidget);
     expect(find.text('Dipesan 08:50 · berikutnya: sampel diambil'), findsOneWidget);

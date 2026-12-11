@@ -42,41 +42,38 @@ void main() {
     });
   });
 
-  test('ringkasan mock: angka, urutan perhatian, serah terima', () async {
+  test('ringkasan mock: angka, urutan perhatian', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final c = ProviderContainer();
     addTearDown(c.dispose);
     final r = await c.read(berandaRepositoryProvider).getRingkasan();
 
+    // Hanya pasien dokter: Kevin Hartono (pasien dokter lain, kajian belum diisi) tidak ikut.
     expect(r.pasienSaya, 3);
-    expect(r.pasienIgd, 4);
+    expect(r.pasienIgd, 3);
     expect(r.labSelesai, 2);
     expect(r.labDiproses, 2);
     expect(r.perhatian.map((p) => p.jenis), [
       JenisPerhatian.nilaiKritis,
-      JenisPerhatian.kajianBelumDiisi,
       JenisPerhatian.cpptBelumDiverifikasi,
     ]);
     expect(r.perhatian.first.keterangan, 'Bed 2 · GDS 452 mg/dL');
-    expect(r.perhatian[1].keterangan, 'Kevin Hartono · Bed 3 · triage 2');
-    expect(r.perhatian[2].keterangan, 'Hendra Kusuma · Ns. Rudi Hartanto · 07:30');
-    expect(r.serahTerima?.dari, 'dr. Yohanes (shift malam)');
-    expect(r.serahTerima?.isi, startsWith('2 pasien menunggu hasil lab'));
+    expect(r.perhatian[1].keterangan, 'Hendra Kusuma · Ns. Rudi Hartanto · 07:30');
   });
 
-  testWidgets('Beranda menampilkan perhatian, angka, serah terima; tanpa tombol aksi', (tester) async {
+  testWidgets('Beranda menampilkan perhatian dan angka; tanpa serah terima dan tombol aksi', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk);
 
     expect(find.text('Perlu perhatian'), findsOneWidget);
     expect(find.text('Perlu tindakan'), findsNothing);
     expect(find.text('Nilai kritis · Hendra Kusuma'), findsOneWidget);
-    expect(find.text('Kajian dokter belum diisi'), findsOneWidget);
+    expect(find.text('Kajian dokter belum diisi'), findsNothing);
     expect(find.text('Catatan belum diverifikasi'), findsOneWidget);
-    expect(find.text('dari 4 pasien IGD'), findsOneWidget);
+    expect(find.text('3 di IGD'), findsOneWidget);
+    expect(find.textContaining('dari 3 pasien IGD'), findsNothing);
     expect(find.text('Lab diproses'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Serah terima · dr. Yohanes (shift malam)'), 200);
-    expect(find.text('Serah terima · dr. Yohanes (shift malam)'), findsOneWidget);
+    expect(find.textContaining('Serah terima'), findsNothing);
     expect(find.byType(FilledButton), findsNothing);
   });
 

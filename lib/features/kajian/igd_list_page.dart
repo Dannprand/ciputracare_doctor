@@ -15,7 +15,8 @@ import '../home/beranda_page.dart' show infoShift;
 import 'pasien_card.dart';
 import 'saring_pasien.dart';
 
-/// Daftar pasien IGD: Pasien saya / Semua IGD, cari, urut triage lalu jam datang.
+/// Daftar pasien IGD milik dokter (dokter kunjungan atau tim DPJP; disaring backend), cari,
+/// urut triage lalu jam datang.
 class IgdListPage extends ConsumerStatefulWidget {
   const IgdListPage({super.key});
 
@@ -25,7 +26,6 @@ class IgdListPage extends ConsumerStatefulWidget {
 
 class _IgdListPageState extends ConsumerState<IgdListPage> {
   final _cari = TextEditingController();
-  bool _hanyaSaya = true;
 
   @override
   void dispose() {
@@ -60,28 +60,18 @@ class _IgdListPageState extends ConsumerState<IgdListPage> {
 
   Widget _daftar(List<PasienIgd> semua) {
     final kueri = _cari.text.trim();
-    final tampil = saringPasien(semua, hanyaSaya: _hanyaSaya, kueri: kueri);
-
-    final saya = saringPasien(semua, hanyaSaya: true, kueri: '').length;
-    final jumlah = _hanyaSaya ? saya : semua.length;
+    final tampil = saringPasien(semua, kueri: kueri);
 
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       padding: const EdgeInsets.fromLTRB(AppSpacing.s4, AppSpacing.s2, AppSpacing.s4, AppSpacing.s6),
       children: [
-        SegmentedTabs(
-          segmen: const [(label: 'Pasien saya', count: null), (label: 'Semua IGD', count: null)],
-          selected: _hanyaSaya ? 0 : 1,
-          onChanged: (i) => setState(() => _hanyaSaya = i == 0),
-        ),
-        const SizedBox(height: AppSpacing.s3),
         HeroCard(
           ikon: Icons.people_alt_outlined,
-          label: _hanyaSaya ? 'Ditangani Anda' : 'Seluruh IGD',
-          angka: '$jumlah',
-          keterangan: 'dari ${semua.length} pasien IGD',
-          progres: semua.isEmpty ? 0 : jumlah / semua.length,
+          label: 'Ditangani Anda',
+          angka: '${semua.length}',
+          keterangan: 'pasien IGD kemarin–hari ini',
         ),
         const SizedBox(height: AppSpacing.s3),
         _KolomCari(controller: _cari, onChanged: () => setState(() {})),

@@ -10,7 +10,7 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers.dart';
 
-PasienIgd _p(String nama, int triage, String datang, {bool saya = true, String noRm = '00-00-00-00'}) => PasienIgd(
+PasienIgd _p(String nama, int triage, String datang, {String noRm = '00-00-00-00'}) => PasienIgd(
   noReg: 'EMR/20261028/$nama',
   noRm: noRm,
   nama: nama,
@@ -22,7 +22,7 @@ PasienIgd _p(String nama, int triage, String datang, {bool saya = true, String n
   keluhan: '-',
   status: '-',
   statusTone: StatusTone.warn,
-  milikSaya: saya,
+  milikSaya: true,
 );
 
 List<String> _nama(List<PasienIgd> l) => [for (final p in l) p.nama];
@@ -42,42 +42,36 @@ void main() {
     final semua = [
       _p('Dewi', 3, '07:00'),
       _p('Andi', 2, '08:10'),
-      _p('Budi', 2, '06:30', saya: false, noRm: '00-03-17-42'),
+      _p('Budi', 2, '06:30', noRm: '00-03-17-42'),
       _p('Citra', 4, '05:00'),
     ];
 
     test('urut triage lalu jam datang', () {
-      expect(_nama(saringPasien(semua, hanyaSaya: false)), ['Budi', 'Andi', 'Dewi', 'Citra']);
+      expect(_nama(saringPasien(semua)), ['Budi', 'Andi', 'Dewi', 'Citra']);
     });
 
     test('belum ditriage (0) di paling bawah', () {
       final l = [_p('Eka', 0, '04:00'), ...semua];
-      expect(_nama(saringPasien(l, hanyaSaya: false)), ['Budi', 'Andi', 'Dewi', 'Citra', 'Eka']);
-    });
-
-    test('pasien saya saja', () {
-      expect(_nama(saringPasien(semua, hanyaSaya: true)), ['Andi', 'Dewi', 'Citra']);
+      expect(_nama(saringPasien(l)), ['Budi', 'Andi', 'Dewi', 'Citra', 'Eka']);
     });
 
     test('cari nama (huruf besar/kecil) dan No. RM tanpa tanda "-"', () {
-      expect(_nama(saringPasien(semua, hanyaSaya: false, kueri: 'DEW')), ['Dewi']);
-      expect(_nama(saringPasien(semua, hanyaSaya: false, kueri: '031742')), ['Budi']);
-      expect(_nama(saringPasien(semua, hanyaSaya: false, kueri: '20261028/andi')), ['Andi']);
+      expect(_nama(saringPasien(semua, kueri: 'DEW')), ['Dewi']);
+      expect(_nama(saringPasien(semua, kueri: '031742')), ['Budi']);
+      expect(_nama(saringPasien(semua, kueri: '20261028/andi')), ['Andi']);
     });
   });
 
-  testWidgets('Pasien saya default; Semua IGD menambah pasien; urut triage', (tester) async {
+  testWidgets('hanya pasien dokter, tanpa pilihan Semua IGD; urut triage', (tester) async {
     layarPonsel(tester);
     await pumpApp(tester, auth: sesiMasuk, initial: Routes.igd);
 
     expect(find.text('Kevin Hartono'), findsNothing);
+    expect(find.text('Semua IGD'), findsNothing);
+    expect(find.text('Ditangani Anda'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
     final urutan = tester.widgetList<PasienCard>(find.byType(PasienCard)).map((c) => c.pasien.nama).toList();
     expect(urutan, ['Siti Rahmawati', 'Hendra Kusuma', 'Agus Pratama']);
-    await settle(tester);
-    await tester.tap(find.text('Semua IGD'));
-    await settle(tester);
-    expect(find.byType(PasienCard), findsNWidgets(4));
-    expect(find.text('Kevin Hartono'), findsOneWidget);
   });
 
   testWidgets('cari: hasil, tidak ditemukan, hapus pencarian', (tester) async {

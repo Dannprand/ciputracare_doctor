@@ -64,7 +64,6 @@
       "milikSaya": true
     }
   ],
-  "serahTerima": "dr. Yohanes (shift malam): 2 pasien menunggu hasil lab, 1 menunggu konsul Kardiologi.",
   "notifikasi": [
     {
       "id": "n1",
@@ -144,8 +143,8 @@
       "bed": "Bed 5",
       "jam": "08:05",
       "pemeriksaan": "Troponin I, CK-MB, elektrolit",
-      "ringkasan": "Troponin I 0,42 ng/mL ▲ kritis, sudah dikonfirmasi",
-      "status": "kritisDikonfirmasi"
+      "ringkasan": "Troponin I 0,42 ng/mL ▲ kritis",
+      "status": "kritis"
     },
     {
       "noReg": "EMR/20261028/00002",

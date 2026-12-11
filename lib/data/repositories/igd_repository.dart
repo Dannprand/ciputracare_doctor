@@ -10,9 +10,6 @@ abstract interface class IgdRepository {
   /// Semua pasien IGD aktif; filter "Pasien saya" memakai [PasienIgd.milikSaya].
   Future<List<PasienIgd>> getDaftarPasien();
 
-  /// Catatan serah terima shift sebelumnya, `null` bila tidak ada.
-  Future<String?> getSerahTerima();
-
   Future<HeaderPasien> getHeader(String noReg);
 
   Future<KajianAwal> getKajianAwal(String noReg);

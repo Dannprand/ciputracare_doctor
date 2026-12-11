@@ -10,7 +10,7 @@ enum CardTone {
   info,
   danger,
 
-  /// Merah penuh: hanya untuk nilai kritis yang belum dikonfirmasi.
+  /// Merah penuh: hanya untuk nilai kritis.
   dangerSolid,
   warn,
   success;

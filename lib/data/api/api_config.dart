@@ -19,7 +19,6 @@ abstract final class ApiPath {
   static const dokterSaya = '/dokter/saya';
   static const beranda = '/beranda';
   static const pasienIgd = '/igd/pasien';
-  static const serahTerima = '/igd/serah-terima';
   static const labMasuk = '/lab/masuk';
   static const notifikasi = '/notifikasi';
 

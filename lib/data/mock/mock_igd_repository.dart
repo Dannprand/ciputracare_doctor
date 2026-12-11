@@ -11,16 +11,14 @@ class MockIgdRepository implements IgdRepository {
 
   final MockJsonSource _source;
 
+  /// Seperti backend: hanya pasien IGD milik dokter.
   @override
   Future<List<PasienIgd>> getDaftarPasien() async {
     final json = await _source.pasienIgd();
-    return (json['pasien'] as List<dynamic>).map((e) => PasienIgd.fromJson(e as Map<String, dynamic>)).toList();
-  }
-
-  @override
-  Future<String?> getSerahTerima() async {
-    final json = await _source.pasienIgd();
-    return json['serahTerima'] as String?;
+    return (json['pasien'] as List<dynamic>)
+        .map((e) => PasienIgd.fromJson(e as Map<String, dynamic>))
+        .where((p) => p.milikSaya)
+        .toList();
   }
 
   @override

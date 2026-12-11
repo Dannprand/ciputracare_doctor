@@ -137,7 +137,6 @@ void main() {
     expect(lab.kritis.first.nilai, '6,8 mmol/L');
     expect(lab.kritis.first.waktu, '30 Okt 2026 · 07:30');
     expect(lab.kritis.first.flag, LabFlag.kritisTinggi);
-    expect(lab.kritis.first.statusKonfirmasi, isNull);
     expect(lab.kritis.last.flag, LabFlag.kritisRendah);
   });
 

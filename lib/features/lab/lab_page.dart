@@ -118,7 +118,7 @@ class _KartuMasuk extends StatelessWidget {
     final warna = context.warna;
     final kritisBaru = m.status == StatusLabMasuk.kritis;
     final warnaRingkas = switch (m.status) {
-      StatusLabMasuk.kritis || StatusLabMasuk.kritisDikonfirmasi || StatusLabMasuk.abnormal => warna.danger,
+      StatusLabMasuk.kritis || StatusLabMasuk.abnormal => warna.danger,
       StatusLabMasuk.diproses => warna.amber,
       StatusLabMasuk.normal => warna.success,
     };
