@@ -78,6 +78,16 @@ class ProfilPage extends ConsumerWidget {
                         subtitle: 'PIN hanya tersimpan di perangkat ini',
                         onTap: ref.read(authControllerProvider.notifier).mulaiUbahPin,
                       ),
+                    if (ref.watch(useMockProvider))
+                      _Saklar(
+                        ikon: Icons.screenshot_outlined,
+                        aksen: context.warna.brand,
+                        latar: context.warna.brandSoft,
+                        judul: 'Izinkan screenshot',
+                        keterangan: 'Khusus mode demo berisi data dummy',
+                        nilai: ref.watch(izinScreenshotProvider),
+                        onChanged: ref.read(izinScreenshotProvider.notifier).atur,
+                      ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.s6),

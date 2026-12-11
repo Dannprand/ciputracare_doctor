@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/providers.dart';
 import '../features/auth/auth_controller.dart';
 import '../features/auth/pin_page.dart';
+import '../features/profile/preferensi.dart';
 import 'router.dart';
 import 'routes.dart';
 
@@ -18,7 +19,7 @@ final jamProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 /// Membungkus seluruh aplikasi:
 /// - mengunci sesi setelah [batasTidakAktifProvider] tanpa sentuhan, atau setelah selama itu di latar belakang;
 /// - menampilkan PIN di atas layar terakhir saat terkunci (navigasi tidak hilang);
-/// - menyalakan FLAG_SECURE selama dokter masuk.
+/// - menyalakan FLAG_SECURE selama dokter masuk (kecuali screenshot diizinkan pada mode mock).
 class KunciSesi extends ConsumerStatefulWidget {
   const KunciSesi({super.key, required this.child});
 
@@ -63,7 +64,10 @@ class _KunciSesiState extends ConsumerState<KunciSesi> with WidgetsBindingObserv
 
   void _kunci() => ref.read(authControllerProvider.notifier).kunci();
 
-  void _aturLayarAman(AuthState a) => ref.read(layarAmanProvider).atur(aman: a.status == AuthStatus.masuk);
+  void _aturLayarAman(AuthState a) {
+    final diizinkan = ref.read(useMockProvider) && ref.read(izinScreenshotProvider);
+    ref.read(layarAmanProvider).atur(aman: a.status == AuthStatus.masuk && !diizinkan);
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -90,6 +94,7 @@ class _KunciSesiState extends ConsumerState<KunciSesi> with WidgetsBindingObserv
       if (prev?.status != next.status) _aturLayarAman(next);
       if (prev?.status != next.status || prev?.sesiTerkunci != next.sesiTerkunci) _mulaiTimer();
     });
+    ref.listen(izinScreenshotProvider, (_, _) => _aturLayarAman(ref.read(authControllerProvider)));
     final terkunci = ref.watch(authControllerProvider.select((a) => a.sesiTerkunci));
 
     return Listener(

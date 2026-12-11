@@ -13,6 +13,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'package:ciputracare_doctor/features/profile/preferensi.dart';
+
 import '../helpers.dart';
 
 class _FakeLayarAman implements LayarAman {
@@ -32,7 +34,12 @@ void main() {
   late _FakeLayarAman layar;
   late MemoryKeyValueStore store;
 
-  Future<ProviderContainer> pasang(WidgetTester tester, {required AuthState auth, String initial = Routes.igd}) async {
+  Future<ProviderContainer> pasang(
+    WidgetTester tester, {
+    required AuthState auth,
+    String initial = Routes.igd,
+    bool mock = true,
+  }) async {
     sekarang = DateTime(2026, 10, 28, 9);
     layar = _FakeLayarAman();
     store = MemoryKeyValueStore();
@@ -44,6 +51,7 @@ void main() {
           keyValueStoreProvider.overrideWithValue(store),
           biometrikServiceProvider.overrideWithValue(FakeBiometrik()),
           layarAmanProvider.overrideWithValue(layar),
+          useMockProvider.overrideWithValue(mock),
           batasTidakAktifProvider.overrideWithValue(_batas),
           jamProvider.overrideWithValue(() => sekarang),
         ],
@@ -131,6 +139,24 @@ void main() {
     await settle(tester);
     expect(find.text('Lupa kata sandi?'), findsOneWidget);
     expect(find.textContaining('tidak aktif'), findsOneWidget);
+  });
+
+  testWidgets('izin screenshot mematikan FLAG_SECURE pada mode mock', (tester) async {
+    final c = await pasang(tester, auth: sesiMasuk);
+    await c.read(izinScreenshotProvider.notifier).atur(true);
+    await settle(tester);
+    expect(layar.panggilan.last, isFalse);
+    await c.read(izinScreenshotProvider.notifier).atur(false);
+    await settle(tester);
+    expect(layar.panggilan.last, isTrue);
+  });
+
+  testWidgets('izin screenshot diabaikan pada data server', (tester) async {
+    final c = await pasang(tester, auth: sesiMasuk, initial: Routes.profil, mock: false);
+    expect(find.text('Izinkan screenshot'), findsNothing);
+    await c.read(izinScreenshotProvider.notifier).atur(true);
+    await settle(tester);
+    expect(layar.panggilan.last, isTrue);
   });
 
   testWidgets('FLAG_SECURE menyala selama masuk, mati setelah keluar', (tester) async {

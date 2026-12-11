@@ -36,6 +36,29 @@ class PreferensiController extends Notifier<Preferensi> {
   }
 }
 
+/// Izin screenshot untuk bahan mockup. Hanya berlaku pada data dummy (mode mock);
+/// dengan data server, FLAG_SECURE selalu menyala.
+final izinScreenshotProvider = NotifierProvider<IzinScreenshotController, bool>(IzinScreenshotController.new);
+
+class IzinScreenshotController extends Notifier<bool> {
+  static const _kunci = 'pref_izin_screenshot';
+
+  @override
+  bool build() {
+    _muat();
+    return false;
+  }
+
+  Future<void> _muat() async {
+    state = await ref.read(keyValueStoreProvider).read(_kunci) == '1';
+  }
+
+  Future<void> atur(bool izin) async {
+    state = izin;
+    await ref.read(keyValueStoreProvider).write(_kunci, izin ? '1' : '0');
+  }
+}
+
 /// Perangkat punya biometrik yang bisa dipakai.
 final biometrikTersediaProvider = FutureProvider<bool>((ref) => ref.watch(biometrikServiceProvider).tersedia());
 

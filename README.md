@@ -67,7 +67,7 @@ Untuk sumber data asli cukup menambah `Api*Repository` dan mengganti provider; t
 
 - Token & PIN (hash + salt) di Keychain/Keystore; **Keluar** menghapus semua data lokal dan cache.
 - Sesi terkunci setelah 5 menit tanpa sentuhan / di latar belakang → PIN/biometrik di atas layar terakhir.
-- Android: `FLAG_SECURE` selama dokter masuk (blokir screenshot & pratinjau recent apps).
+- Android: `FLAG_SECURE` selama dokter masuk (blokir screenshot & pratinjau recent apps). Pengecualian: mode mock punya saklar Profil → Keamanan → "Izinkan screenshot" (bawaan mati) untuk bahan mockup; dengan `USE_MOCK=false` saklar tidak ada dan blokir selalu menyala.
 - Yang disimpan lokal hanya: token, PIN hash, preferensi, status "sudah dibaca" notifikasi.
 
 ## Sumber data Medinfras (rencana)
